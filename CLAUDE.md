@@ -25,6 +25,7 @@ uv run python -m strokegen.refine_dataset              # refiner pairs from the 
 uv run python -m strokegen.train_refine [--budget-min 55]   # Stage A refiner -> checkpoints/refine.pt (CUDA)
 uv run python -m strokegen.eval_refine [--k 3] [--holdout-font F]   # single pass vs refinement -> outputs/refine_eval_*
 uv run python -m strokegen.predict glyph.svg --refine-iters 3        # refinement loop (also tools/dashboard.py)
+uv run python tools/link_equivalent_chars.py [--dry-run]   # copy data between duplicate code points (⻢ = 马), per region
 uv run --group dev pytest tests
 uv run --group dev pytest tests/test_pipeline.py::test_cross_split_into_two_strokes   # single test
 uv run --group dev ruff check .                        # lint (config in pyproject.toml)
