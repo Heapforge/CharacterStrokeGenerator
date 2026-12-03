@@ -1,9 +1,11 @@
 """Train the Stage C stroke order + direction model.
 
-usage: python -m strokegen.train_order [--epochs 80]
+usage: python -m strokegen.train_order [--epochs 80] [--synth-frac 0.3]
 Stroke medians come from Stage B run on the GT stroke outlines, so training sees the same
 kind of input as inference. That Stage B output is cached in data/processed/order_{split}.pkl
-and rebuilt automatically when the split or the order features change.
+and rebuilt automatically when the split or the order features change. With --synth-frac, that share
+of training glyphs is replaced by the same characters drawn in a synthetic font style (strokegen.synth,
+cached as order_train_synth.pkl).
 """
 from __future__ import annotations
 
@@ -16,6 +18,7 @@ import time
 import numpy as np
 import torch
 import torch.nn.functional as F
+from torch.optim.swa_utils import AveragedModel, get_ema_multi_avg_fn
 from torch.utils.data import DataLoader, Dataset
 
 from .data import load_split, to_device, worker_rng
@@ -23,55 +26,75 @@ from .medians import median_distance
 from .model import OrderNet
 from .order import (
     FEATURE_VERSION,
+    N_OPROBE,
     N_PFEAT,
     N_SFEAT,
     augment_strokes,
     decode_order,
     kendall_tau,
-    pair_features,
-    stroke_features,
+    order_inputs,
+    random_affine,
     stroke_record,
 )
 from .paths import CKPT, PROCESSED
 from .svg_io import parse_hw_path
+from .synth import synth_record
 from .train_cut import default_workers, lr_schedule
 
 __all__ = ["OrderNet", "order_split"]  # OrderNet lives in model.py; re-exported for older imports
 
 
+SYNTH_SEED = 2
+
+
 def _prep(r):
+    if r is None:
+        return None
     strokes, dirs = [], []
-    for sd, gm in zip(r["strokes_gt"], r["medians"]):
-        st = stroke_record(parse_hw_path(sd))
+    loops = r.get("stroke_loops") or [parse_hw_path(sd) for sd in r["strokes_gt"]]
+    for lp, gm in zip(loops, r["medians"]):
+        st = stroke_record(lp)
         m = st["median"]
         flip = median_distance(m[::-1], gm) < median_distance(m, gm)
         strokes.append(st)
         dirs.append(float(flip))
-    return dict(char=r["char"], strokes=strokes, dir=np.array(dirs, np.float32))
+    return dict(char=r["char"], strokes=strokes, dir=np.array(dirs, np.float32), contours=r["contours"])
 
 
-def order_split(name: str, workers: int = 8) -> list[dict]:
+def _prep_synth(args):
+    r, seed = args
+    return _prep(synth_record(r, seed))
+
+
+def order_split(name: str, workers: int = 8) -> list[dict | None]:
     """Stage B output for a split, cached; the cache is rebuilt when the split file or the order
-    features changed since it was written."""
+    features changed since it was written. "train_synth" is the train split drawn in synthetic font
+    styles, aligned with "train" by index (None where a glyph could not be drawn)."""
     path = os.path.join(PROCESSED, f"order_{name}.pkl")
-    key = dict(feat_version=FEATURE_VERSION, source_mtime=os.path.getmtime(os.path.join(PROCESSED, f"{name}.pkl")))
+    base = name.removesuffix("_synth")
+    key = dict(feat_version=FEATURE_VERSION, source_mtime=os.path.getmtime(os.path.join(PROCESSED, f"{base}.pkl")),
+               synth_seed=SYNTH_SEED if name != base else None)
     if os.path.exists(path):
         with open(path, "rb") as f:
             cached = pickle.load(f)
         if isinstance(cached, dict) and cached.get("key") == key:
             return cached["recs"]
         print(f"{path} is stale, rebuilding", flush=True)
-    recs = load_split(name)
+    recs = load_split(base)
     with mp.get_context().Pool(workers) as pool:
-        out = pool.map(_prep, recs, chunksize=16)
+        if name == base:
+            out = pool.map(_prep, recs, chunksize=16)
+        else:
+            out = pool.map(_prep_synth, [(r, SYNTH_SEED * 1_000_003 + i) for i, r in enumerate(recs)], chunksize=16)
     with open(path, "wb") as f:
         pickle.dump(dict(key=key, recs=out), f, protocol=pickle.HIGHEST_PROTOCOL)
     return out
 
 
 class OrderDataset(Dataset):
-    def __init__(self, recs, train: bool):
+    def __init__(self, recs, train: bool, synth: list | None = None, synth_frac: float = 0.0):
         self.recs, self.train = recs, train
+        self.synth, self.synth_frac = synth, synth_frac
         self._rng: dict = {}
 
     def __len__(self):
@@ -79,16 +102,19 @@ class OrderDataset(Dataset):
 
     def __getitem__(self, i):
         r = self.recs[i]
-        S = len(r["strokes"])
-        strokes = r["strokes"]
-        perm = np.arange(S)
+        perm = np.arange(len(r["strokes"]))
         if self.train:
             rng = worker_rng(self._rng)
-            strokes = augment_strokes(strokes, rng)
-            perm = rng.permutation(S)
+            if self.synth is not None and self.synth[i] is not None and rng.random() < self.synth_frac:
+                r = self.synth[i]
+            A, b = random_affine(rng)
+            strokes = augment_strokes(r["strokes"], rng, A, b)
+            contours = [[s.transformed(A, b) for s in c] for c in r["contours"]]
+            perm = rng.permutation(len(strokes))
+        else:
+            strokes, contours = r["strokes"], r["contours"]
         ordered = [strokes[p] for p in perm]
-        return dict(x=stroke_features(ordered), pair=pair_features(ordered), rank=perm.astype(np.int64),
-                    dir=r["dir"][perm], index=i)
+        return dict(order_inputs(ordered, contours), rank=perm.astype(np.int64), dir=r["dir"][perm], index=i)
 
 
 def collate(items):
@@ -99,14 +125,22 @@ def collate(items):
     pad = torch.ones(B, S, dtype=torch.bool)
     rank = torch.full((B, S), -1, dtype=torch.long)
     d = torch.zeros(B, S)
+    probe = torch.zeros(B, S, N_OPROBE, 2)
+    img = torch.from_numpy(np.stack([it["img"] for it in items])).float() / 255.0
     for b, it in enumerate(items):
         n = len(it["x"])
         x[b, :n] = torch.from_numpy(it["x"])
+        probe[b, :n] = torch.from_numpy(it["probe"])
         pair[b, :n, :n] = torch.from_numpy(it["pair"])
         pad[b, :n] = False
         rank[b, :n] = torch.from_numpy(it["rank"])
         d[b, :n] = torch.from_numpy(it["dir"])
-    return dict(x=x, pair=pair, pad=pad, rank=rank, dir=d, index=torch.tensor([it["index"] for it in items]))
+    return dict(x=x, pair=pair, pad=pad, rank=rank, dir=d, img=img, probe=probe,
+                index=torch.tensor([it["index"] for it in items]))
+
+
+def run(model, batch):
+    return model(batch["x"], batch["pad"], batch["pair"], batch["img"], batch["probe"])
 
 
 def order_losses(out, batch):
@@ -127,7 +161,7 @@ def evaluate(model, loader, dev):
     taus = []
     for batch in loader:
         batch = to_device(batch, dev)
-        out = model(batch["x"], batch["pad"], batch["pair"])
+        out = run(model, batch)
         dl = out["dir"].float().cpu().numpy()
         pl = out["prec"].float().cpu().numpy()
         for b in range(len(dl)):
@@ -152,6 +186,9 @@ def main():
     ap.add_argument("--workers", type=int, default=default_workers(6), help="DataLoader workers")
     ap.add_argument("--prep-workers", type=int, default=default_workers(8), help="processes for the Stage B cache")
     ap.add_argument("--out", default="order.pt")
+    ap.add_argument("--synth-frac", type=float, default=0.3,
+                    help="share of training glyphs replaced by a synthetic font style (strokegen.synth)")
+    ap.add_argument("--ema", type=float, default=0.999, help="decay of the weight EMA that is evaluated and saved")
     args = ap.parse_args()
     torch.manual_seed(0)
     if not torch.cuda.is_available():
@@ -160,11 +197,13 @@ def main():
     t0 = time.time()
     train, val = order_split("train", args.prep_workers), order_split("val", args.prep_workers)
     order_split("test", args.prep_workers)
+    synth = order_split("train_synth", args.prep_workers) if args.synth_frac > 0 else None
     print(f"prepared order data in {time.time() - t0:.0f}s ({len(train)} train glyphs)", flush=True)
-    tl = DataLoader(OrderDataset(train, True), args.bs, shuffle=True, num_workers=args.workers, collate_fn=collate,
-                    drop_last=True, persistent_workers=True)
+    tl = DataLoader(OrderDataset(train, True, synth, args.synth_frac), args.bs, shuffle=True,
+                    num_workers=args.workers, collate_fn=collate, drop_last=True, persistent_workers=True)
     vl = DataLoader(OrderDataset(val, False), 128, num_workers=min(2, args.workers), collate_fn=collate)
     model = OrderNet(layers=args.layers).to(dev)
+    ema = AveragedModel(model, multi_avg_fn=get_ema_multi_avg_fn(args.ema))
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.05)
     if not len(tl):
         raise SystemExit(f"not enough training glyphs for one batch of {args.bs}")
@@ -178,23 +217,25 @@ def main():
         sums = np.zeros(2)
         for batch in tl:
             batch = to_device(batch, dev)
-            out = model(batch["x"], batch["pad"], batch["pair"])
+            out = run(model, batch)
             l_dir, l_prec = order_losses(out, batch)
             loss = l_dir + l_prec
             opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
+            ema.update_parameters(model)
             sched.step()
             sums += [l_dir.item(), l_prec.item()]
         sums /= len(tl)
-        m = evaluate(model, vl, dev)
+        m = evaluate(ema.module, vl, dev)
         print(f"ep {ep:3d} | loss dir {sums[0]:.4f} prec {sums[1]:.4f} | val dir {m['dir_acc']:.4f} "
               f"order_exact {m['order_exact']:.4f} tau {m['tau']:.4f} | {time.time() - t0:.0f}s", flush=True)
         score = m["dir_acc"] + m["order_exact"]
         if score > best:
             best = score
-            torch.save(dict(model=model.state_dict(), args=ckpt_args, epoch=ep, val=m), os.path.join(CKPT, args.out))
+            torch.save(dict(model=ema.module.state_dict(), args=ckpt_args, epoch=ep, val=m),
+                       os.path.join(CKPT, args.out))
     print("best", best)
 
 

@@ -8,13 +8,19 @@ from .svg_io import HW_BASE, HW_EM, NORM_CX, NORM_CY, NORM_SC, contour_polygon, 
 
 # Bumped whenever glyph_features changes meaning; checkpoints record the version they were trained on.
 # 1: original. 2: real inward normal (was the raw left normal), Fourier features on segment ends too.
-FEATURE_VERSION = 2
+# 3: computed on the outline wound one fixed way (fonts differ), no segment-kind one-hot (TrueType vs CFF
+#    curves), attention buckets for cross-contour distance and for the segment across the stroke.
+FEATURE_VERSION = 3
 
 IMG = 256
 MASK_RES = 512
 CX, CY, SC = NORM_CX, NORM_CY, NORM_SC  # hw -> normalized coords
-N_BUCKETS = 11
-KINDS = {"L": 0, "Q": 1, "C": 2}
+# relative-position buckets: 0-6 same contour |delta| <= 3, 7-9 same contour farther, 10-13 other contour by
+# midpoint distance, 14 the segment across the stroke (hit by the inward thickness ray)
+N_BUCKETS = 15
+CROSS_DIST = (80.0, 200.0, 400.0)  # hw units
+B_OPPOSITE = 14
+OPPOSITE_TOL = 12.0  # max distance of the ray's exit point from the segment it hits
 
 
 def norm_xy(p: np.ndarray) -> np.ndarray:
@@ -30,15 +36,15 @@ def img_xy(p: np.ndarray) -> np.ndarray:
 # ---------------------------------------------------------------- augmentation
 def augment(contours, labels: np.ndarray, rng: np.random.Generator):
     """Random affine + random curve subdivision. Returns (contours, labels)."""
-    ang = np.radians(rng.uniform(-5, 5))
-    sx, sy = rng.uniform(0.88, 1.12, 2)
-    sh = rng.uniform(-0.1, 0.1)
+    ang = np.radians(rng.uniform(-8, 8))
+    sx, sy = rng.uniform(0.8, 1.2, 2)
+    sh = rng.uniform(-0.15, 0.15)
     R = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]])
     A = R @ np.array([[sx, sh], [0, sy]])
     c = np.array([CX, CY])
-    b = c - A @ c + rng.uniform(-30, 30, 2)
+    b = c - A @ c + rng.uniform(-40, 40, 2)
     out, lab_out, off = [], [], 0
-    p_split = rng.choice([0.0, 0.1, 0.25])
+    p_split = rng.choice([0.0, 0.1, 0.25, 0.5])
     for cont in contours:
         new = []
         for s in cont:
@@ -86,8 +92,63 @@ def _thickness(mask, pts, normals, max_d=420.0, step=4.0, auto_inward=True):
     return out * step / HW_EM, n
 
 
+def winding_sign(contours) -> int:
+    """Sign of the signed area of the largest contour (+1: counter-clockwise in hw, y up)."""
+    areas = [signed_area(contour_polygon(c, 4.0)) for c in contours]
+    return 1 if areas[int(np.argmax(np.abs(areas)))] >= 0 else -1
+
+
 def glyph_features(contours) -> dict:
-    """Compute model inputs for one glyph (contours already in hw coords)."""
+    """Compute model inputs for one glyph (contours already in hw coords).
+
+    The features are computed on the outline wound counter-clockwise (fonts wind their contours either
+    way; TrueType and CFF disagree), so a glyph and its reversed copy give the model the same input. The
+    rows stay in the order of the given segments; "nxt" is the next segment in the canonical direction,
+    and token i's cut output means a cut between segments i and nxt[i]. cut_to_original turns that into
+    "cut after segment k" of the given outline, as the decoder expects.
+    """
+    flat_nxt = _contour_next(contours)
+    if winding_sign(contours) >= 0:
+        f = _features(contours)
+        f["cut_src"] = np.arange(len(flat_nxt))
+        return f
+    rev = [[s.reversed() for s in c[::-1]] for c in contours]
+    f = _features(rev)
+    # perm[j]: original index of canonical segment j (contour-local j <-> n - 1 - j); pos is its inverse
+    perm = np.concatenate([off + len(c) - 1 - np.arange(len(c))
+                           for c, off in zip(contours, np.cumsum([0] + [len(c) for c in contours])[:-1])])
+    pos = np.argsort(perm)
+    f.update(feat=f["feat"][pos], probe=f["probe"][pos], bucket=f["bucket"][np.ix_(pos, pos)],
+             nxt=perm[f["nxt"][pos]], prv=perm[f["prv"][pos]])
+    # the boundary after original segment k (k -> flat_nxt[k]) is token flat_nxt[k]'s cut (its canonical next is k)
+    f["cut_src"] = flat_nxt
+    return f
+
+
+def cut_to_original(cut_p: np.ndarray, f: dict) -> np.ndarray:
+    """Model cut outputs (per token, canonical direction) -> cut after each segment of the given outline."""
+    return np.asarray(cut_p)[f["cut_src"]]
+
+
+def _contour_next(contours) -> np.ndarray:
+    offs = np.cumsum([0] + [len(c) for c in contours])[:-1]
+    return np.concatenate([off + (np.arange(len(c)) + 1) % len(c) for c, off in zip(contours, offs)])
+
+
+def _opposite(segs, mid, inward, th_mid) -> np.ndarray:
+    """Per segment, the segment its inward thickness ray leaves the glyph through (-1: none / too far)."""
+    from scipy.spatial import cKDTree
+
+    pts = np.concatenate([s.sample(9) for s in segs])
+    owner = np.repeat(np.arange(len(segs)), 9)
+    hit = mid + inward * (th_mid * HW_EM)[:, None]
+    d, k = cKDTree(pts).query(hit)
+    opp = owner[k]
+    exited = th_mid * HW_EM < 420.0 - 1e-6  # _thickness max_d: the ray never left the glyph
+    return np.where(exited & (d <= OPPOSITE_TOL) & (opp != np.arange(len(segs))), opp, -1)
+
+
+def _features(contours) -> dict:
     segs = [s for c in contours for s in c]
     N = len(segs)
     cid = np.concatenate([np.full(len(c), i) for i, c in enumerate(contours)])
@@ -103,7 +164,6 @@ def glyph_features(contours) -> dict:
     lens = np.array([s.length() for s in segs])
     t0 = np.stack([s.tangent_start() for s in segs])
     t1 = np.stack([s.tangent_end() for s in segs])
-    kind = np.eye(3)[[KINDS[s.kind] for s in segs]]
 
     # turning at the start vertex (prev end -> this start) and at the end vertex
     def turn(a, b):
@@ -149,7 +209,7 @@ def glyph_features(contours) -> dict:
             norm_xy(mid),
             (lens / 1024.0)[:, None],
             np.log(lens + 1.0)[:, None] / 7.0,
-            t0, t1, turn_s, turn_e, kind,
+            t0, t1, turn_s, turn_e,
             hole[:, None], carea[:, None], per[:, None], (clen / 100.0)[:, None],
             np.stack([np.sin(2 * np.pi * cum), np.cos(2 * np.pi * cum)], 1),
             th_mid[:, None], th_vtx[:, None], th_fwd[:, None], th_bwd[:, None],
@@ -164,14 +224,22 @@ def glyph_features(contours) -> dict:
     delta = np.where(delta > clen[:, None] / 2, delta - clen[:, None], delta)
     ad = np.abs(delta)
     b = np.where(ad <= 3, delta + 3, np.where(ad <= 6, 7, np.where(ad <= 12, 8, 9)))
-    bucket = np.where(same, b, 10).astype(np.int8)
+    dist = np.linalg.norm(mid[:, None] - mid[None], axis=-1)
+    cross = 10 + np.searchsorted(np.array(CROSS_DIST), dist)
+    bucket = np.where(same, b, cross)
+    opp = _opposite(segs, mid, inward, th_mid)
+    i = np.nonzero(opp >= 0)[0]
+    o = np.zeros((N, N), bool)
+    o[i, opp[i]] = True
+    o |= o.T
+    bucket = np.where(o & ~(same & (ad <= 3)), B_OPPOSITE, bucket).astype(np.int8)
 
     img = render(contours, IMG)
     probe = img_xy(np.stack([cub[:, 0], mid, cub[:, 3], mid + inward * th_mid[:, None] * 512.0], 1)).astype(np.float32)
     return dict(feat=f, bucket=bucket, img=img[None].astype(np.float32), probe=probe, nxt=nxt, prv=prv)
 
 
-N_FEAT = 35
+N_FEAT = 32
 
 
 def targets(contours, labels: np.ndarray, nxt: np.ndarray) -> dict:

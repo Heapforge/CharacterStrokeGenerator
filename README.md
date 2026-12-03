@@ -27,9 +27,29 @@ of which 11K were in the original dataset and the rest are data generated from t
 2. **Medians (geometry, Stage B).** Voronoi skeleton of each stroke → longest path → corner spurs
    trimmed → Ramer-Douglas-Peucker simplification.
 3. **Order and direction (learned, Stage C).** A transformer over strokes, using per-stroke shape and
-   pairwise relation features, predicts which way each median runs and the writing order.
+   pairwise relation features plus what a small CNN sees of the glyph along each median, predicts which way
+   each median runs and the writing order.
+
+Most labelled CJK glyphs come from Kai fonts, so both models also train on **synthetic font styles**: the
+labelled medians drawn with a pen of random width, contrast and stroke ends, which gives sans- and Song-like
+glyphs with exact stroke labels (`strokegen/synth.py`). Stage A's input does not depend on the direction the font
+winds its contours or on its curve type (TrueType quadratics vs CFF cubics).
 
 Coordinates use the hanzi-writer frame: `x_hw = x_svg`, `y_hw = 900 − y_svg` for the 1024-unit Arphic exports.
+
+### Current metrics
+
+Checkpoints of 2026-12-03 (feature versions 3/3), the 2026-11-15 ones in brackets.
+
+| | Test split (590 glyphs, mostly Kai) | Synthetic styles (561, `eval_ood`) |
+|---|---|---|
+| Partition exact per glyph | 96.1% (94.7%) | 76.1% (29.8%) |
+| Order exact (end to end) | 92.2% (88.1%) | 70.1% (26.4%) |
+| Glyph fully correct | **91.2%** (86.8%) | **67.6%** (23.7%) |
+
+On fonts with no labels (500 CJK characters, compared with the labelled glyph of the same character), the stroke
+count matches for 52% (39%) of Noto Sans CJK SC glyphs and 81% (64%) of Noto Serif CJK SC glyphs. Noto Sans CJK
+is the weak spot: the model tends to join 横折 and the bottom 横 of 口 into one stroke.
 
 ## Usage
 
@@ -40,6 +60,7 @@ uv run python -m strokegen.train_cut      # Stage A -> checkpoints/cut.pt
 uv run python -m strokegen.train_order    # Stage C -> checkpoints/order.pt
 uv run python -m strokegen.evaluate       # test-split metrics + outputs/preview.html
 uv run python -m strokegen.evaluate --chars 永林  # specific characters -> outputs/preview_chars.html
+uv run python -m strokegen.eval_ood       # unseen font styles (synthetic + Noto CJK) -> outputs/eval_ood.json
 uv run python -m strokegen.predict training_data/font_glyphs/ukai-cn/永.svg -o 永.json
 uv run python -m strokegen.predict some_glyph_dir/ -o out_dir/
 uv run --group dev pytest tests

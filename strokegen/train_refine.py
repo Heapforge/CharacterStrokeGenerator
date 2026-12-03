@@ -45,7 +45,7 @@ def input_baseline(recs: list[dict]) -> dict:
 
 
 def train_epoch(model, loader, opt, sched, scaler, dev, deadline: float | None = None,
-                use_weights: bool = True) -> tuple[np.ndarray, int]:
+                use_weights: bool = True, smooth: float = 0.0) -> tuple[np.ndarray, int]:
     """One pass over loader. Returns (mean [cut, aff] losses, steps); stops early at `deadline` (time.time())."""
     model.train()
     sums, steps = np.zeros(2), 0
@@ -53,7 +53,7 @@ def train_epoch(model, loader, opt, sched, scaler, dev, deadline: float | None =
         batch = to_device(batch, dev)
         with torch.autocast(dev.type, dtype=torch.float16, enabled=dev.type == "cuda"):
             out = model(batch)
-        l_cut, l_aff = cut_losses(out, batch, sample_weight=batch["weight"] if use_weights else None)
+        l_cut, l_aff = cut_losses(out, batch, sample_weight=batch["weight"] if use_weights else None, smooth=smooth)
         loss = l_cut + l_aff
         opt.zero_grad(set_to_none=True)
         scaler.scale(loss).backward()
@@ -86,6 +86,7 @@ def main():
     ap.add_argument("--new-lr", type=float, default=1e-3, help="learning rate of the new (zero-init) inputs")
     ap.add_argument("--budget-min", type=float, default=55.0, help="stop training after this many minutes")
     ap.add_argument("--no-weights", action="store_true", help="ignore the pairs' recency weights")
+    ap.add_argument("--smooth", type=float, default=0.05, help="label smoothing, as in train_cut")
     ap.add_argument("--workers", type=int, default=default_workers(8), help="DataLoader workers")
     ap.add_argument("--decode-workers", type=int, default=default_workers(8),
                     help="processes that decode validation partitions")
@@ -133,7 +134,7 @@ def main():
     best = -1.0
     for ep in range(args.epochs):
         t0 = time.time()
-        losses, steps = train_epoch(model, tl, opt, sched, scaler, dev, deadline, not args.no_weights)
+        losses, steps = train_epoch(model, tl, opt, sched, scaler, dev, deadline, not args.no_weights, args.smooth)
         m = evaluate(model, vl, dev, pool=pool)
         print(f"ep {ep:3d} | loss cut {losses[0]:.4f} aff {losses[1]:.4f} ({steps} steps) | val cutF1 "
               f"{m['cut_f1']:.4f} stroke {m['stroke_exact']:.4f} glyph {m['glyph_exact']:.4f} mIoU {m['miou']:.4f} "

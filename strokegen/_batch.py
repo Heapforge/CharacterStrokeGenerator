@@ -14,7 +14,7 @@ import numpy as np
 
 from .decode import assemble_strokes, partition_from_predictions
 from .features import glyph_features
-from .order import pair_features, stroke_features, stroke_record
+from .order import order_inputs, stroke_record
 from .svg_io import load_svg_glyph, segs_to_path
 
 MISSING = "missing"
@@ -60,11 +60,12 @@ def stage_a_from_file(path: str | None) -> tuple[list | None, dict | None, str |
 
 
 def stage_bc_prep(args: tuple) -> tuple:
-    """Partition (unless labels are given), assemble strokes, medians and Stage C features.
+    """Partition (unless labels are given), assemble strokes, medians and Stage C inputs.
 
     args: (contours, cut_p, aff_p, labels); labels None -> decode cut_p / aff_p.
-    Returns (lab, kept, paths, medians, stroke_feats, pair_feats, vetoed, error); vetoed lists the segments
-    of merges the decoder's bridge validator refused (None when labels were given).
+    Returns (lab, kept, paths, medians, order_inputs, vetoed, error); order_inputs is order.order_inputs's
+    dict; vetoed lists the segments of merges the decoder's bridge validator refused (None when labels
+    were given).
     """
     contours, cut_p, aff_p, labels = args
     try:
@@ -78,14 +79,14 @@ def stage_bc_prep(args: tuple) -> tuple:
         assembled = assemble_strokes(contours, lab)
         kept = [k for k, s in enumerate(assembled) if s]
         if not kept:
-            return lab, kept, [], [], None, None, vetoed, None
+            return lab, kept, [], [], None, vetoed, None
         strokes = [assembled[k] for k in kept]
         records = [stroke_record(loops) for loops in strokes]
         paths = [" ".join(segs_to_path(loop) for loop in s) for s in strokes]
         medians = [r["median"] for r in records]
-        return lab, kept, paths, medians, stroke_features(records), pair_features(records), vetoed, None
+        return lab, kept, paths, medians, order_inputs(records, contours), vetoed, None
     except Exception as e:  # noqa: BLE001
-        return None, [], [], [], None, None, None, _err(e)
+        return None, [], [], [], None, None, _err(e)
 
 
 def check_job(args: tuple) -> dict:

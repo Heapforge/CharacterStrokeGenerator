@@ -13,7 +13,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .features import N_BUCKETS, N_FEAT
-from .order import N_PFEAT, N_SFEAT
+from .order import N_OPROBE, N_PFEAT, N_SFEAT
 
 N_FOURIER = 16
 FOURIER_COORDS = 6  # segment midpoint, start and end (x, y each)
@@ -170,25 +170,32 @@ class RefineCutModel(CutModel):
         return out
 
 
-def cut_losses(out, batch, pos_weight: float = 3.0, sample_weight: torch.Tensor | None = None):
-    """(cut BCE, affinity BCE). sample_weight (B,): weight per glyph (refiner pairs); None = all 1."""
-    m = batch["cut_mask"]
-    if sample_weight is not None:
-        return _weighted_cut_losses(out, batch, pos_weight, sample_weight)
+def _smoothed(t: torch.Tensor, smooth: float) -> torch.Tensor:
+    """Label smoothing for binary targets: 0/1 -> smooth/2, 1 - smooth/2."""
+    return t * (1.0 - smooth) + 0.5 * smooth if smooth else t
+
+
+def cut_losses(out, batch, pos_weight: float = 3.0, sample_weight: torch.Tensor | None = None,
+               smooth: float = 0.0):
+    """(cut BCE, affinity BCE). sample_weight (B,): weight per glyph (refiner pairs); None = all 1.
+
+    smooth: label smoothing of both targets (keeps the probabilities off 0/1, so the decoder's
+    sub-threshold cut search and the refiner see the model's uncertainty)."""
+    if sample_weight is None:
+        sample_weight = torch.ones(batch["cut"].shape[0], device=batch["cut"].device)
+    m = batch["cut_mask"] * sample_weight[:, None]
     l_cut = F.binary_cross_entropy_with_logits(
-        out["cut"].float(), batch["cut"], weight=m, pos_weight=torch.tensor(pos_weight, device=m.device),
-        reduction="sum",
-    ) / m.sum().clamp(min=1)
-    lab = batch["lab"]
-    valid = (lab >= 0) & ~batch["pad"]
-    pm = valid[:, :, None] & valid[:, None, :]
-    eye = torch.eye(lab.shape[1], dtype=torch.bool, device=lab.device)[None]
-    pm = pm & ~eye
-    same = (lab[:, :, None] == lab[:, None, :]) & pm
-    diff = pm & ~same
-    la = F.binary_cross_entropy_with_logits(out["aff"].float(), same.float(), reduction="none")
-    l_aff = 0.5 * (la[same].mean() if same.any() else 0.0) + 0.5 * (la[diff].mean() if diff.any() else 0.0)
-    return l_cut, l_aff
+        out["cut"].float(), _smoothed(batch["cut"], smooth), weight=m,
+        pos_weight=torch.tensor(pos_weight, device=m.device), reduction="sum",
+    ) / m.sum().clamp(min=1e-6)
+    same, diff = _affinity_masks(batch)
+    la = F.binary_cross_entropy_with_logits(out["aff"].float(), _smoothed(same.float(), smooth), reduction="none")
+    wp = sample_weight[:, None, None].expand_as(la)
+
+    def mean(sel):
+        return (la * wp)[sel].sum() / wp[sel].sum().clamp(min=1e-6) if sel.any() else 0.0
+
+    return l_cut, 0.5 * mean(same) + 0.5 * mean(diff)
 
 
 def _affinity_masks(batch):
@@ -198,23 +205,6 @@ def _affinity_masks(batch):
     pm = pm & ~torch.eye(lab.shape[1], dtype=torch.bool, device=lab.device)[None]
     same = (lab[:, :, None] == lab[:, None, :]) & pm
     return same, pm & ~same
-
-
-def _weighted_cut_losses(out, batch, pos_weight, w):
-    """cut_losses with each glyph's terms weighted by w (weighted means instead of plain means)."""
-    m = batch["cut_mask"] * w[:, None]
-    l_cut = F.binary_cross_entropy_with_logits(
-        out["cut"].float(), batch["cut"], weight=m, pos_weight=torch.tensor(pos_weight, device=m.device),
-        reduction="sum",
-    ) / m.sum().clamp(min=1e-6)
-    same, diff = _affinity_masks(batch)
-    la = F.binary_cross_entropy_with_logits(out["aff"].float(), same.float(), reduction="none")
-    wp = w[:, None, None].expand_as(la)
-
-    def mean(sel):
-        return (la * wp)[sel].sum() / wp[sel].sum().clamp(min=1e-6) if sel.any() else 0.0
-
-    return l_cut, 0.5 * mean(same) + 0.5 * mean(diff)
 
 
 # ---------------------------------------------------------------- Stage C
@@ -256,11 +246,19 @@ class OrderModel(nn.Module):
 
 
 class OrderNet(nn.Module):
-    """OrderModel with Fourier features on the resampled median points."""
+    """OrderModel with Fourier features on the resampled median points and glyph context: a raster CNN over
+    the whole glyph, sampled at N_OPROBE points along each stroke's median (which component a stroke is in,
+    what encloses it), projected to CTX_DIM per stroke."""
 
-    def __init__(self, d: int = 256, layers: int = 4):
+    CTX_DIM = 128
+
+    def __init__(self, d: int = 256, layers: int = 4, n_probe: int = N_OPROBE):
         super().__init__()
-        self.core = OrderModel(N_SFEAT + 32 * 12, d=d, layers=layers, pair_dim=N_PFEAT)
+        self.cnn = RasterCNN()
+        self.ctx = nn.Sequential(nn.Linear(n_probe * self.cnn.out_dim, self.CTX_DIM), nn.GELU())
+        self.core = OrderModel(N_SFEAT + 32 * 12 + self.CTX_DIM, d=d, layers=layers, pair_dim=N_PFEAT)
 
-    def forward(self, x, pad, pair):
-        return self.core(torch.cat([x, fourier(x[..., :32], 6)], -1), pad, pair)
+    def forward(self, x, pad, pair, img, probe):
+        """x (B,S,N_SFEAT), pad (B,S), pair (B,S,S,N_PFEAT), img (B,1,H,W) in [0,1], probe (B,S,P,2) in [-1,1]."""
+        ctx = self.ctx(self.cnn(img, probe))
+        return self.core(torch.cat([x, fourier(x[..., :32], 6), ctx], -1), pad, pair)

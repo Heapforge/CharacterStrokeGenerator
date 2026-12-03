@@ -23,7 +23,7 @@ from .data import collate, to_device
 from .decode import assemble_strokes, partition_from_predictions
 from .medians import polygon_parts, stroke_geometry, stroke_median
 from .model import CutModel, OrderNet, RefineCutModel
-from .order import N_PFEAT, N_SFEAT, decode_order, pair_features, stroke_features
+from .order import N_OPROBE, N_PFEAT, N_SFEAT, decode_order, order_inputs
 from .paths import CKPT
 from .svg_io import load_svg_glyph, segs_to_path
 
@@ -229,30 +229,32 @@ class StrokeGenerator:
             aff_all = torch.sigmoid(res["aff"].float()).cpu().numpy()
             for b, j in enumerate(sub):
                 n = len(feats[j]["feat"])
-                out[j] = (cut_all[b, :n].copy(), aff_all[b, :n, :n].copy())
+                out[j] = (features.cut_to_original(cut_all[b, :n], feats[j]), aff_all[b, :n, :n].copy())
         return out
 
     @torch.no_grad()
-    def _order_logits(self, items: list[tuple[np.ndarray, np.ndarray]]) -> list[tuple[np.ndarray, np.ndarray]]:
-        """(dir_logits, prec_logits) per glyph from (stroke_feats, pair_feats)."""
+    def _order_logits(self, items: list[dict]) -> list[tuple[np.ndarray, np.ndarray]]:
+        """(dir_logits, prec_logits) per glyph from order.order_inputs dicts."""
         out: list = [None] * len(items)
-        by_size = sorted(range(len(items)), key=lambda i: len(items[i][0]))
+        by_size = sorted(range(len(items)), key=lambda i: len(items[i]["x"]))
         for k in range(0, len(by_size), 128):
             sub = by_size[k:k + 128]
-            B, max_s = len(sub), max(len(items[i][0]) for i in sub)
+            B, max_s = len(sub), max(len(items[i]["x"]) for i in sub)
             x = torch.zeros(B, max_s, N_SFEAT, dtype=torch.float32)
             pair = torch.zeros(B, max_s, max_s, N_PFEAT, dtype=torch.float32)
             pad = torch.ones(B, max_s, dtype=torch.bool)
+            probe = torch.zeros(B, max_s, N_OPROBE, 2, dtype=torch.float32)
+            img = torch.from_numpy(np.stack([items[i]["img"] for i in sub])).float() / 255.0
             for b, i in enumerate(sub):
-                sfeat, pfeat = items[i]
-                s = len(sfeat)
-                x[b, :s] = torch.from_numpy(sfeat)
-                pair[b, :s, :s] = torch.from_numpy(pfeat)
+                s = len(items[i]["x"])
+                x[b, :s] = torch.from_numpy(items[i]["x"])
+                pair[b, :s, :s] = torch.from_numpy(items[i]["pair"])
+                probe[b, :s] = torch.from_numpy(items[i]["probe"])
                 pad[b, :s] = False
-            res = self.order(x.to(self.dev), pad.to(self.dev), pair.to(self.dev))
+            res = self.order(x.to(self.dev), pad.to(self.dev), pair.to(self.dev), img.to(self.dev), probe.to(self.dev))
             dl, pl = res["dir"].float().cpu().numpy(), res["prec"].float().cpu().numpy()
             for b, i in enumerate(sub):
-                s = len(items[i][0])
+                s = len(items[i]["x"])
                 out[i] = (dl[b, :s], pl[b, :s, :s])
         return out
 
@@ -262,9 +264,9 @@ class StrokeGenerator:
         cut_p, aff_p = self._cut_probs([f])[0]
         return partition_from_predictions(contours, cut_p, aff_p)
 
-    def order_strokes(self, records: list[dict]) -> tuple[np.ndarray, np.ndarray]:
-        """Stage C only: (order, flip) for the given stroke records."""
-        dl, pl = self._order_logits([(stroke_features(records), pair_features(records))])[0]
+    def order_strokes(self, records: list[dict], contours) -> tuple[np.ndarray, np.ndarray]:
+        """Stage C only: (order, flip) for the given stroke records of the glyph with these contours."""
+        dl, pl = self._order_logits([order_inputs(records, contours)])[0]
         return decode_order(pl), dl > 0
 
     # ------------------------------------------------------------ prediction
@@ -322,15 +324,15 @@ class StrokeGenerator:
         """Results from stage_bc_prep outputs: Stage C orders and orients the assembled strokes."""
         out: list = [None] * len(bc_out)
         pending = []
-        for i, (lab, kept, paths, medians, sfeat, pfeat, vetoed, err) in enumerate(bc_out):
+        for i, (lab, kept, paths, medians, oin, vetoed, err) in enumerate(bc_out):
             if err:
                 out[i] = _empty_result(error=err)
             elif not kept:
                 out[i] = _empty_result(lab)
             else:
-                pending.append((i, lab, kept, paths, medians, sfeat, pfeat, vetoed))
-        logits = self._order_logits([(t[5], t[6]) for t in pending])
-        for (i, lab, kept, paths, medians, _, _, vetoed), (dl, pl) in zip(pending, logits):
+                pending.append((i, lab, kept, paths, medians, oin, vetoed))
+        logits = self._order_logits([t[5] for t in pending])
+        for (i, lab, kept, paths, medians, _, vetoed), (dl, pl) in zip(pending, logits):
             out[i] = _compose(lab, kept, paths, medians, decode_order(pl), dl > 0, vetoed)
         return out
 

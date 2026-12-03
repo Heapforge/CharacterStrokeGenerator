@@ -15,9 +15,10 @@ Python 3.12 only, managed with `uv`. Training scripts hard-require CUDA; `predic
 ```sh
 uv sync
 uv run python -m strokegen.build_dataset [--limit N]   # -> data/processed/{train,val,test}.pkl
-uv run python -m strokegen.train_cut [--epochs 60]     # Stage A -> checkpoints/cut.pt
-uv run python -m strokegen.train_order [--epochs 80]   # Stage C -> checkpoints/order.pt
+uv run python -m strokegen.train_cut [--epochs 60] [--synth-frac 0.4]    # Stage A -> checkpoints/cut.pt
+uv run python -m strokegen.train_order [--epochs 80] [--synth-frac 0.3]  # Stage C -> checkpoints/order.pt
 uv run python -m strokegen.evaluate [--chars 永林]      # metrics + outputs/preview*.html
+uv run python -m strokegen.eval_ood [--out NAME]       # unseen font styles -> outputs/eval_ood[_NAME].json
 uv run python -m strokegen.predict glyph.svg -o out.json   # also accepts a directory
 uv run python tools/dashboard.py [--device cpu]        # http://127.0.0.1:8417  (--no-attempts: no store)
 uv run python -m strokegen.attempts --help             # attempt store: stage/export/import/history/stats
@@ -40,7 +41,8 @@ need checkpoints trained on the current feature version; the dashboard unpack te
 checkpoints as `args["feat_version"]`; `StrokeGenerator` refuses a checkpoint with a different version. Bump the
 constant whenever a change alters model inputs, then retrain. `train_order` caches Stage B output in
 `data/processed/order_{split}.pkl` keyed on that version and the split file's mtime, so it rebuilds itself after
-`build_dataset` or a feature change (other changes to `medians.py` still need the cache deleted by hand).
+`build_dataset` or a feature change (other changes to `medians.py` or `synth.py` still need the cache deleted by
+hand; `order_train_synth.pkl` is the synthetic copy of the train split).
 
 ## Architecture
 
@@ -48,6 +50,12 @@ Three-stage pipeline, orchestrated by `StrokeGenerator` in `strokegen/predict.py
 
 1. **Stage A: cut (learned).** `features.glyph_features` → `model.CutModel` (transformer over outline
    segments + small raster CNN) predicts per-vertex cut probabilities and pairwise same-stroke affinities.
+   Features are computed on the outline wound counter-clockwise (fonts wind either way), with rows kept in the
+   given segment order; a token's cut output is the cut between it and `f["nxt"]` (canonical direction), so
+   every consumer turns cut outputs into "cut after segment k" with `features.cut_to_original` (done in
+   `StrokeGenerator._cut_probs` and `train_cut.evaluate`). Segment kind (L/Q/C) is not a feature: TrueType and
+   CFF fonts draw the same shapes with different curve types. Attention buckets also encode cross-contour
+   distance and the segment across the stroke (`features._opposite`).
    `decode.partition_from_predictions` splits contours into chains at cuts, clusters chains into strokes,
    and validates bridges against the glyph mask (`bridge_validator`: open chains are joined by straight
    test bridges; a chain that is a whole contour gets no bridge but must touch the rest of the stroke
@@ -63,8 +71,9 @@ Three-stage pipeline, orchestrated by `StrokeGenerator` in `strokegen/predict.py
    extension/spur trimming → RDP. Output is unoriented (`order.canonical`). Stroke shapes come from
    `medians.stroke_geometry`, which fills a stroke's loops with nonzero winding like hanzi-writer, so counters
    stay holes.
-4. **Stage C: order + direction (learned).** `order.stroke_features`/`pair_features` →
-   `model.OrderNet` (wraps `model.OrderModel`) predicts per-stroke flip and pairwise precedence;
+4. **Stage C: order + direction (learned).** `order.order_inputs` (stroke and pair features, plus a glyph raster
+   sampled along each median by a `RasterCNN`) → `model.OrderNet` (wraps `model.OrderModel`) predicts per-stroke
+   flip and pairwise precedence;
    `order.decode_order` turns precedence into a sequence.
    It is trained on medians computed from GT stroke outlines so training input matches inference.
 
@@ -89,6 +98,17 @@ records whose GT is an exact segment partition. The split is a function of the o
 other glyphs between train and test.
 `training_data/scripts/export_glyphs.py` (FontForge, `python -I`) and `manifest.py` regenerate the glyph
 SVGs and manifest.
+
+**Synthetic font styles (`strokegen/synth.py`).** The labelled glyphs are nearly all Kai (Arphic) for CJK. `synth`
+draws a record's GT medians with a pen (random width, Song-like contrast, caps, joins, smoothing) and takes the
+union: each outline edge lies on one stroke's boundary, which is its exact label, and order/direction come with the
+medians. Both trainers mix these in (`--synth-frac`; `train_cut` never replaces glyphs of `--real-fonts`, default
+noto-sans, the only real sans data). Training glyphs also get junction snapping (`random_style(rng, snap=True)`:
+stroke ends moved onto neighbouring strokes, so T/L joints come out flush as in sans fonts); the default
+`synth_records` stay unsnapped so the benchmark is stable. `train_cut` validates on them too, and `eval_ood` scores
+them (plus a snapped "synthetic_flush" set) and a cross-font check (Noto CJK glyphs vs the labelled glyph's
+medians; a lower bound, since fonts differ).
+Training keeps an EMA of the weights (that is what is evaluated and saved) and uses label smoothing.
 
 **Dashboard (`tools/dashboard.py` + `dashboard.html`).** Stdlib HTTP server that runs `StrokeGenerator`,
 supports stroke merge/split via `predict.merge_strokes`, and on Save writes into the submodule's `data/`
