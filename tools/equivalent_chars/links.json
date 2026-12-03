@@ -1,0 +1,3694 @@
+{
+ "⺂": {
+  "source": "乛",
+  "sha256": "1a22fd5553d6bad39dce2bc170fedbfca422dfcd25e2902752d70fcaa7c6e148"
+ },
+ "⺂-jp": {
+  "source": "乛-jp",
+  "sha256": "32aa5bc91f5d29eba75e48ca39295e86031508835fa5438c68b4be4105a7cdbd"
+ },
+ "⺃": {
+  "source": "乚",
+  "sha256": "b364f1f8bb7a1d6de27b7db5faa1c7f1a361199d5d8d8eda58bbece40bc6e184"
+ },
+ "⺃-jp": {
+  "source": "乚-jp",
+  "sha256": "ee9e10d01e20611afbb69d4f8ecd7f1e49f87a518bc6533c093b43f4f1d51a7b"
+ },
+ "⺅": {
+  "source": "亻",
+  "sha256": "1fe68db67d9e81d56dcde4266fb678a3c81a0773c8b784ee65399214ff4b6029"
+ },
+ "⺅-jp": {
+  "source": "亻-jp",
+  "sha256": "a4d44b459e007ce10b66a5e23b0a5254b5ff84501d6ec12b78957fd5ab432a86"
+ },
+ "⺇": {
+  "source": "𠘨",
+  "sha256": "12ad7777151b341039fc71438b447b5d5f78f1ff1767bd9369164540e76f2d39"
+ },
+ "⺇-jp": {
+  "source": "𠘨-jp",
+  "sha256": "12ad7777151b341039fc71438b447b5d5f78f1ff1767bd9369164540e76f2d39"
+ },
+ "⺉": {
+  "source": "刂",
+  "sha256": "3a0d97c175ba33ba70d0e6b1057dcf8365dd311ace3151f279f432d0e6ed6139"
+ },
+ "⺉-jp": {
+  "source": "刂-jp",
+  "sha256": "8cc59d7f7a335f0ad83b8ccc3be0988a3d65e1634874ec0553031a48c628cbaf"
+ },
+ "⺋-jp": {
+  "source": "㔾-jp",
+  "sha256": "6821840a4648c1fa3194c2c52feb9b7cbc1c8023a767b2ff766e8c7ae2525495"
+ },
+ "⺎-jp": {
+  "source": "兀-jp",
+  "sha256": "7ac5c112d36cfcc53e273e811e0d3fdc9d897d3029c6c57014787cf75886d1b3"
+ },
+ "⺏": {
+  "source": "尣",
+  "sha256": "98a850b482a180c2311d58269b6c989b4c57e1aaafcd041ac49e82cdc62855c5"
+ },
+ "⺏-jp": {
+  "source": "尣-jp",
+  "sha256": "d5fa70692279db386eeeaeae6fd1f792398da6f7ca29c7ee3beb38896d0a4e0e"
+ },
+ "⺐": {
+  "source": "尢",
+  "sha256": "d353691a1aa36693cc18153f1704fe822dd5c0b8d9a4781413df5130678bdd63"
+ },
+ "⺒": {
+  "source": "巳",
+  "sha256": "220fa947729b3fa4b1dcd13723d77ed01408b117fb3780af9b4dd50255736396"
+ },
+ "⺒-jp": {
+  "source": "巳-jp",
+  "sha256": "a10bcaa0524febeccc3bd1b288e79b3370e06e1c9fb685ae340c5026bf62c9fc"
+ },
+ "⺓": {
+  "source": "幺",
+  "sha256": "e5ffa04c600f3fa50f927de31b8ee70cf58216f8e09ddab8e0d4c63adc3289b8"
+ },
+ "⺓-jp": {
+  "source": "幺-jp",
+  "sha256": "b6f742dfda097b0740f22d982a75c91f3d402c0b297cc3e3470af78e94afb97a"
+ },
+ "⺔": {
+  "source": "彑",
+  "sha256": "46f8d92d65ff35aa043dd2ad6afc15e54e99ea1486d7079256f93f13a7a3b4aa"
+ },
+ "⺔-jp": {
+  "source": "彑-jp",
+  "sha256": "ff55b2c712a68fb170ec6fb36c787192882cb81e8d1c1807e489f4bd7cff342f"
+ },
+ "⺖": {
+  "source": "忄",
+  "sha256": "ffd7c35361e569db5499c78421befd4aa4332488acc6439e1140e27d1bb2e4e0"
+ },
+ "⺖-jp": {
+  "source": "忄-jp",
+  "sha256": "82220d1f1f34385e8fbde0692ecb03f388c581745662adad2a20607941edd2e9"
+ },
+ "⺖-ko": {
+  "source": "忄-ko",
+  "sha256": "82220d1f1f34385e8fbde0692ecb03f388c581745662adad2a20607941edd2e9"
+ },
+ "⺘": {
+  "source": "扌",
+  "sha256": "ab4d40c538b5317e6d8730aa5b319dc94ce671cbfe6831c35de00d63d36e15e7"
+ },
+ "⺘-jp": {
+  "source": "扌-jp",
+  "sha256": "8542591bb8e2723081ca9a25853db110357c36a537bb18cee5401d947c204698"
+ },
+ "⺙": {
+  "source": "攵",
+  "sha256": "09ab1d2a30b5fe329368a47cb5f2df15a166046766c271e4f4b73b3ad5449851"
+ },
+ "⺙-jp": {
+  "source": "攵-jp",
+  "sha256": "f4387fe4f1066bc4a932949c9bb319aeb551fa746d34e33cfdf399acd0ee9fa1"
+ },
+ "⺛-jp": {
+  "source": "旡-jp",
+  "sha256": "2bd75e00a4e82e3b72744cde757ea36f05681b0474a0ea81ed3d04a757a8689e"
+ },
+ "⺞": {
+  "source": "歺",
+  "sha256": "0d4113a32f2d40f431037b9309d8b106e03d3e12e87d3002d702b83378a0a815"
+ },
+ "⺞-jp": {
+  "source": "歺-jp",
+  "sha256": "c8788c19b29231af7e203292f02e06f20b98b7452c3c6e50e961116e0132548d"
+ },
+ "⺟": {
+  "source": "母",
+  "sha256": "6933626e85e8a84335dbd2e3de8381d472499b9addf6804e8f49714a134aa4e5"
+ },
+ "⺟-jp": {
+  "source": "母-jp",
+  "sha256": "68f5210de4ee463c82ded5ba2c494abe26562ca5f524da9bc1b26225a636684d"
+ },
+ "⺟-ko": {
+  "source": "母-ko",
+  "sha256": "68f5210de4ee463c82ded5ba2c494abe26562ca5f524da9bc1b26225a636684d"
+ },
+ "⺠": {
+  "source": "民",
+  "sha256": "2ed17ad5dcde22f23cd16e8a2f7a00e8f7af3ce2df6d44cd6bb6703809dfc258"
+ },
+ "⺠-jp": {
+  "source": "民-jp",
+  "sha256": "84a8c23d02996beabe89d44cc5578c3b1a3dffb512dc705e7d4aaeaeee0a96ed"
+ },
+ "⺠-ko": {
+  "source": "民-ko",
+  "sha256": "84a8c23d02996beabe89d44cc5578c3b1a3dffb512dc705e7d4aaeaeee0a96ed"
+ },
+ "⺡": {
+  "source": "氵",
+  "sha256": "74606b3e9cfafe84def0673cf0b139b06422007c989023dc07981f419d46189f"
+ },
+ "⺡-jp": {
+  "source": "氵-jp",
+  "sha256": "aa2de2eaad30ec347fd51e3139445a8636cee46ca3fbd8eca7e8d82db593736c"
+ },
+ "⺣": {
+  "source": "灬",
+  "sha256": "96c630751f4a1ee1c62bc01e5e086fe5e31f161236f9a1fa2c6b8e109701f5ba"
+ },
+ "⺣-jp": {
+  "source": "灬-jp",
+  "sha256": "7694491989066a40e94cf00857a9a954dea69ac213f3ff5fa38b8ef916735497"
+ },
+ "⺦": {
+  "source": "丬",
+  "sha256": "c7541c9f0618a7475aafe0637a91483b72068ce413778d1552d2a8e63e86ffdd"
+ },
+ "⺦-jp": {
+  "source": "丬-jp",
+  "sha256": "eb72c8694f52870d447fd0de97bd9f20dcfeece367609593b914d626ffa14ae0"
+ },
+ "⺨": {
+  "source": "犭",
+  "sha256": "d9885077c7e538566c4b0c35d08dd5c928da21df5d171bb6dc3790e0f498df75"
+ },
+ "⺨-jp": {
+  "source": "犭-jp",
+  "sha256": "ab046f5bbe607aeb5a67cb67935b621bfb170421228475ddda4bc0d6a6ad2969"
+ },
+ "⺭": {
+  "source": "礻",
+  "sha256": "0a5c337a4979969e1a9ef0695eef0a1925834489057731dfb92c0ce04ed53ac3"
+ },
+ "⺭-jp": {
+  "source": "礻-jp",
+  "sha256": "b3d5867c1bb2692f4ca47c1de6dc4c20088bb78e36ce63d3a1b2a5ac416e248f"
+ },
+ "⺯": {
+  "source": "糹",
+  "sha256": "8c359c391c9d6c3d32ef30710b8ff7eaf4a5ad2a81cf7a42838fea09c8d9b84d"
+ },
+ "⺯-jp": {
+  "source": "糹-jp",
+  "sha256": "dd3ce007eb02d6409b3e9b10dedcfdd8d37d99ecdc0190d01de0b95fe2896fa9"
+ },
+ "⺰": {
+  "source": "纟",
+  "sha256": "c5bdcd0a6cd8e7c1f7468876d59e69fdc0fc7925a980d8ac9dac4b31cd805ec2"
+ },
+ "⺱": {
+  "source": "罓",
+  "sha256": "df7030e275475ec990c34ff30fd4b220f088c7a772fb3e1caae1c69ceb08471e"
+ },
+ "⺲-jp": {
+  "source": "罒-jp",
+  "sha256": "75932f6e5ae4bf900c88c2c866a9289c0fb2b19e21ed8c2304097ad87301e6ba"
+ },
+ "⺹": {
+  "source": "耂",
+  "sha256": "d585dff92eb4029f3612831170d3c3ead4529ec7759c26abb4b9ad1f1e392f77"
+ },
+ "⺹-jp": {
+  "source": "耂-jp",
+  "sha256": "1aa5ca151c792bfcd12ee7799f2af93f56eba2b66f634f47578ab28cb98780ef"
+ },
+ "⺺": {
+  "source": "肀",
+  "sha256": "0828a95bfe0e3381fd6e4a0883e632013ec3182303c5cd22361f2b9cf2a18dab"
+ },
+ "⺺-jp": {
+  "source": "肀-jp",
+  "sha256": "6b9b0e2a9e8dd34a2ab1cdf94553a8252f70e43a4fc1ee122292b5cb5100e3ee"
+ },
+ "⺽": {
+  "source": "𦥑",
+  "sha256": "2c00f36ce0b9d1884aac465d35e06fb06029d9b8a362b09f0a3240fe41e2a7cd"
+ },
+ "⺾-jp": {
+  "source": "艹-jp",
+  "sha256": "9c08374ddd5f50746616afb5b17502b7100b7431ac540c91fb26571bed7e06ae"
+ },
+ "⻂": {
+  "source": "衤",
+  "sha256": "f14cc6ee86ed13fbb57bb9beb43573f2b162825bed80ed6ab5dc439549dc487d"
+ },
+ "⻂-jp": {
+  "source": "衤-jp",
+  "sha256": "a297a9aaa180f45312b7c3a215d642edc5b2ee479e78abbb438a045a924bffac"
+ },
+ "⻃-jp": {
+  "source": "覀-jp",
+  "sha256": "99238add271fdeea1175c8f6d2329a15d91c0782bd286632dcea4b849e7868c5"
+ },
+ "⻄-jp": {
+  "source": "西-jp",
+  "sha256": "df1c3b2ca62343fdeef49cd9bcfa8b900af311c090115449fff06c4ec241daa6"
+ },
+ "⻄-ko": {
+  "source": "西-ko",
+  "sha256": "df1c3b2ca62343fdeef49cd9bcfa8b900af311c090115449fff06c4ec241daa6"
+ },
+ "⻅": {
+  "source": "见",
+  "sha256": "38f248a32907c2061fe800b7217847f07181ec6ecfa421e194e020426b79ec3d"
+ },
+ "⻈": {
+  "source": "讠",
+  "sha256": "2456ddef8dc2571e34e04419bb36b05dec1130eb88b29118060fbc3944e67921"
+ },
+ "⻉": {
+  "source": "贝",
+  "sha256": "01a852cf0c38d7f054c83b9007bcdcf876127352aa595267aa0600bfd26bcb6f"
+ },
+ "⻋": {
+  "source": "车",
+  "sha256": "7f863fb9a5d558ea337928cdd50c65be932c4a35fbde2cf28bfda48f8a438ac8"
+ },
+ "⻐": {
+  "source": "钅",
+  "sha256": "01e7c00e6042d9d0aee728129a5d6495be8647fb751f058497d84d58349bcee8"
+ },
+ "⻑": {
+  "source": "長",
+  "sha256": "dbf64387d05f2038c747cafc76cb2edd6296c89662e8bbb70d4397dee8ce5de4"
+ },
+ "⻑-jp": {
+  "source": "長-jp",
+  "sha256": "caf806fb083b516f6afb168442ce68c629a08d061e1688d05d1db1b2ffcf0950"
+ },
+ "⻑-ko": {
+  "source": "長-ko",
+  "sha256": "caf806fb083b516f6afb168442ce68c629a08d061e1688d05d1db1b2ffcf0950"
+ },
+ "⻒": {
+  "source": "镸",
+  "sha256": "93055c6bbc462a05d4301658bb63dbafb34fcc39f0dee9994cc08752ce958918"
+ },
+ "⻒-jp": {
+  "source": "镸-jp",
+  "sha256": "0fe8c2512d30230724c9176e82f76134f7aecffa4c88719bd1517055cf7a0370"
+ },
+ "⻓": {
+  "source": "长",
+  "sha256": "c99fe3d6a862b82befc528e49164b6bf80d461aa6a4b9c9258f4d3debbc49b81"
+ },
+ "⻔": {
+  "source": "门",
+  "sha256": "d37eeb35aa87a9862da22248e0818b203af85258f05c67f9023dfc0d7498ca3c"
+ },
+ "⻖-jp": {
+  "source": "阝-jp",
+  "sha256": "8c227be7b9f0ee941bc19bf7517c1c5ee3a57fd3eed75c8a556cedce56c4d7ad"
+ },
+ "⻘-jp": {
+  "source": "青-jp",
+  "sha256": "2e9f1511a60c2790f146860b9a671ec48d812fe7eae8d70c17f7e6cc0478ab4e"
+ },
+ "⻙": {
+  "source": "韦",
+  "sha256": "0b571391f80bb0902e3d3c912f7d64e027096cace1b300ac24400f8c80b5e05e"
+ },
+ "⻚": {
+  "source": "页",
+  "sha256": "1464f7a8269fd481338e489a82222e3c83616ee233f66b3c70466d16ba62bd37"
+ },
+ "⻛": {
+  "source": "风",
+  "sha256": "64177681c0214a2908853526000dc3bb8fd8d9489da7fe373a0330c38d0aee0d"
+ },
+ "⻜": {
+  "source": "飞",
+  "sha256": "dbc770bc5fa91957ce1b1b171a493dcff730f430c1df765c1ce59cf7d3496ba4"
+ },
+ "⻜-jp": {
+  "source": "飞-jp",
+  "sha256": "26372d1aa4f93db951190c38a47cccdb187d0e6ed04b2a855baf160b0ec154e3"
+ },
+ "⻝-ko": {
+  "source": "食-ko",
+  "sha256": "46997656427495e82b19562603c38527627469f2840e390ea70b89fe7c48446f"
+ },
+ "⻞": {
+  "source": "𩙿",
+  "sha256": "0339b7dd173a793226396adf2297b9df24a2ba2ddcbdbb9b5b28658e07e2a03c"
+ },
+ "⻟-jp": {
+  "source": "飠-jp",
+  "sha256": "8105c219341d856abaa98c40e5571584e5bef838646c3ccd89debfe8bacec6dd"
+ },
+ "⻠": {
+  "source": "饣",
+  "sha256": "2c9d318d03744e2cbf07ba5f9c5c06f13c9b60461844c45fd178b8e1f006b6ad"
+ },
+ "⻢": {
+  "source": "马",
+  "sha256": "451304b0187c080bcf62115dbd75f19f6306f44e955df59236484e13e031bfc5"
+ },
+ "⻥": {
+  "source": "鱼",
+  "sha256": "1f1d05821b3338075b2bb7e29687b51a70945786556799e8700a200073ba18eb"
+ },
+ "⻦": {
+  "source": "鸟",
+  "sha256": "2d62bee9f3dce68cead54e04298b7ca9be109f8ebe9c59d356d2f89c38184a33"
+ },
+ "⻧": {
+  "source": "卤",
+  "sha256": "e043b12a2236b45184457f20220436d0d3696d9e2d785c7d4e011096ce9121ea"
+ },
+ "⻨": {
+  "source": "麦",
+  "sha256": "7ed9942f7fd3ab275912f42dddf47b3c3d6e8488e3b7b96b0c84c5c46af79bcf"
+ },
+ "⻨-jp": {
+  "source": "麦-jp",
+  "sha256": "2ca47048925dd1c9334d891b42843bee1184e49a55a0cbf48d9fca2e5f516a59"
+ },
+ "⻩": {
+  "source": "黄",
+  "sha256": "44aadf91995fab44d399eb60408faa5431244ee46d1fc26a3f7c31a7ea83de72"
+ },
+ "⻩-jp": {
+  "source": "黄-jp",
+  "sha256": "3553822d6a465d9169a9792abb7a338709b6f76661f9d180f0e9733d5ef8e23d"
+ },
+ "⻪": {
+  "source": "黾",
+  "sha256": "6ff7ce134dcb9a75ae538632d0389eeaab0ebfdf0d65131f2d4e0ee70d4733ee"
+ },
+ "⻫": {
+  "source": "斉",
+  "sha256": "565411e07244d232f44753ef74d25442025d346671aa2209fd340a7fc6e2944a"
+ },
+ "⻫-jp": {
+  "source": "斉-jp",
+  "sha256": "565411e07244d232f44753ef74d25442025d346671aa2209fd340a7fc6e2944a"
+ },
+ "⻬": {
+  "source": "齐",
+  "sha256": "9f8dc5fcbe4c2a7a5caa25d997ba03fa3c03bdd47980c2a44d3d75bc5bf1a40d"
+ },
+ "⻬-jp": {
+  "source": "齐-jp",
+  "sha256": "76934c5b24455abe048b353b2878c1a552bfd4998d578cffbeb7020d1a5bab7c"
+ },
+ "⻭-jp": {
+  "source": "歯-jp",
+  "sha256": "87c4dac863cfa8122a4acc5fe2cc6516a4198b3d55fe61f710f2d369f969017c"
+ },
+ "⻮": {
+  "source": "齿",
+  "sha256": "7871560dab1d5bd5dacc5b30ca86be0b7b425282913a5743301e09c413a2da61"
+ },
+ "⻯-jp": {
+  "source": "竜-jp",
+  "sha256": "f7a32484d3310927971302518b46d7665b85250847a73640b867200fd88dc3a8"
+ },
+ "⻰": {
+  "source": "龙",
+  "sha256": "a4885011d03b3980605502ba36c53a6e2945651756fbd0db1f705f066120bb4b"
+ },
+ "⻲": {
+  "source": "亀",
+  "sha256": "0f8cedadc3cb3cbffd4d5213eaf68c31dbae9db944a8ac9747f7cc6e21ef02b4"
+ },
+ "⻲-jp": {
+  "source": "亀-jp",
+  "sha256": "0f8cedadc3cb3cbffd4d5213eaf68c31dbae9db944a8ac9747f7cc6e21ef02b4"
+ },
+ "⼀": {
+  "source": "一",
+  "sha256": "ed728673d86fb9aa559c5b150e59ffbee666b085d4a55597c524079a91ebc8ce"
+ },
+ "⼀-jp": {
+  "source": "一-jp",
+  "sha256": "bd6284940ea6a800fc90d99428a1f4a1030cf17156958a0590185974b19cd6a6"
+ },
+ "⼀-ko": {
+  "source": "一-ko",
+  "sha256": "bd6284940ea6a800fc90d99428a1f4a1030cf17156958a0590185974b19cd6a6"
+ },
+ "⼁": {
+  "source": "丨",
+  "sha256": "6775ba9b97a69b42d57fc4496cdef117a842b96006742f330e96c7c141f9d8ff"
+ },
+ "⼁-jp": {
+  "source": "丨-jp",
+  "sha256": "f09915a9e04bb32a191ec79cad6a5b75a49464fa212904158f0aca1d07248da8"
+ },
+ "⼁-ko": {
+  "source": "丨-ko",
+  "sha256": "f09915a9e04bb32a191ec79cad6a5b75a49464fa212904158f0aca1d07248da8"
+ },
+ "⼂": {
+  "source": "丶",
+  "sha256": "87376601fd1002b74ad136626e119e81a96d610fcfccac746c62b80deecab8f9"
+ },
+ "⼂-jp": {
+  "source": "丶-jp",
+  "sha256": "8c84c74328b73cccf28264546fdbe0872809ddf8b068ef66322c2bc853260946"
+ },
+ "⼂-ko": {
+  "source": "丶-ko",
+  "sha256": "8c84c74328b73cccf28264546fdbe0872809ddf8b068ef66322c2bc853260946"
+ },
+ "⼃": {
+  "source": "丿",
+  "sha256": "4669a78a486210e071d3d50f0a1eaa8b116417b5b24e390082d0364a9e418fc4"
+ },
+ "⼃-jp": {
+  "source": "丿-jp",
+  "sha256": "d2ee9cf6cbdec84a4268fc8a225cfdcc1b897231938573faf61a10a44532d09b"
+ },
+ "⼃-ko": {
+  "source": "丿-ko",
+  "sha256": "d2ee9cf6cbdec84a4268fc8a225cfdcc1b897231938573faf61a10a44532d09b"
+ },
+ "⼄": {
+  "source": "乙",
+  "sha256": "9b537137122c4884c2fabff11bc072bd69c8cb00ada4f5c4ad164febef9c46ea"
+ },
+ "⼄-jp": {
+  "source": "乙-jp",
+  "sha256": "c176a705578b205d57c3d9ac0b71555a85a47f466a91b786ba97c54da887633c"
+ },
+ "⼅": {
+  "source": "亅",
+  "sha256": "661ca3b81c192c563cbc42850058c0635975638cc19a1cb5bd327aa2385cbd4c"
+ },
+ "⼅-jp": {
+  "source": "亅-jp",
+  "sha256": "990ae9738dd27b6974421e9d30d6e3ab8e1bf5256a75ad48dfa1d8d7b4d4f7de"
+ },
+ "⼅-ko": {
+  "source": "亅-ko",
+  "sha256": "990ae9738dd27b6974421e9d30d6e3ab8e1bf5256a75ad48dfa1d8d7b4d4f7de"
+ },
+ "⼆": {
+  "source": "二",
+  "sha256": "24d4225b8514e5b169f44230ba38169f63e9d9875f31b478457841114dbe1faa"
+ },
+ "⼆-jp": {
+  "source": "二-jp",
+  "sha256": "1b47e8f4f155d1ceae8fb7811b96b8ef506494224d8bc24c526117e99f9b7e40"
+ },
+ "⼆-ko": {
+  "source": "二-ko",
+  "sha256": "1b47e8f4f155d1ceae8fb7811b96b8ef506494224d8bc24c526117e99f9b7e40"
+ },
+ "⼇": {
+  "source": "亠",
+  "sha256": "d29f4a5c5945a0183110769c381915d5e65c3bea15106918e6c3e837ade94728"
+ },
+ "⼇-jp": {
+  "source": "亠-jp",
+  "sha256": "b6b5e8b4f739c257b40b53645e5c63ec30112a420a14a0174fd309c54b1bdd1e"
+ },
+ "⼇-ko": {
+  "source": "亠-ko",
+  "sha256": "b6b5e8b4f739c257b40b53645e5c63ec30112a420a14a0174fd309c54b1bdd1e"
+ },
+ "⼈": {
+  "source": "人",
+  "sha256": "18ffb9fb727576b0c3e7dc44914be7ffd43164de9ba121710824b83f27bd3bb1"
+ },
+ "⼈-jp": {
+  "source": "人-jp",
+  "sha256": "de7f71aaa9ec17ef8b8651b95b9f5329c5463bd7e0e9b550b1f19ad749317fa3"
+ },
+ "⼈-ko": {
+  "source": "人-ko",
+  "sha256": "de7f71aaa9ec17ef8b8651b95b9f5329c5463bd7e0e9b550b1f19ad749317fa3"
+ },
+ "⼉": {
+  "source": "儿",
+  "sha256": "9f1e8515ba0fbf39f3b03e0fdd2342771f0c7197fff7c2ceee64674b95bf2c68"
+ },
+ "⼉-jp": {
+  "source": "儿-jp",
+  "sha256": "3dd208619b1fb7042869f87fa6523db6a0c19823119db1df93af77d542c1e4aa"
+ },
+ "⼉-ko": {
+  "source": "儿-ko",
+  "sha256": "ea66e848d99e2767f9a6217ad3ea73f1c08923e702c1567cb98e312c20ca82cb"
+ },
+ "⼊": {
+  "source": "入",
+  "sha256": "28e84eb75ecc641c2819d0377f2111a90d0cb998534bb295b75fb6f3003f6909"
+ },
+ "⼊-jp": {
+  "source": "入-jp",
+  "sha256": "5c566ff432118e279107b7158d22fe80c87908ab4775f9f34be14a646fa250d1"
+ },
+ "⼊-ko": {
+  "source": "入-ko",
+  "sha256": "5c566ff432118e279107b7158d22fe80c87908ab4775f9f34be14a646fa250d1"
+ },
+ "⼋": {
+  "source": "八",
+  "sha256": "650e961eefa88d95cc119146ff6606275ecad54c3f8ad1442c08889f928ec5af"
+ },
+ "⼋-jp": {
+  "source": "八-jp",
+  "sha256": "25ccc8c3dd18c6cb038f4cffb07f2c0c7c8ceecedbaf7e9ac2f7409674a61cfc"
+ },
+ "⼋-ko": {
+  "source": "八-ko",
+  "sha256": "25ccc8c3dd18c6cb038f4cffb07f2c0c7c8ceecedbaf7e9ac2f7409674a61cfc"
+ },
+ "⼌": {
+  "source": "冂",
+  "sha256": "59b8347986721caf12e5887294c31a9e57f4bc401e80b552d14f4141bbaec346"
+ },
+ "⼌-jp": {
+  "source": "冂-jp",
+  "sha256": "30cc430fdb2aa3330e82cd73c4e833eae92f30118d013b948a6565cb9e43c19e"
+ },
+ "⼌-ko": {
+  "source": "冂-ko",
+  "sha256": "1a47d39b7a9adf2f6dcd81169d8cf2d827b7646160d0c87e9521b1edfd877bfb"
+ },
+ "⼍": {
+  "source": "冖",
+  "sha256": "9b7860b3fcbc82bfad5963d5f55ba1ac3ec4fbfc689db7e02a128c9de20b9033"
+ },
+ "⼍-jp": {
+  "source": "冖-jp",
+  "sha256": "0bc3125ffc5445afa967dfe2dc4dea793990785092efac378824119c3c03ac0e"
+ },
+ "⼍-ko": {
+  "source": "冖-ko",
+  "sha256": "0afc88cec581955be3906e16149ca84cd7f3f1aca0b7f6b0a76294451866f84f"
+ },
+ "⼎": {
+  "source": "冫",
+  "sha256": "4a30fa8448511e2b7f85a72d8e21160765244be5963da9870e83fd241ecc0a46"
+ },
+ "⼎-jp": {
+  "source": "冫-jp",
+  "sha256": "9179dec7dfbd1cbee03c0339ea48c7ca148a4018b94296de42b5ff4023c42a30"
+ },
+ "⼎-ko": {
+  "source": "冫-ko",
+  "sha256": "9179dec7dfbd1cbee03c0339ea48c7ca148a4018b94296de42b5ff4023c42a30"
+ },
+ "⼏": {
+  "source": "几",
+  "sha256": "b730f3432a2e0697863f512fe5fbf8bef705a296fe657be4c7433102e1961a37"
+ },
+ "⼏-jp": {
+  "source": "几-jp",
+  "sha256": "54aeaaaf6882595f9781d81c79afcc236f3c889343dfda92a64139a8805534bd"
+ },
+ "⼏-ko": {
+  "source": "几-ko",
+  "sha256": "f149a07ff90335dee268921c756b66b9fe39e0bb8a38d1ca0f83fb256d1d72b0"
+ },
+ "⼐": {
+  "source": "凵",
+  "sha256": "2a5389dbe0edcf6c863c1ecbd589c5de4eb137e31af52853a8caa11057e08972"
+ },
+ "⼐-jp": {
+  "source": "凵-jp",
+  "sha256": "cad924e0c109aa55147c27aa6d5a7e914282c8fd15c8b0193835bd85b3cd567b"
+ },
+ "⼑": {
+  "source": "刀",
+  "sha256": "aac96a5e729080db1d551df5cb73f179ebb0081796a833f7aae32a182e59d483"
+ },
+ "⼑-jp": {
+  "source": "刀-jp",
+  "sha256": "20d3cafd37b26abc74bf63a2d73a7f5bab991b3e07cfb4f80b1599faefc4a374"
+ },
+ "⼒": {
+  "source": "力",
+  "sha256": "c51740470368f15b32d3f8ee1d7b0c93b6aa92c015f286c27137adfb2d7844a3"
+ },
+ "⼒-jp": {
+  "source": "力-jp",
+  "sha256": "84344bcf6a6e7b34423ad55bcf356d609679029cd6d85dc977d6f67bda68dd70"
+ },
+ "⼒-ko": {
+  "source": "力-ko",
+  "sha256": "84344bcf6a6e7b34423ad55bcf356d609679029cd6d85dc977d6f67bda68dd70"
+ },
+ "⼓": {
+  "source": "勹",
+  "sha256": "d3da2339d1ffe90479eaa852f6703a29fb9a50884eccdd7e43c596ce513b9cc6"
+ },
+ "⼓-jp": {
+  "source": "勹-jp",
+  "sha256": "9b5c7021799653f285bc5b0689c4eddee492f94a073f619f83641192283cc488"
+ },
+ "⼔": {
+  "source": "匕",
+  "sha256": "c3a3ed15b3eb83995574b857d87a03d97ed230f49b9730906b4ea10ed4ca4e09"
+ },
+ "⼔-jp": {
+  "source": "匕-jp",
+  "sha256": "f5f0eaf5751a28e9a5887f2a079428372863edc1a8db0a95407ab392b7c90b33"
+ },
+ "⼕": {
+  "source": "匚",
+  "sha256": "c7ccc786b2c03474e48e61ff4f140e56f5de836de83339f6f6edae32439ca2b5"
+ },
+ "⼕-jp": {
+  "source": "匚-jp",
+  "sha256": "b65ddc7a1fbb5ef551977c98ea9b2fc6a4a5358df6dea4df6b16be85481c0bf8"
+ },
+ "⼖": {
+  "source": "匸",
+  "sha256": "4aaac640298641b3f4ab39834c3ceb4f44d3b9ba5e6608a5c5a824f68eccfe9c"
+ },
+ "⼖-jp": {
+  "source": "匸-jp",
+  "sha256": "a589ac93f48017332bc32b63f90dbed0543faa390d1323ef41821fe51111862e"
+ },
+ "⼗": {
+  "source": "十",
+  "sha256": "257a0939af5742ca31a980adfa1421d0302d5e90491ab3215c1934bea9a59bef"
+ },
+ "⼗-jp": {
+  "source": "十-jp",
+  "sha256": "3c217c77432f70d5e5ae22c30dfeed651f81a80fe1385e41eb792c43df425118"
+ },
+ "⼗-ko": {
+  "source": "十-ko",
+  "sha256": "3c217c77432f70d5e5ae22c30dfeed651f81a80fe1385e41eb792c43df425118"
+ },
+ "⼘": {
+  "source": "卜",
+  "sha256": "f7b4fbb51535afe702d2511c35b4621c667e41afbb4a73a0649148b77b875cc4"
+ },
+ "⼘-jp": {
+  "source": "卜-jp",
+  "sha256": "86c0073200a0700fdaaf5e5059900b54d9b0490024b50ca9bac6221b223e3d8b"
+ },
+ "⼙": {
+  "source": "卩",
+  "sha256": "d3ffae15212d8c1bdf1b6e2fb544ff9b4623632c093c093028b0de65f37e48a5"
+ },
+ "⼙-jp": {
+  "source": "卩-jp",
+  "sha256": "8526f52f6aa4396ec6254ef2a05b0078d9d08dd2127f83ef46092dc8d8473e16"
+ },
+ "⼚": {
+  "source": "厂",
+  "sha256": "2313e9675adefdeacccef76ac9df3dc895eee2759b65a1e711cf8e39f2b3dd45"
+ },
+ "⼚-jp": {
+  "source": "厂-jp",
+  "sha256": "6dd830e121a20445d9dc9843661b8aab5059a9d481e46ec44cb0165eb7234695"
+ },
+ "⼚-ko": {
+  "source": "厂-ko",
+  "sha256": "6dd830e121a20445d9dc9843661b8aab5059a9d481e46ec44cb0165eb7234695"
+ },
+ "⼛": {
+  "source": "厶",
+  "sha256": "cf2e998505885326b71234b95aeaa4e7ac829270f4c13b53ec7b6e07cee165a5"
+ },
+ "⼛-jp": {
+  "source": "厶-jp",
+  "sha256": "2269ecaf92e7c207edae1857e8c7215f41af46a799a557076786e9adab5f04a6"
+ },
+ "⼜": {
+  "source": "又",
+  "sha256": "f69d714f3a4822dbc02c31969dafdf034307e3747f496e5b48b6004ee3e4ad49"
+ },
+ "⼜-jp": {
+  "source": "又-jp",
+  "sha256": "41232944318f97b8f30e5534b03d57a93e8c05244fd08ed0efaab71c6c492b6b"
+ },
+ "⼝": {
+  "source": "口",
+  "sha256": "ac208865e3166fc35214cec326f00a4b6788a8cac9b4c5a6a37745077e32ddab"
+ },
+ "⼝-jp": {
+  "source": "口-jp",
+  "sha256": "87f881edfe39d32dd19bb57a8267530d7098e5fe86658b50d76ab325658dcd80"
+ },
+ "⼝-ko": {
+  "source": "口-ko",
+  "sha256": "87f881edfe39d32dd19bb57a8267530d7098e5fe86658b50d76ab325658dcd80"
+ },
+ "⼞": {
+  "source": "囗",
+  "sha256": "5328313a2bd8e8b718f1dc1652083a7d99c23a49dbc2e18dec34eadc8042b9be"
+ },
+ "⼞-jp": {
+  "source": "囗-jp",
+  "sha256": "879007efab1bc3185507a72d3297f1b543307aad819606bef5783a07127d4bc0"
+ },
+ "⼟": {
+  "source": "土",
+  "sha256": "f1f7bfa95a5821fa27573560d3c88552a9e70a3fd3816724cbd441b5c07d17ee"
+ },
+ "⼟-jp": {
+  "source": "土-jp",
+  "sha256": "49c62cf704c0f53dc950314b0b4bb1be163ab12f1c9ef79f499658eaf12c85af"
+ },
+ "⼟-ko": {
+  "source": "土-ko",
+  "sha256": "49c62cf704c0f53dc950314b0b4bb1be163ab12f1c9ef79f499658eaf12c85af"
+ },
+ "⼠": {
+  "source": "士",
+  "sha256": "9ef5774bf258ffa9d75d25b5598cbeccdc0bc36634e536b4b54f0fe3ef028006"
+ },
+ "⼠-jp": {
+  "source": "士-jp",
+  "sha256": "8f578313a01668702da8611d98703f67d3396d9fe57c038fc6e2152760545c89"
+ },
+ "⼠-ko": {
+  "source": "士-ko",
+  "sha256": "271eb77b7f4ccff462a010739803a5e39bc1155ec0cfd223b4978abaa37f7d64"
+ },
+ "⼡": {
+  "source": "夂",
+  "sha256": "27f8bcd78403b55b8e6971add1444dff6a3d23494a7d5781806717f3c7feafd2"
+ },
+ "⼡-jp": {
+  "source": "夂-jp",
+  "sha256": "d35fd95fcbe40274e228fa890726d7f14a9aa31f8d0366877ff6cce7c199014c"
+ },
+ "⼢-jp": {
+  "source": "夊-jp",
+  "sha256": "2e4f527269b8b970f154e7ee75825b7235c242c18feb23788fb32402f5ecdd45"
+ },
+ "⼣-jp": {
+  "source": "夕-jp",
+  "sha256": "06ab73311d1ed861312b0ff681d90bf2eeaee7283c7c9d7986077f200f1a0ef1"
+ },
+ "⼣-ko": {
+  "source": "夕-ko",
+  "sha256": "06ab73311d1ed861312b0ff681d90bf2eeaee7283c7c9d7986077f200f1a0ef1"
+ },
+ "⼤": {
+  "source": "大",
+  "sha256": "83c82950e903c915aa50d0d62b084a2d31c85fe68dce21e0acf39e2f9607e611"
+ },
+ "⼤-jp": {
+  "source": "大-jp",
+  "sha256": "6efc166cf89c36a29cc5883165485d4a548ac7f0a5882c10348268ff27800819"
+ },
+ "⼤-ko": {
+  "source": "大-ko",
+  "sha256": "6efc166cf89c36a29cc5883165485d4a548ac7f0a5882c10348268ff27800819"
+ },
+ "⼥": {
+  "source": "女",
+  "sha256": "8a17d3644493617f0090476873c0e01c25d83271e586c097e40ef0256ced5ac8"
+ },
+ "⼥-jp": {
+  "source": "女-jp",
+  "sha256": "56c7c3d0a6d1475f09c1256511b0bb95bee1df5fd384981f16c52a95dfefa31b"
+ },
+ "⼥-ko": {
+  "source": "女-ko",
+  "sha256": "40888c5d822fc9a6e847dc9b838f1f3572a6970f942bdeabe5fff0c5a6ee4866"
+ },
+ "⼦": {
+  "source": "子",
+  "sha256": "f5b7ff9aa3de64ec676e3f06e7c22795aa834eb11eec43b9423f355db5f46474"
+ },
+ "⼦-jp": {
+  "source": "子-jp",
+  "sha256": "b0df199716a679384b7c147271ff07afc69b9018a9ea812c0148243640dc8811"
+ },
+ "⼦-ko": {
+  "source": "子-ko",
+  "sha256": "b0df199716a679384b7c147271ff07afc69b9018a9ea812c0148243640dc8811"
+ },
+ "⼧": {
+  "source": "宀",
+  "sha256": "12bdbd0678187ba9a66a7cba4e9fe07273e0d2f6eed58abeceff73e328733e3e"
+ },
+ "⼧-jp": {
+  "source": "宀-jp",
+  "sha256": "e61c1b08ce8ccb85a52b2324cba795ff1d52354caeb2e9d5b2a7b3795fe9c17f"
+ },
+ "⼨": {
+  "source": "寸",
+  "sha256": "f4604c426c945dd104619650a7a54935c033fcb24f2c6c741906faf0a8f09397"
+ },
+ "⼨-jp": {
+  "source": "寸-jp",
+  "sha256": "739294ad289b1afee8855aaa05b5edfeb54a8d85912a341c38ab7ade15ae62c8"
+ },
+ "⼨-ko": {
+  "source": "寸-ko",
+  "sha256": "739294ad289b1afee8855aaa05b5edfeb54a8d85912a341c38ab7ade15ae62c8"
+ },
+ "⼩": {
+  "source": "小",
+  "sha256": "72bf769c8c3426bffa578502eb8b1532fb1e622ddb6f40ded04e484290c0fe8c"
+ },
+ "⼩-jp": {
+  "source": "小-jp",
+  "sha256": "716c868b54661dd3429dc9b1bd41a611bd0d67752c4a556ee378dd9d1032a73f"
+ },
+ "⼩-ko": {
+  "source": "小-ko",
+  "sha256": "716c868b54661dd3429dc9b1bd41a611bd0d67752c4a556ee378dd9d1032a73f"
+ },
+ "⼪": {
+  "source": "尢",
+  "sha256": "d353691a1aa36693cc18153f1704fe822dd5c0b8d9a4781413df5130678bdd63"
+ },
+ "⼫": {
+  "source": "尸",
+  "sha256": "d2ddb620148a45e1ba92721cec1ac449dacb15e837aeb02b3c655fb5c4734479"
+ },
+ "⼫-jp": {
+  "source": "尸-jp",
+  "sha256": "b1599be25f0164bfceb9d1765d1def92bd5a682012d4e3e60bb90d78423c7665"
+ },
+ "⼬": {
+  "source": "屮",
+  "sha256": "ec408b5cd5d6ce60ba02d621aa2a8db8109bdbf4b1fb74a2f65d16dc0e606d37"
+ },
+ "⼭": {
+  "source": "山",
+  "sha256": "c1e58c4b20cba28ae9778dfb280a93dc18fdccd3ecbec00bece20ce739c9f459"
+ },
+ "⼭-jp": {
+  "source": "山-jp",
+  "sha256": "5b8fbae2c4b0fe0c10703ea8921416d3a9fcf516a92a2cdc37d84ee22f4cec3e"
+ },
+ "⼭-ko": {
+  "source": "山-ko",
+  "sha256": "5b8fbae2c4b0fe0c10703ea8921416d3a9fcf516a92a2cdc37d84ee22f4cec3e"
+ },
+ "⼮": {
+  "source": "巛",
+  "sha256": "3a66cb5b29f28a93836473ea04d3342246f2b8f95d95c7e59e68406ff25e2ded"
+ },
+ "⼮-jp": {
+  "source": "巛-jp",
+  "sha256": "d7d772e2122f4b6e29185f0cd6f6a6bcaf39cf9dc7e6e28e259ee2db7126eecc"
+ },
+ "⼯": {
+  "source": "工",
+  "sha256": "a1d8521d2b9c64ed6818fc9314dea0b59499b2652dad15a4cf361d37893c4bcb"
+ },
+ "⼯-jp": {
+  "source": "工-jp",
+  "sha256": "c1fa02996a1623c5ec95e1e6f6c3b7d2c197c47e8db6b02b225855917e1b2ddb"
+ },
+ "⼯-ko": {
+  "source": "工-ko",
+  "sha256": "8b6c83d3084fcd1570d118101f8b9f7c49766cb9fd7cb1f9a70b4c1afc39f4dc"
+ },
+ "⼰": {
+  "source": "己",
+  "sha256": "318727d2358115b813a9ac45b8b26033df9cdc5faa6e6042f641d3e92fbf8caf"
+ },
+ "⼰-jp": {
+  "source": "己-jp",
+  "sha256": "6d5cd34642d1105db51d1a752f582da3fc47b55048cd88363467fc67012d81a4"
+ },
+ "⼰-ko": {
+  "source": "己-ko",
+  "sha256": "6d5cd34642d1105db51d1a752f582da3fc47b55048cd88363467fc67012d81a4"
+ },
+ "⼱": {
+  "source": "巾",
+  "sha256": "e1c1ed3205109a87671ba5bee21a2af2f1e46f0b60d1f39a07c511e45fa7e508"
+ },
+ "⼱-jp": {
+  "source": "巾-jp",
+  "sha256": "ea7bdce612b041071f8801b0e101aef95a9491a16ebf00227877e04ada287f84"
+ },
+ "⼲": {
+  "source": "干",
+  "sha256": "5e3b240f9a912cd4c0f5bc6c9b9f8e15d93a0dd2e33055ac2d3cc08f2ef61822"
+ },
+ "⼲-jp": {
+  "source": "干-jp",
+  "sha256": "40d9f9ab0869fe13ad6722725b8607add2a90f5392cbd40d0e7351886d0cedbe"
+ },
+ "⼳": {
+  "source": "幺",
+  "sha256": "e5ffa04c600f3fa50f927de31b8ee70cf58216f8e09ddab8e0d4c63adc3289b8"
+ },
+ "⼳-jp": {
+  "source": "幺-jp",
+  "sha256": "b6f742dfda097b0740f22d982a75c91f3d402c0b297cc3e3470af78e94afb97a"
+ },
+ "⼴": {
+  "source": "广",
+  "sha256": "0c11f22d3152ff319f3cabeb80c4045034e558e76b58509f8487dc7c5872b5c9"
+ },
+ "⼴-jp": {
+  "source": "广-jp",
+  "sha256": "50cfaa7d8695751ebb7d614cf36f2a46bc667d4ca4230394d0e289b7081dc7d4"
+ },
+ "⼴-ko": {
+  "source": "广-ko",
+  "sha256": "5c224b567a907c01cdd07f733ee6978d4cf2bb2abbcfe36ddf7adc6604814d61"
+ },
+ "⼵": {
+  "source": "廴",
+  "sha256": "7a2367ffc19746fdd1fd3fd6b59a0cfe182e17eb76ca8e52240972390b5a93d7"
+ },
+ "⼵-jp": {
+  "source": "廴-jp",
+  "sha256": "c149f63d8d8dd37d4d052f77907a8981570cb48e9aa43f1f8c90a4c0c76c8123"
+ },
+ "⼶": {
+  "source": "廾",
+  "sha256": "c47a99cab3a07430aea7e784ede933649f534824a96c3c405da7ff6577404b4a"
+ },
+ "⼶-jp": {
+  "source": "廾-jp",
+  "sha256": "1753860de06fc2b4343e8a8a3b27133a4484111d3156de0f0a86bbd552e3c3f9"
+ },
+ "⼷": {
+  "source": "弋",
+  "sha256": "48f1958e38190456d7e7c551e74feee5e2c6a60e6cd84ac0f7b6be2a116bd06d"
+ },
+ "⼷-jp": {
+  "source": "弋-jp",
+  "sha256": "d7c3c7273e8a7230a903f50e64ffa283296df0e756a6dae9dd654e782a2140ea"
+ },
+ "⼸": {
+  "source": "弓",
+  "sha256": "4239bd8f41b6f0971061566023b4c64e713ec24a1e70e53d4d878bb4131ae239"
+ },
+ "⼸-jp": {
+  "source": "弓-jp",
+  "sha256": "284372a9d83e1ea3379c2996922d3d824e7f75d9f28585d61131b69670eb143a"
+ },
+ "⼹-jp": {
+  "source": "彐-jp",
+  "sha256": "5f830e17882120d77704978e0fc4b1bee977b5afad2881a057adb2f072c3e105"
+ },
+ "⼺": {
+  "source": "彡",
+  "sha256": "1e472ae1cdabcc38ee1c816ebc331ea8220b6dec895c16b370cde7d323a4d276"
+ },
+ "⼺-jp": {
+  "source": "彡-jp",
+  "sha256": "a408c078b5868821c5b95a4ca21a5d201a5dbab388792e0084a19a52029bce19"
+ },
+ "⼻": {
+  "source": "彳",
+  "sha256": "e437abab24610c2c38df47263dc118d7097eb1c9e3d1be25a6d9168da9613fb6"
+ },
+ "⼻-jp": {
+  "source": "彳-jp",
+  "sha256": "31b04b9ce755fc1406bd2928323b20372025abc887b5186060f5748ed95844c6"
+ },
+ "⼼": {
+  "source": "心",
+  "sha256": "24b00ca173bbf7403181af1a4f9414f3b9175ed04b17108055c7d9e3fe6d6215"
+ },
+ "⼼-jp": {
+  "source": "心-jp",
+  "sha256": "a2e997389a57ac5147de85e28311de63322d2630e62f642ec4628f9ca507bb44"
+ },
+ "⼼-ko": {
+  "source": "心-ko",
+  "sha256": "a2e997389a57ac5147de85e28311de63322d2630e62f642ec4628f9ca507bb44"
+ },
+ "⼽": {
+  "source": "戈",
+  "sha256": "0108a1e01261934646136dbdfcb861d650a336487c2e0222ea330e3aff10e71f"
+ },
+ "⼽-jp": {
+  "source": "戈-jp",
+  "sha256": "e9fabfb3c40d75463fb9b2429254a80c06b7f3e108aad9c9d170cea72e43d43b"
+ },
+ "⼿": {
+  "source": "手",
+  "sha256": "7964eac3bced473343f5741f98fea3eb2dd842eecd57ec20b4369912570964a7"
+ },
+ "⼿-jp": {
+  "source": "手-jp",
+  "sha256": "a51d0f8e1a271c062351829e3b1a9efa0858c4f75202542ada52bd6b838c9c5d"
+ },
+ "⼿-ko": {
+  "source": "手-ko",
+  "sha256": "a51d0f8e1a271c062351829e3b1a9efa0858c4f75202542ada52bd6b838c9c5d"
+ },
+ "⽀": {
+  "source": "支",
+  "sha256": "eedb382470dfe005c782caea7475a49bf07830d101467e2e7070b5a8b34cdfa8"
+ },
+ "⽀-jp": {
+  "source": "支-jp",
+  "sha256": "8ac9738cbf0b68a557fafd919cbf81e04e457c14c4aaba9902cf4c1c21a8641a"
+ },
+ "⽁": {
+  "source": "攴",
+  "sha256": "c9526cd0e4d32dc1264f7d334b8f23a48929b3023ae5c19d624b98de326b50fa"
+ },
+ "⽁-jp": {
+  "source": "攴-jp",
+  "sha256": "060ec85e17a15de709516c9dec5ad31c00b4e4dfdc2e727263421b161292eedd"
+ },
+ "⽂": {
+  "source": "文",
+  "sha256": "da58df874e176b10cbda075bb800aaa486fc716476a563fcc83f8f06b2169dbe"
+ },
+ "⽂-jp": {
+  "source": "文-jp",
+  "sha256": "88bf62f830d9bd772b5f70e043d8fba64febb42aec7ea431c358442fef39f926"
+ },
+ "⽃": {
+  "source": "斗",
+  "sha256": "28dbf765b6db0ae55b14c43c247bed9430c5e4993dc64108c2096c7ab11df8e5"
+ },
+ "⽃-jp": {
+  "source": "斗-jp",
+  "sha256": "4f490ac0b4af18c9555cf90bdcfd4d2b80feb384314f96f278301013b21193db"
+ },
+ "⽄": {
+  "source": "斤",
+  "sha256": "87283ed709ff54f401fb8bb60f9242bd35ac4184c2c47b46580ce0456cd578d8"
+ },
+ "⽄-jp": {
+  "source": "斤-jp",
+  "sha256": "2e382b8ca6f0ceb8479d46c6f19afff1c38a5be57dd8071fbbb677b45cf2a317"
+ },
+ "⽅": {
+  "source": "方",
+  "sha256": "d643e7b430d9ecf2a81676aa4fae8b06981a4cd811d3b035f0278a72362e3a6a"
+ },
+ "⽅-jp": {
+  "source": "方-jp",
+  "sha256": "047c6466e6506cdce357f28d454bcaa8f9229170ba26654a124e6aa714566b2d"
+ },
+ "⽅-ko": {
+  "source": "方-ko",
+  "sha256": "047c6466e6506cdce357f28d454bcaa8f9229170ba26654a124e6aa714566b2d"
+ },
+ "⽆": {
+  "source": "无",
+  "sha256": "d9f4dce9455d8747047d9633761ccb89bbaa600ccf04288d59710070f3caf281"
+ },
+ "⽆-jp": {
+  "source": "无-jp",
+  "sha256": "d8b940a956fe07c30a2e9de8b282a83c69700e45082352a3c32910288e02053f"
+ },
+ "⽇": {
+  "source": "日",
+  "sha256": "5c6bad210149abac8bd645cb12b1394edea5681f224154c27f422134299520fb"
+ },
+ "⽇-jp": {
+  "source": "日-jp",
+  "sha256": "971c9aa5987ea2f6c6ad47f1ad234a119456f10674b5f09b96dcc98854380006"
+ },
+ "⽇-ko": {
+  "source": "日-ko",
+  "sha256": "971c9aa5987ea2f6c6ad47f1ad234a119456f10674b5f09b96dcc98854380006"
+ },
+ "⽈-jp": {
+  "source": "曰-jp",
+  "sha256": "7682fe9e6ec55cd502ed89a487f5a8eabbac10ff595dbb40e173439c61b5f90d"
+ },
+ "⽉": {
+  "source": "月",
+  "sha256": "441949321eb706def6e8d0c1eeca6b461141703dcc07619939a32d681e08fc46"
+ },
+ "⽉-jp": {
+  "source": "月-jp",
+  "sha256": "adff96771a54082ac6dac9e2ba669ed0854cccf58efc9595256db2c0a4205dd5"
+ },
+ "⽉-ko": {
+  "source": "月-ko",
+  "sha256": "adff96771a54082ac6dac9e2ba669ed0854cccf58efc9595256db2c0a4205dd5"
+ },
+ "⽊": {
+  "source": "木",
+  "sha256": "2b5bb221b4403a303a567756304545a104d915117cc0f1b3fdea71e7928dfc50"
+ },
+ "⽊-jp": {
+  "source": "木-jp",
+  "sha256": "bcc0450163b4696c22ba4c575a0503c6c1976f354bacb35d9b06dd5a7978dc68"
+ },
+ "⽊-ko": {
+  "source": "木-ko",
+  "sha256": "bcc0450163b4696c22ba4c575a0503c6c1976f354bacb35d9b06dd5a7978dc68"
+ },
+ "⽋": {
+  "source": "欠",
+  "sha256": "159c36ee7bdcacdcdc77db5c23b0f259d8915c158a58a0122d255fae24d4dec7"
+ },
+ "⽋-jp": {
+  "source": "欠-jp",
+  "sha256": "1d274cc076bb3f33f23a71450e677a370d7f63c46a042eca2a27eecce9e27473"
+ },
+ "⽌": {
+  "source": "止",
+  "sha256": "a44ceb736f7010d23d72e1290f766c8af69a139a451bba1f74dcdd0b5b722278"
+ },
+ "⽌-jp": {
+  "source": "止-jp",
+  "sha256": "54e812edc88a4ffa5def9110d76c7a351cb8d0b7aac5b2d81ed3ae4be2754776"
+ },
+ "⽌-ko": {
+  "source": "止-ko",
+  "sha256": "54e812edc88a4ffa5def9110d76c7a351cb8d0b7aac5b2d81ed3ae4be2754776"
+ },
+ "⽍": {
+  "source": "歹",
+  "sha256": "f40fe85f991ec0c7ed04feac4611d8649e9279fd48b8013691e3c2238ac425f2"
+ },
+ "⽍-jp": {
+  "source": "歹-jp",
+  "sha256": "290fbe45a1c4771e4d53650ec09439d8c26ea3d062a87692dbb9fbe73e3bb578"
+ },
+ "⽎": {
+  "source": "殳",
+  "sha256": "c6646babb9158f131fc979defa9173558c82e5b946f644f2d8c58873fa54d38c"
+ },
+ "⽎-jp": {
+  "source": "殳-jp",
+  "sha256": "230788e8e839c27532a72d99bfb0c0267bfc47d00c7de43bd73921345d0d5d0c"
+ },
+ "⽏": {
+  "source": "毋",
+  "sha256": "c44122bd9603c2fc9d78977b8e6ce450919f8e8bfb47724d78d54983faf4daed"
+ },
+ "⽏-jp": {
+  "source": "毋-jp",
+  "sha256": "0003540b489e189cde71127572b7177265fd8e3261fdc32ae000ecc85ca8de7d"
+ },
+ "⽐": {
+  "source": "比",
+  "sha256": "4dc980796f5251417cd1a2ebf706e94bfcabb05d1b275cff28721aeb190fd12e"
+ },
+ "⽐-jp": {
+  "source": "比-jp",
+  "sha256": "cd882db58a817f92ce1d99eee1de96730e351e7557af6b165f5c273974261870"
+ },
+ "⽐-ko": {
+  "source": "比-ko",
+  "sha256": "cd882db58a817f92ce1d99eee1de96730e351e7557af6b165f5c273974261870"
+ },
+ "⽑": {
+  "source": "毛",
+  "sha256": "3c8090a06192de74be5f07b8fe2cf9d1da5f4e76baa21af64cc6f9e67db6f000"
+ },
+ "⽑-jp": {
+  "source": "毛-jp",
+  "sha256": "48fba84cf747eb10c01546e7104381fca1d905c9a624deff80eea8f85987e73a"
+ },
+ "⽒": {
+  "source": "氏",
+  "sha256": "a72168f552b076ccb6d8137ea897040be8e94febed0a1bd86f9b4a70683e4582"
+ },
+ "⽒-jp": {
+  "source": "氏-jp",
+  "sha256": "e86648e8e0f975d22d25d31e1e648f935d3af9519f455bdf7613030694c0d695"
+ },
+ "⽓": {
+  "source": "气",
+  "sha256": "32ebb998c7bd7165e10e781ff52db83e5a3413f01cb70438e2271e99773abf56"
+ },
+ "⽓-jp": {
+  "source": "气-jp",
+  "sha256": "6392ddaf81d4b7c929eb04dd9246d718bf280144afa5469d69675e55064abcb9"
+ },
+ "⽔": {
+  "source": "水",
+  "sha256": "46e262a80f2b7da72ea04788d1c19c40339e18beaba16987cc84d55fc257c9e3"
+ },
+ "⽔-jp": {
+  "source": "水-jp",
+  "sha256": "839cce3bc64a77e732ac235673402dd77c25c936e32e018daaa13c4f9a1b1686"
+ },
+ "⽔-ko": {
+  "source": "水-ko",
+  "sha256": "839cce3bc64a77e732ac235673402dd77c25c936e32e018daaa13c4f9a1b1686"
+ },
+ "⽕": {
+  "source": "火",
+  "sha256": "09fc0a54adb11753319f5750dcdc127698dfb8a453f1a57b5f11b6a1ee3c64e0"
+ },
+ "⽕-jp": {
+  "source": "火-jp",
+  "sha256": "fe47cfcf53b46edd5437f3ad53030bd7f8476fab7a483a4e6f7c13725924c3a9"
+ },
+ "⽕-ko": {
+  "source": "火-ko",
+  "sha256": "fe47cfcf53b46edd5437f3ad53030bd7f8476fab7a483a4e6f7c13725924c3a9"
+ },
+ "⽖-jp": {
+  "source": "爪-jp",
+  "sha256": "d724f2db713a4d40fca897ae5644a35d5afa4f78039f6890d456c793167ea92a"
+ },
+ "⽗": {
+  "source": "父",
+  "sha256": "7a5ff74de6fcb7dcbd8c8673bebe17b239eab65534abc235e68944b1500f7fd5"
+ },
+ "⽗-jp": {
+  "source": "父-jp",
+  "sha256": "640180cd2708938b0f470fe220527d136df021796aceae323fbc4ec3eb01c0c6"
+ },
+ "⽘": {
+  "source": "爻",
+  "sha256": "77d6b9f00740de3fe035501f9fd15e9ee757404269c8e773d621964411bfc711"
+ },
+ "⽘-jp": {
+  "source": "爻-jp",
+  "sha256": "5ef6d80f0515336c1147377c5f8bb3b9754e7268ffb78357ca4266d0a351222c"
+ },
+ "⽙": {
+  "source": "爿",
+  "sha256": "faa33d59f36544f5591f100abc97586754b785dd4a9afd10ca2c7ba719e85b9a"
+ },
+ "⽙-jp": {
+  "source": "爿-jp",
+  "sha256": "338a030888b5245e402023bd93d4832f5a0b7ed2857c414c1530c474278ead71"
+ },
+ "⽚": {
+  "source": "片",
+  "sha256": "6952beb0745e6dc5a1d56ea31a80c271986d2af59e0cda16c7e478ea6c2de640"
+ },
+ "⽚-jp": {
+  "source": "片-jp",
+  "sha256": "34492ab658dae2caec0b74555c10c65a10e73640c8d89428969f9355203df79e"
+ },
+ "⽛": {
+  "source": "牙",
+  "sha256": "9e6edbc8741cfc6d0e36e7e354091f02052b77f7a40bf218c74e241812e342b3"
+ },
+ "⽛-jp": {
+  "source": "牙-jp",
+  "sha256": "f5a250c465844d02b4ec0a3115f544e57f54fe06947dd33608e68fc17f4d5953"
+ },
+ "⽜": {
+  "source": "牛",
+  "sha256": "cb0c578ebb919ca2ad759cc8a79159f1eff623ae7f57dacca26a1bbbc523ab98"
+ },
+ "⽜-jp": {
+  "source": "牛-jp",
+  "sha256": "f1638d5e82592199a0024f815d38508aaabcff2dc3b55574c38114243ea4add1"
+ },
+ "⽜-ko": {
+  "source": "牛-ko",
+  "sha256": "a8b85aff3c93153b14f1b5b8bff9a40a7124829f66d5ce57a14c8dcff71061bb"
+ },
+ "⽝": {
+  "source": "犬",
+  "sha256": "a12a742cfa64cd2f54bea0d6beb84eb09dbd574bb11c27d3b05440af4b086ea5"
+ },
+ "⽝-jp": {
+  "source": "犬-jp",
+  "sha256": "cad6a1d04dd548bb1a49d7ff7f7c73599c17100d74654e4fade5eded8cfc6af6"
+ },
+ "⽞": {
+  "source": "玄",
+  "sha256": "ff5b8f1e4b07d3c3271577ca3410a634822640bc91c32aece137cd7fb3401172"
+ },
+ "⽞-jp": {
+  "source": "玄-jp",
+  "sha256": "2862cdabebed4c94a00123bcbffba84a1044d8fa23fe53e0d7242dbc38f6a643"
+ },
+ "⽟": {
+  "source": "玉",
+  "sha256": "9445a801a4a003b3e76dab4a92e0921429286203b934c86f15f449c82d87f999"
+ },
+ "⽟-jp": {
+  "source": "玉-jp",
+  "sha256": "9f2a2546ea135c343b46d3522472f84a75a604aa5fa156c8e4e0c0840655f626"
+ },
+ "⽠": {
+  "source": "瓜",
+  "sha256": "cebc4c9aba61f4fa5f9cac84c83617cdcd738fb1b91446f9396a32b245423903"
+ },
+ "⽠-jp": {
+  "source": "瓜-jp",
+  "sha256": "93bf7a165f6c75130824fa1498d055471964d986c49484d7b2440931f5fd86eb"
+ },
+ "⽡": {
+  "source": "瓦",
+  "sha256": "442e596c82fb95a8e52552378ff86cbb8ff54f70cd13e0cfae40435632012a7d"
+ },
+ "⽡-jp": {
+  "source": "瓦-jp",
+  "sha256": "93bf9e16c2439d6dfad3e0ff8df8082df58c9203c1f2acc22c19d179165e2fd4"
+ },
+ "⽢": {
+  "source": "甘",
+  "sha256": "d2fc3d37ab57ba8ac80166e2764615b154378742861be49dcd3d3fbee7878297"
+ },
+ "⽢-jp": {
+  "source": "甘-jp",
+  "sha256": "5dd234d6a2472cb890fb1b3cb889edef66b1e5fae17f7a33468c71b8e5921b7e"
+ },
+ "⽣": {
+  "source": "生",
+  "sha256": "dbe556919f5c0a95448c40997dfce35ad56ebf26d874218e7076d8c12374cfd8"
+ },
+ "⽣-jp": {
+  "source": "生-jp",
+  "sha256": "63e25210b2946e30d993e74945f885c62b4480a3a7c738595684294275bec767"
+ },
+ "⽣-ko": {
+  "source": "生-ko",
+  "sha256": "219ca5e5c09fc855b49c39b5645c0901880048da194f02d89de81d1b6e9fcfd7"
+ },
+ "⽤": {
+  "source": "用",
+  "sha256": "a6e1dbddb1d80001248a0f332d0be070fd7d42353771bd90e10fa01872812bf9"
+ },
+ "⽤-jp": {
+  "source": "用-jp",
+  "sha256": "fb126e3cb74c1a86c22b83682d3f7c56b00e4ece5f4c954e63d6bd216d7b31ef"
+ },
+ "⽤-ko": {
+  "source": "用-ko",
+  "sha256": "fb126e3cb74c1a86c22b83682d3f7c56b00e4ece5f4c954e63d6bd216d7b31ef"
+ },
+ "⽥": {
+  "source": "田",
+  "sha256": "d2441470ac4a6c9ea680389bc770cb60f9c29b6819863ebcc39df2b89cea7f04"
+ },
+ "⽥-jp": {
+  "source": "田-jp",
+  "sha256": "52dcf2b1134a94b80e40d36f9557e483600c2ec7ca58a42d589dd547cfa0e341"
+ },
+ "⽦": {
+  "source": "疋",
+  "sha256": "a01352236f1a7df6fc88151b0cda614a5b5f6c0760b9f92ce1e30e015ef317e7"
+ },
+ "⽦-jp": {
+  "source": "疋-jp",
+  "sha256": "d76fbb97eccb244f6ad1df072fc1f4567e415d49992c460e8e45d976eab70299"
+ },
+ "⽧": {
+  "source": "疒",
+  "sha256": "9958313d45cbf8ac47892a7ea4c9b688a21c8e97de7b145ee13126cd3f283874"
+ },
+ "⽧-jp": {
+  "source": "疒-jp",
+  "sha256": "8b42106e3083b33f49996805d50171246d1783ceddd713b939347e8f9f7d766c"
+ },
+ "⽨": {
+  "source": "癶",
+  "sha256": "2e58ae590b6ef50d1028cc858993c7c610a5c47ce48c889cb59295e5f3c77709"
+ },
+ "⽨-jp": {
+  "source": "癶-jp",
+  "sha256": "dc66060c7431dee0a7c3ecd6115cf339ede0534ef0cf5bd5c75ad5c57218ff2a"
+ },
+ "⽩": {
+  "source": "白",
+  "sha256": "a3858cdfb3a8d08b8046aa4e8c9161dac017119c8f7986e52c9e6752d1721f2e"
+ },
+ "⽩-jp": {
+  "source": "白-jp",
+  "sha256": "92dc8ad3797afda963e50cbe6b4dc1c4632122e26ca9167e2ae4f3be6df98ca4"
+ },
+ "⽩-ko": {
+  "source": "白-ko",
+  "sha256": "92dc8ad3797afda963e50cbe6b4dc1c4632122e26ca9167e2ae4f3be6df98ca4"
+ },
+ "⽪": {
+  "source": "皮",
+  "sha256": "0a18effe9f6f9fa7facd4e1abac5dc1f2b05a88dfd882532cfd5e717e660e46d"
+ },
+ "⽪-jp": {
+  "source": "皮-jp",
+  "sha256": "497198587fdbf3ea2422d02f34593f8d542c92c0583b35a49abe5321b6e554aa"
+ },
+ "⽫": {
+  "source": "皿",
+  "sha256": "f822985f3359b565efce5f84acbcf458217d165b228e69457e944c5483045ea8"
+ },
+ "⽫-jp": {
+  "source": "皿-jp",
+  "sha256": "86617363f0d74cdbefd88c1adb8c72078d609813ad273ad6adddd57131070aaf"
+ },
+ "⽬": {
+  "source": "目",
+  "sha256": "f5392f6be0cba05d57c6b9cdb111ad402415e57e886e491a18fbeda6d0206a6b"
+ },
+ "⽬-jp": {
+  "source": "目-jp",
+  "sha256": "1bacb47f5cc7c32957d5317457270d7cf5ddc4c170ca9e35ac3640293ec33f53"
+ },
+ "⽬-ko": {
+  "source": "目-ko",
+  "sha256": "1bacb47f5cc7c32957d5317457270d7cf5ddc4c170ca9e35ac3640293ec33f53"
+ },
+ "⽭": {
+  "source": "矛",
+  "sha256": "1f9b73afd34d0bb248c2fca5cea838cfaf619a8c8508cb6ac3ee2bac694b4608"
+ },
+ "⽭-jp": {
+  "source": "矛-jp",
+  "sha256": "263a2389275bc90a5c2829258900913de882314c3b50731c03476f35fb5347f7"
+ },
+ "⽮": {
+  "source": "矢",
+  "sha256": "67a256d1a1c0d2b0318f03799b4dfe9c865acaba9120252e863b469f9a12822b"
+ },
+ "⽮-jp": {
+  "source": "矢-jp",
+  "sha256": "2417c364b3e01501c1add93b587fe7818634b221707b5207d361ebc1062eae76"
+ },
+ "⽯": {
+  "source": "石",
+  "sha256": "ee18a323fc63c0f4dd0f00477102c547a670c75ae2e3f38c9cb5b1985609b2b3"
+ },
+ "⽯-jp": {
+  "source": "石-jp",
+  "sha256": "d925a24d53c567f2bfb8e096438fe62abb1ba952bf10ebab0ec80708ce6e6353"
+ },
+ "⽯-ko": {
+  "source": "石-ko",
+  "sha256": "d925a24d53c567f2bfb8e096438fe62abb1ba952bf10ebab0ec80708ce6e6353"
+ },
+ "⽰": {
+  "source": "示",
+  "sha256": "a3fe0df5914370d9251b503ce088e7adde89c60a64b72bdbb3de82300b05c5e5"
+ },
+ "⽰-jp": {
+  "source": "示-jp",
+  "sha256": "f7d751ace8f21a305de037af173bfb80398315a3ad12f3c6f26dd2e6cd2f98c5"
+ },
+ "⽰-ko": {
+  "source": "示-ko",
+  "sha256": "873dfd13167f9c481439d4c86e54c7a1353683fdb695407cca0ec737ab2c87dc"
+ },
+ "⽱": {
+  "source": "禸",
+  "sha256": "a410c61ed6dde5f67a65684a3b7cf25f1a19ff78aa59fbdbda2da79543f61b8e"
+ },
+ "⽱-jp": {
+  "source": "禸-jp",
+  "sha256": "48bf1d32443ba4a2ecdc55f11ca2b222ca5f8d70ded42c2354c4029cfa5b7dbf"
+ },
+ "⽲": {
+  "source": "禾",
+  "sha256": "74d7e9274a9b3d02fbb353f424a40988a3f8760bb9f465d834d048eceb7451ae"
+ },
+ "⽲-jp": {
+  "source": "禾-jp",
+  "sha256": "6e7d7651637dfdb9af3e6dd4e8c24df555611159647088cda04c970247029ed7"
+ },
+ "⽳": {
+  "source": "穴",
+  "sha256": "6a07dfe14d15e66456f2793ae74e29fc83c751bd5f9f26067e3bd9b4f0489c25"
+ },
+ "⽳-jp": {
+  "source": "穴-jp",
+  "sha256": "4faf0315256353a8fda66d231eb95e4d34f12aacd72f15bb2c35de7d172c481b"
+ },
+ "⽴": {
+  "source": "立",
+  "sha256": "be3a3135457203801eccfc357d620b742aa025938766395a3944c4f18ebbd295"
+ },
+ "⽴-jp": {
+  "source": "立-jp",
+  "sha256": "5004412a3709188f0ecfb8c6165a2cb50d532bf374dae5bd0b8e95a46785b7b8"
+ },
+ "⽴-ko": {
+  "source": "立-ko",
+  "sha256": "5004412a3709188f0ecfb8c6165a2cb50d532bf374dae5bd0b8e95a46785b7b8"
+ },
+ "⽵-jp": {
+  "source": "竹-jp",
+  "sha256": "793f5d0491f888dce803e3331c9fd8637de9febaa6820ac26ac870728ff4591e"
+ },
+ "⽶-jp": {
+  "source": "米-jp",
+  "sha256": "7501242eca1bc5dd4aabc4294a5a73474af952bf21be1bd6ac611e35f95a49c7"
+ },
+ "⽶-ko": {
+  "source": "米-ko",
+  "sha256": "7501242eca1bc5dd4aabc4294a5a73474af952bf21be1bd6ac611e35f95a49c7"
+ },
+ "⽷-jp": {
+  "source": "糸-jp",
+  "sha256": "8f34c05bc91e61523da21972aeb60f2373f6a7932440eabb2f6ef8753cfbd5a7"
+ },
+ "⽸-jp": {
+  "source": "缶-jp",
+  "sha256": "9f2576cad96eba73b4c561716185d2f0d501207745ecd4ead77856191ffab1f2"
+ },
+ "⽹-jp": {
+  "source": "网-jp",
+  "sha256": "f71dd013e1e6afd18572c31608da2c4c58943987fd082d1f5a85f3d1fbd5ae37"
+ },
+ "⽺-jp": {
+  "source": "羊-jp",
+  "sha256": "0adf34c03f65411bf367e2a2121c8d97055f76d013fdd4eaf5cfd85922e6c7ad"
+ },
+ "⽻-jp": {
+  "source": "羽-jp",
+  "sha256": "0aeb70720f0b7606796be6a186bef4f5169d29c21638f3357934d40bd264a527"
+ },
+ "⽼-jp": {
+  "source": "老-jp",
+  "sha256": "5d618321a3902b007c3214db7982bbfc526b5e2fef8cf7447865be9b8747b89d"
+ },
+ "⽼-ko": {
+  "source": "老-ko",
+  "sha256": "5d618321a3902b007c3214db7982bbfc526b5e2fef8cf7447865be9b8747b89d"
+ },
+ "⽽": {
+  "source": "而",
+  "sha256": "a957f94a3ab8c0609edce0b27cec24a6d321eb9e332d342bee09c7d6379c0b5c"
+ },
+ "⽽-jp": {
+  "source": "而-jp",
+  "sha256": "4e34e6a57b975be804860519265784abd674b0394578e6af72dd93a567fb3228"
+ },
+ "⽾-jp": {
+  "source": "耒-jp",
+  "sha256": "a6e4607a7dd64466a8bfa519c3f44bbb71c3c88ee7abc33e01d4cce1a158c491"
+ },
+ "⽿-jp": {
+  "source": "耳-jp",
+  "sha256": "0128c94ab44aa440d28ae72744c22221a7b9ebcd6aef4c407bae82c77451e78a"
+ },
+ "⽿-ko": {
+  "source": "耳-ko",
+  "sha256": "0128c94ab44aa440d28ae72744c22221a7b9ebcd6aef4c407bae82c77451e78a"
+ },
+ "⾀": {
+  "source": "聿",
+  "sha256": "6d2b42fb79869850069eaf15dbfe9b2cfbd76a6bc278d1125a1d07b9e647d97f"
+ },
+ "⾀-jp": {
+  "source": "聿-jp",
+  "sha256": "54983031cf064ffc589e1f775fbb17bd45295064c2f7a678875920ef11b40eba"
+ },
+ "⾁-jp": {
+  "source": "肉-jp",
+  "sha256": "be59d287a86e68891f70722109163d21a48740e9f2ec1be96d1eea60afd574a3"
+ },
+ "⾂-jp": {
+  "source": "臣-jp",
+  "sha256": "188ec597e628977608c863a15c55b99d94e38c6f5aceeeb2cb705ac20c6cfb38"
+ },
+ "⾂-ko": {
+  "source": "臣-ko",
+  "sha256": "e6031a2e140dd7d82f6a3376413042cb6ad87b68ebbc2d642c0c1fc835176805"
+ },
+ "⾃-jp": {
+  "source": "自-jp",
+  "sha256": "f27e0eed213e5e0c6bd1da82ee8f4d9f4be985d34a6971026c0099ab1eeb338b"
+ },
+ "⾃-ko": {
+  "source": "自-ko",
+  "sha256": "f27e0eed213e5e0c6bd1da82ee8f4d9f4be985d34a6971026c0099ab1eeb338b"
+ },
+ "⾄-jp": {
+  "source": "至-jp",
+  "sha256": "07e8ce601758e0c65ce53effa0a5212eb00e0ac62ab444473a0ac525ae71b988"
+ },
+ "⾅-jp": {
+  "source": "臼-jp",
+  "sha256": "40cc565b0465d51323b4cffa879db888a3f702d9c8df5bce8bdf18fd80978bf6"
+ },
+ "⾆-jp": {
+  "source": "舌-jp",
+  "sha256": "9a9c5fa56b8282ed58945c801ca5b163885375e64bdc40fec290f915d83a794b"
+ },
+ "⾇": {
+  "source": "舛",
+  "sha256": "4467859c329be5df2eb4588585498707b68150a2702f20a2d121126afef386e7"
+ },
+ "⾇-jp": {
+  "source": "舛-jp",
+  "sha256": "532b38d747872c1f84a4b4140c71d6db8d1aa007580ba4055f8f69f82b17b68a"
+ },
+ "⾈-jp": {
+  "source": "舟-jp",
+  "sha256": "7a1ea03b13c6dcc1caf0d3675fe97d4f6fded22d8f06773f172236e2f70d48eb"
+ },
+ "⾉-jp": {
+  "source": "艮-jp",
+  "sha256": "2186f07f092c4bec7d3f3f67fe25f2027fbf61d69c66da2d97449dc00fb51c92"
+ },
+ "⾊-jp": {
+  "source": "色-jp",
+  "sha256": "2d114d02e101ca5be87e658e03948087e0f64a1dbde185b9005b850faae65269"
+ },
+ "⾊-ko": {
+  "source": "色-ko",
+  "sha256": "2d114d02e101ca5be87e658e03948087e0f64a1dbde185b9005b850faae65269"
+ },
+ "⾋": {
+  "source": "艸",
+  "sha256": "aeb4a20e049425c21b69a747f72e2df0a49dbecddc36c0650156bb863c9a94c2"
+ },
+ "⾋-jp": {
+  "source": "艸-jp",
+  "sha256": "f337c70d8320e8b0d1ac75838ca919f7a7252c4021355da412871efff91bb606"
+ },
+ "⾌-jp": {
+  "source": "虍-jp",
+  "sha256": "990761c0839e291675a988b234322c799eca9ada3a4238e39671f74fd247c0a6"
+ },
+ "⾍": {
+  "source": "虫",
+  "sha256": "7fe903f045c6a90e401b81b859f6aa78a833a62e862110331bfc6d8c0f9a7e2e"
+ },
+ "⾍-jp": {
+  "source": "虫-jp",
+  "sha256": "142a111f6d535b886a82c4d43e75cc918a0ee29500653b65a14aa167c4f6340c"
+ },
+ "⾎": {
+  "source": "血",
+  "sha256": "a0cce905555ccf8f135f4f8037d2abb2e00707debec33eb47a27deae3426db06"
+ },
+ "⾎-jp": {
+  "source": "血-jp",
+  "sha256": "6393b24627f05227b3dfa60ddb912d991565ef06c72febd3c0cbbe5ac3ef5edb"
+ },
+ "⾏-jp": {
+  "source": "行-jp",
+  "sha256": "d5e37a756f8311742e988cedcc54c690df8d49d05f7b8cd754738db74649e92a"
+ },
+ "⾏-ko": {
+  "source": "行-ko",
+  "sha256": "d5e37a756f8311742e988cedcc54c690df8d49d05f7b8cd754738db74649e92a"
+ },
+ "⾐-jp": {
+  "source": "衣-jp",
+  "sha256": "336832c29e61f603a08ef82173007d4c60634e741822d64f769ed0b8e012065e"
+ },
+ "⾐-ko": {
+  "source": "衣-ko",
+  "sha256": "336832c29e61f603a08ef82173007d4c60634e741822d64f769ed0b8e012065e"
+ },
+ "⾑-jp": {
+  "source": "襾-jp",
+  "sha256": "0330f4ec49b5ace8819aeffbb0e150b6d3a080ac0f34a83dfb5201f4244220d3"
+ },
+ "⾒": {
+  "source": "見",
+  "sha256": "43a54a4fbe49fde8bc75aec97670d9ee1ce041697fffb7f65b5b02481fcd8c8c"
+ },
+ "⾒-jp": {
+  "source": "見-jp",
+  "sha256": "771753e7c1b538862cea1f3b92f9773e1c2fa1b6ea7fe9f2998d2389bd0c1534"
+ },
+ "⾒-ko": {
+  "source": "見-ko",
+  "sha256": "771753e7c1b538862cea1f3b92f9773e1c2fa1b6ea7fe9f2998d2389bd0c1534"
+ },
+ "⾓-jp": {
+  "source": "角-jp",
+  "sha256": "3895fbd0dce7b7bfd55779e71657d9b0ac5077b85ae197d62a3597a959767c88"
+ },
+ "⾓-ko": {
+  "source": "角-ko",
+  "sha256": "0442e34aa056ae7175b14dabb820be4749dde276a506f1e8d9e54f7479b175b4"
+ },
+ "⾔-jp": {
+  "source": "言-jp",
+  "sha256": "1e2d80606be4aa7965a33975089fa1c43a1c82699603bc603780c5315d0ee790"
+ },
+ "⾔-ko": {
+  "source": "言-ko",
+  "sha256": "7fdcb57682e96f226706a73695db9cdedaf11fab7f88434603da4ff20dcde338"
+ },
+ "⾕-jp": {
+  "source": "谷-jp",
+  "sha256": "02a05915a2633936c1e72a7808a57803d35c89d2c8f9014deccb268d85ee3886"
+ },
+ "⾖-jp": {
+  "source": "豆-jp",
+  "sha256": "c7ba6819e018dff1761500ffe17568d388d44164b900d38c145c6137aae1c802"
+ },
+ "⾗": {
+  "source": "豕",
+  "sha256": "82031436e8230be6494aca52df69894058023e3f0ee5f162b93782bd36f60899"
+ },
+ "⾗-jp": {
+  "source": "豕-jp",
+  "sha256": "4559cc9a3adc467681dac972a23d69709dd2d2c84924344fefb76ef847c0f765"
+ },
+ "⾘": {
+  "source": "豸",
+  "sha256": "871cf7cf6fbfdde5dbe2aca33723429c32879a687a4e12ed589ad00ae4480d2c"
+ },
+ "⾘-jp": {
+  "source": "豸-jp",
+  "sha256": "3363ac065bfdf90eb85d0f7edcf863516511a67df551c620e216dee2a099d17c"
+ },
+ "⾙": {
+  "source": "貝",
+  "sha256": "f2578a23aa68b84ffd802a17b05a21502501412f2310fa880f0719181fdb5a7a"
+ },
+ "⾙-jp": {
+  "source": "貝-jp",
+  "sha256": "c1757a496ce73c3ed9340b87fe3c1820b060a01974f2f38bb7504edaab261651"
+ },
+ "⾚": {
+  "source": "赤",
+  "sha256": "14cc4ab2d73ef4f932d61c1e64a215bc50d6c3df8e30d40c5566c7480b34abc5"
+ },
+ "⾚-jp": {
+  "source": "赤-jp",
+  "sha256": "8098f3116c69d304ea73d4a100995d62d20bb03979ce097642027faf85f6ff4e"
+ },
+ "⾚-ko": {
+  "source": "赤-ko",
+  "sha256": "8098f3116c69d304ea73d4a100995d62d20bb03979ce097642027faf85f6ff4e"
+ },
+ "⾛": {
+  "source": "走",
+  "sha256": "2d73ebc4b90cdf561408b3deb5948509048f2c7a49fb005c80c6bdc001ff24a7"
+ },
+ "⾛-jp": {
+  "source": "走-jp",
+  "sha256": "01bade2a042e5426c01639cdc243948067df7652d0001c1144fd2ae9d3b6934e"
+ },
+ "⾜": {
+  "source": "足",
+  "sha256": "5261cef041c9bcca1db60469259e7f033ae7fc5a86b6a929ba5ddb15010e0742"
+ },
+ "⾜-jp": {
+  "source": "足-jp",
+  "sha256": "0423c1ef527ecfa640aab82a0b230daea3fe1ec327ae0cdc82459bef80e27a5a"
+ },
+ "⾜-ko": {
+  "source": "足-ko",
+  "sha256": "0423c1ef527ecfa640aab82a0b230daea3fe1ec327ae0cdc82459bef80e27a5a"
+ },
+ "⾝": {
+  "source": "身",
+  "sha256": "a7ca66f13f6d4885442641f1eb3bd4b07c603f7dbb238791f62eb842cfe18baf"
+ },
+ "⾝-jp": {
+  "source": "身-jp",
+  "sha256": "51d8b409651915bf4a5b0391e061c7601e08359d7962a82466272b64118f14c8"
+ },
+ "⾝-ko": {
+  "source": "身-ko",
+  "sha256": "51d8b409651915bf4a5b0391e061c7601e08359d7962a82466272b64118f14c8"
+ },
+ "⾞": {
+  "source": "車",
+  "sha256": "4aac763ff988798714781a80b8a624c7fd9d206a82707d2d93e8188983df5f83"
+ },
+ "⾞-jp": {
+  "source": "車-jp",
+  "sha256": "44080654cba17c2ff3085f4192619e1e5f078f430e5863d07a0fd32825090a07"
+ },
+ "⾞-ko": {
+  "source": "車-ko",
+  "sha256": "a130a2038d8ed78623345c5b5e8a363bb61f8be82ac502628428356809f5a732"
+ },
+ "⾟": {
+  "source": "辛",
+  "sha256": "8327972d75273471ab3990380e4007f3b546d984ccbd57897c5ac8ea13fc31c5"
+ },
+ "⾟-jp": {
+  "source": "辛-jp",
+  "sha256": "763e163eb1176e310a9fa7a94c44e75e2cbae9964875bb9fbb4d8270b22a2400"
+ },
+ "⾠": {
+  "source": "辰",
+  "sha256": "4c8dead0f3ff298ee8ae58481c844310037c69b28eba676a425bea47cfff0108"
+ },
+ "⾠-jp": {
+  "source": "辰-jp",
+  "sha256": "a3cce49e88743ea2588e34f43141c8440cb4e3ba512d50c49f1c245f369e48a8"
+ },
+ "⾡": {
+  "source": "辵",
+  "sha256": "7b5054cb2a224365e9430884d3706101ecae6ba876a333920a8be658319b96fa"
+ },
+ "⾡-jp": {
+  "source": "辵-jp",
+  "sha256": "811aa94823abb93391539ddf415d74fd10431f5a40e95b24a6e443e90cbbf8b1"
+ },
+ "⾢": {
+  "source": "邑",
+  "sha256": "1855d6ac4f2bd35cfe6e1e6fa7420fe83158b3f2ca42d16d58da0cfbee7a3393"
+ },
+ "⾢-jp": {
+  "source": "邑-jp",
+  "sha256": "d9ee4c29053471bed6199b9ac21fd99e9e44c4cbae91273c8c8a010a8db5e941"
+ },
+ "⾢-ko": {
+  "source": "邑-ko",
+  "sha256": "d9ee4c29053471bed6199b9ac21fd99e9e44c4cbae91273c8c8a010a8db5e941"
+ },
+ "⾣": {
+  "source": "酉",
+  "sha256": "6cd9553242a0962532c64c9a8c60819b12c350a8a3534391f1917d90e1d0d278"
+ },
+ "⾣-jp": {
+  "source": "酉-jp",
+  "sha256": "1173c3ec91c963421ee6f243fd7e950a7df2611595f62a9ff869b3a9932783d3"
+ },
+ "⾤": {
+  "source": "釆",
+  "sha256": "a43913172f83864ad6f40bf1e815a388695085a050fb3f52058f54c2396b05be"
+ },
+ "⾤-jp": {
+  "source": "釆-jp",
+  "sha256": "6766130a32a8b521a507f70226ac20081a6087a03e3441ef3d7ebbca369fefff"
+ },
+ "⾥": {
+  "source": "里",
+  "sha256": "5f0d84aa3b6f871759148b105314fd01c4a9019d3234afac345cbbf1ca263d5d"
+ },
+ "⾥-jp": {
+  "source": "里-jp",
+  "sha256": "cf7a6353e030f9d6b274a90b64f44ae99c184f8f9c546a2318a4e5df434ec52d"
+ },
+ "⾥-ko": {
+  "source": "里-ko",
+  "sha256": "8f67332522cada79cf67d6403235c76c74c4796702c9258665e63cb9ce6b3313"
+ },
+ "⾦": {
+  "source": "金",
+  "sha256": "4a193b0afb63f9c79a939cb2304362569e9de18d67fb2ecf2cade484e09bb7c7"
+ },
+ "⾦-jp": {
+  "source": "金-jp",
+  "sha256": "1f60370b533b50942cccee6e3f0d187a211a9f83b81e4cd59ec2edfc2b894dbf"
+ },
+ "⾦-ko": {
+  "source": "金-ko",
+  "sha256": "1f60370b533b50942cccee6e3f0d187a211a9f83b81e4cd59ec2edfc2b894dbf"
+ },
+ "⾧": {
+  "source": "長",
+  "sha256": "dbf64387d05f2038c747cafc76cb2edd6296c89662e8bbb70d4397dee8ce5de4"
+ },
+ "⾧-jp": {
+  "source": "長-jp",
+  "sha256": "caf806fb083b516f6afb168442ce68c629a08d061e1688d05d1db1b2ffcf0950"
+ },
+ "⾧-ko": {
+  "source": "長-ko",
+  "sha256": "caf806fb083b516f6afb168442ce68c629a08d061e1688d05d1db1b2ffcf0950"
+ },
+ "⾨": {
+  "source": "門",
+  "sha256": "b1b789a1de253af6f770bdbec2e821dd44ddc347919c7b7b6ad7d0a08bc6f7a9"
+ },
+ "⾨-jp": {
+  "source": "門-jp",
+  "sha256": "ce5d247bdec4d1ca38fc2152696d840f259d2053238d456a8fedf7b41ffbdbf8"
+ },
+ "⾨-ko": {
+  "source": "門-ko",
+  "sha256": "ce5d247bdec4d1ca38fc2152696d840f259d2053238d456a8fedf7b41ffbdbf8"
+ },
+ "⾩": {
+  "source": "阜",
+  "sha256": "4430c994ef8971a89395aaca1bd5077c0ba304e1fae14c3a4142543b54bc1f6e"
+ },
+ "⾩-jp": {
+  "source": "阜-jp",
+  "sha256": "51eebb8912020ddbd7891f9c8c694f35566ae6702a8e4e6e7af70c4ce3f38bf6"
+ },
+ "⾪-jp": {
+  "source": "隶-jp",
+  "sha256": "848d55e765470b6ce097740ccb269856cb4e637bbb782b6ff1ca868e2bb7dcef"
+ },
+ "⾫": {
+  "source": "隹",
+  "sha256": "8d6a488e4187bcf1eb1b77b789ee4ed2d9a7c807b45b2d260d70e88ff845cf73"
+ },
+ "⾫-jp": {
+  "source": "隹-jp",
+  "sha256": "84e018f503e31149ee794d2c2575e8edd4b9d403a2358ffab768e51965ed5d87"
+ },
+ "⾬": {
+  "source": "雨",
+  "sha256": "0e249bab348c40874b194b2ba75aa185961bd190ca2e09c9a4c303aa34f62e2c"
+ },
+ "⾬-jp": {
+  "source": "雨-jp",
+  "sha256": "d9b377a04383a2b02100e4731522a27658d1ba74157a55edd059bf774169c59c"
+ },
+ "⾬-ko": {
+  "source": "雨-ko",
+  "sha256": "3a4c3d7349a6bce183a330f7f7e1f9bb389fc95246762dca06bed088d28a166b"
+ },
+ "⾭": {
+  "source": "靑",
+  "sha256": "54653421cfad558de8cc576b8f99111358a732cdfc7bf92fc177ea0e9d868dbc"
+ },
+ "⾭-jp": {
+  "source": "靑-jp",
+  "sha256": "5e58386771e9256d314a8b2d3797fb78d4c2672b4d1e13aa8400b5ca7649ae93"
+ },
+ "⾭-ko": {
+  "source": "靑-ko",
+  "sha256": "85f3e8743a3db28c8df48cac8528948e3939fa59da55d9a0637e9b9225eb3cbb"
+ },
+ "⾮": {
+  "source": "非",
+  "sha256": "cb6dd22e1c2410f3d7edf71987173f4bc9b2737308a1433975c1993aa6f2b69f"
+ },
+ "⾮-jp": {
+  "source": "非-jp",
+  "sha256": "f59eb3a260961c55b97bedac9da9588870428ced517caa33e606d31490feb74d"
+ },
+ "⾯": {
+  "source": "面",
+  "sha256": "720049f194a8d51d6cc01669f1319bed7510650a584d7185f0fa289d9f487ca2"
+ },
+ "⾯-jp": {
+  "source": "面-jp",
+  "sha256": "8cbd30ec6b0a2ec9443f8b5387724ddbe1cd7f1d6496ab4d849b7faca0edcc37"
+ },
+ "⾯-ko": {
+  "source": "面-ko",
+  "sha256": "8cbd30ec6b0a2ec9443f8b5387724ddbe1cd7f1d6496ab4d849b7faca0edcc37"
+ },
+ "⾰": {
+  "source": "革",
+  "sha256": "664cd7aef0dd8df7eea5087bdd78df9ee65ac4a08c5c6c036f113145c2f86755"
+ },
+ "⾰-jp": {
+  "source": "革-jp",
+  "sha256": "4ea34098671142d834d0feac2202fc85d9dcea0be019b38136b18a35b2a2a99b"
+ },
+ "⾱-jp": {
+  "source": "韋-jp",
+  "sha256": "7422b5a4cfe8120a1f0c6e9a81a63529bebce30f9e12a6fc5d425c51f5d13f85"
+ },
+ "⾲": {
+  "source": "韭",
+  "sha256": "9ed19b301cfee08327929364c6f0716a9a5d162214f97909ce155f8e672461b4"
+ },
+ "⾲-jp": {
+  "source": "韭-jp",
+  "sha256": "bbf4cb843b4f0d7c7de2f13aa904c0bb4e91310dd54fcbc44e23e96e38e608ff"
+ },
+ "⾳": {
+  "source": "音",
+  "sha256": "146e65609cb73e155c02fed48cb2eefe20a6f559af3fcbd4f7ecb20c52f0bc93"
+ },
+ "⾳-jp": {
+  "source": "音-jp",
+  "sha256": "85be5705c686e897e1259b0f665e17658363252678edfaf5ff81fe09f8384e13"
+ },
+ "⾳-ko": {
+  "source": "音-ko",
+  "sha256": "85be5705c686e897e1259b0f665e17658363252678edfaf5ff81fe09f8384e13"
+ },
+ "⾴": {
+  "source": "頁",
+  "sha256": "eb79079ccd69c111417cf519b3051b76470724573e07bfd6a705381032fc0ebf"
+ },
+ "⾴-jp": {
+  "source": "頁-jp",
+  "sha256": "144f690d413afae4113bbf227243bbc30ff4670a41d0cf27803f3ebefc2f1ee7"
+ },
+ "⾵-jp": {
+  "source": "風-jp",
+  "sha256": "965d4d031744cecfd134a8e26e32e2f4ba3090458664d104249971b7e50685f8"
+ },
+ "⾵-ko": {
+  "source": "風-ko",
+  "sha256": "965d4d031744cecfd134a8e26e32e2f4ba3090458664d104249971b7e50685f8"
+ },
+ "⾶": {
+  "source": "飛",
+  "sha256": "0825265230ab085471745af98630dd179276d1253dd738fff410b4ef6a421f04"
+ },
+ "⾶-jp": {
+  "source": "飛-jp",
+  "sha256": "138706c5201de904246228355a1f25f4bdde21aad608d17541e8001303e8d071"
+ },
+ "⾷": {
+  "source": "食",
+  "sha256": "7089ce03df07185a663771e71e4d615a22455d59af670b1810accb6b925ea73e"
+ },
+ "⾷-jp": {
+  "source": "食-jp",
+  "sha256": "cbbb34cdbb5536e99fbdc31b3d8810cf1f6dcf59553509faa3e460a679482416"
+ },
+ "⾸": {
+  "source": "首",
+  "sha256": "197fefd85084b496c38c447e80652d2a290534319ff6c46e02baee52ee1e720a"
+ },
+ "⾸-jp": {
+  "source": "首-jp",
+  "sha256": "eab68f3a82135287e1cf0141da6391b7ee2e6a323492d60db782a4af0e40cd0c"
+ },
+ "⾸-ko": {
+  "source": "首-ko",
+  "sha256": "eab68f3a82135287e1cf0141da6391b7ee2e6a323492d60db782a4af0e40cd0c"
+ },
+ "⾹-jp": {
+  "source": "香-jp",
+  "sha256": "f9b2ae571871f54ce78ef1d9a467e21d52688dacdf0d96e54f420c0244b69cc3"
+ },
+ "⾺": {
+  "source": "馬",
+  "sha256": "d9b234ce1800107c5fff562dc865783cc53877c18dcefbf888e9cbb0ae638d59"
+ },
+ "⾺-jp": {
+  "source": "馬-jp",
+  "sha256": "a4bb9b26b82f85741003f8ec3b3338d88be36c8f99c8860cc00b3db31428b346"
+ },
+ "⾺-ko": {
+  "source": "馬-ko",
+  "sha256": "c33e3faea1eb963dcfa40eb92fc3aeb82f35bcc8a71370f9aab068c1d10f3cd2"
+ },
+ "⾻-jp": {
+  "source": "骨-jp",
+  "sha256": "b9844654ddb193b16cda7fbadf9f74acdd42af26304aeb63e3a2a139d4a89e44"
+ },
+ "⾼": {
+  "source": "高",
+  "sha256": "99d078f0a742511e3225a994169678c2b35ed42d4a39e4f5c41946c1e4c04567"
+ },
+ "⾼-jp": {
+  "source": "高-jp",
+  "sha256": "1d3019e0eddfac3a88bcad460a47ad5c56417ef5e66da8bba2ed2b646bfb4ae1"
+ },
+ "⾼-ko": {
+  "source": "高-ko",
+  "sha256": "1d3019e0eddfac3a88bcad460a47ad5c56417ef5e66da8bba2ed2b646bfb4ae1"
+ },
+ "⾽": {
+  "source": "髟",
+  "sha256": "68cf3b70ebad6de8700fadada2ad64370f9787da12eb18a5807573404bac9871"
+ },
+ "⾽-jp": {
+  "source": "髟-jp",
+  "sha256": "be88e715034fba15ed490c87f85601392a64f6c08277f8eb983490b9979994e6"
+ },
+ "⾾-jp": {
+  "source": "鬥-jp",
+  "sha256": "42ad8e65bf34ad565fbf23df41057ec014823c5cfddf01bef8299ebc24b88e45"
+ },
+ "⾿": {
+  "source": "鬯",
+  "sha256": "aec8454c13e804c9cefc4834321b552ed160054fcb47f91b79356e1646a02d08"
+ },
+ "⾿-jp": {
+  "source": "鬯-jp",
+  "sha256": "e99197b9a82a643f2f6b3e21f7a9d7a68ec3c5a75f552baa18c70f8c993de3ae"
+ },
+ "⿀-jp": {
+  "source": "鬲-jp",
+  "sha256": "75cfacc53efe5cda798c57ca61cfa1501fc1c030d5df5a6a1c7c3f98528cc3c3"
+ },
+ "⿁": {
+  "source": "鬼",
+  "sha256": "1f1c9563137fad6a7e54349dd2f6f91babad44471293f31d5b838cf702b24f1b"
+ },
+ "⿁-jp": {
+  "source": "鬼-jp",
+  "sha256": "e33ed991942112876cedfb5326d5bfe159d4de813e45ddb75a691cc625b6f137"
+ },
+ "⿂": {
+  "source": "魚",
+  "sha256": "b3870ee0eb4892ff3d98a16571e8bfef8fd29152305725d73bf40cab7dad7b42"
+ },
+ "⿂-jp": {
+  "source": "魚-jp",
+  "sha256": "59a0e9a6828886ff488124f64d79e5ade0592c429cb68077fcb5a228cf7d10c5"
+ },
+ "⿂-ko": {
+  "source": "魚-ko",
+  "sha256": "a95ae52bf92940f27ad1607db4807997964764ca2474720312061edbf3f835c8"
+ },
+ "⿃": {
+  "source": "鳥",
+  "sha256": "84f827b425119551e946a2a7de58db9a0efe3a11d22e0a4b454a3f1174f6b5fa"
+ },
+ "⿃-jp": {
+  "source": "鳥-jp",
+  "sha256": "66fc1c450f666a523b29749a75e2e93005eb8ad6f60a0615f7bc801bf48696c4"
+ },
+ "⿄": {
+  "source": "鹵",
+  "sha256": "aa28fbab7ebaa6e7275b6538a8b5a239f309b770a2aa9cdba6e0475996b0e7a2"
+ },
+ "⿄-jp": {
+  "source": "鹵-jp",
+  "sha256": "86d613636838c19f1f6ac33e4b4ac1db81bce8e7ab754d97b2cd6447cec01b49"
+ },
+ "⿅": {
+  "source": "鹿",
+  "sha256": "83e6dabb8e229bb7b6efdc9cf1e816a42cef1e72388a7a76df1ad8aac171e56d"
+ },
+ "⿅-jp": {
+  "source": "鹿-jp",
+  "sha256": "7eebecf1b5cb281f2f6094883f2d104736e3f37b856ad875d0756f76e53426a5"
+ },
+ "⿆": {
+  "source": "麥",
+  "sha256": "dcf4f09fbee32e32b7a3866dcbc13b2f4ea6682ab94ac2bab3a4f9a50b2810e7"
+ },
+ "⿆-jp": {
+  "source": "麥-jp",
+  "sha256": "23d5cc8b9966a6edc9387014af1ca2ce5f482f321f682aa5ed6eb87eecaa07fa"
+ },
+ "⿇": {
+  "source": "麻",
+  "sha256": "e117a6df9c37fe758e5ff22316f95fdb88b1eb93fa2579846148488102755caf"
+ },
+ "⿇-jp": {
+  "source": "麻-jp",
+  "sha256": "551fdedcbdc1d2fa517b04459a0e6a764c6d6d81d5175c5e7074e4c79c415217"
+ },
+ "⿈": {
+  "source": "黃",
+  "sha256": "b757ca665601f71cde7685b4cfc20d337a471fa6d17c491472a0aacacec8a435"
+ },
+ "⿈-jp": {
+  "source": "黃-jp",
+  "sha256": "a80b6659004d9621d7d5cd72b1f0237676470e6250b21226b80ff89982ae879e"
+ },
+ "⿈-ko": {
+  "source": "黃-ko",
+  "sha256": "1d5e845a5eb149504b1ec1647bb44763d068ba7f190b8d74abd7f45a34427a5e"
+ },
+ "⿉-jp": {
+  "source": "黍-jp",
+  "sha256": "72f364228fb97514c69564dc201fda4c5a77db02885b2ca44ebec918dc7074d4"
+ },
+ "⿊": {
+  "source": "黑",
+  "sha256": "5bd1451a45e6781326726ce7d2d30352f8495993e4aeef2f7af32afaf45f3cda"
+ },
+ "⿊-jp": {
+  "source": "黑-jp",
+  "sha256": "1618c4fd5cfa8b9a3b2afccb78ad10c4b9965ff069773e62d6b4661add6ba6b5"
+ },
+ "⿊-ko": {
+  "source": "黑-ko",
+  "sha256": "13b64cf6d14d4096c50ba4584567eba05ff8acbed17a1c072b3672ddb5ddc608"
+ },
+ "⿋": {
+  "source": "黹",
+  "sha256": "c8568df1b24f0853ec9da6f6ca3ebcc6a8df6257387a67742d8b719c82684a5a"
+ },
+ "⿋-jp": {
+  "source": "黹-jp",
+  "sha256": "a662dbed40b1e65cd7cde7d28b5144b6dab3fd50dce6539dbdb1907da4804dd9"
+ },
+ "⿌": {
+  "source": "黽",
+  "sha256": "12856132ce823bb39cca99dd6d42616c80f942772677a0809052f6d0e5ebcb88"
+ },
+ "⿌-jp": {
+  "source": "黽-jp",
+  "sha256": "dcb513479edbd34803fea7649606e9afcc3402a7140a13a0ce5703fade1633dd"
+ },
+ "⿍": {
+  "source": "鼎",
+  "sha256": "fcee8f53a91633b7953a254403dd9a568cae612059bc7789c23be36b5e94f709"
+ },
+ "⿍-jp": {
+  "source": "鼎-jp",
+  "sha256": "bac81337fc8d161d22b28df3a208c7c36d19b703726af9df7dc2142278dbba8f"
+ },
+ "⿎": {
+  "source": "鼓",
+  "sha256": "5489240986476d1cf36662afd5c0fcb2015d602268177cad272f28c44253434d"
+ },
+ "⿎-jp": {
+  "source": "鼓-jp",
+  "sha256": "24b858c0bb968b89d1682b431ca041c7a805e234129d0aebc0b229e017fd949e"
+ },
+ "⿏": {
+  "source": "鼠",
+  "sha256": "180a95537e64f9c749102e2341ef9e1b9fff345d9373fcc236cff9eb5ced1f8e"
+ },
+ "⿏-jp": {
+  "source": "鼠-jp",
+  "sha256": "56b0a7b6370594d62d571f5abcea0d53d5a57d318deae00a3b1b1bf5c15e9980"
+ },
+ "⿐-jp": {
+  "source": "鼻-jp",
+  "sha256": "3fc30c7d4c79ff90beb2037a1e122bd98da37021f128d62a0621c8958a1f4538"
+ },
+ "⿑": {
+  "source": "齊",
+  "sha256": "7a5e673e35ea451441ec845e6a69f5a39734274890c20d127eae0e0ea36fa923"
+ },
+ "⿑-jp": {
+  "source": "齊-jp",
+  "sha256": "6e6026f3ea6e7e604928ddf3014deecbc2c5a71a70000fdb236487f07e3e8368"
+ },
+ "⿒": {
+  "source": "齒",
+  "sha256": "3362908b77f8cf09eaad7c51d443d5046e95fcac50f79683bc214d85e676101c"
+ },
+ "⿒-jp": {
+  "source": "齒-jp",
+  "sha256": "5cdd2c2c2d7d5995795c236d8fe1009e23e29ca54d6c8f43087c6c7115798b39"
+ },
+ "⿓": {
+  "source": "龍",
+  "sha256": "be9f287493f4c785f54d9fb6fe059fd89d27a3951d1d6832b078a5b4fbfbe5ec"
+ },
+ "⿓-jp": {
+  "source": "龍-jp",
+  "sha256": "bf8a7aec48eaa75dc36f14d6d94fd3ef16a6eccbd4a56f1f84676d3006d2c604"
+ },
+ "⿔-jp": {
+  "source": "龜-jp",
+  "sha256": "6d128d8ad4cfe5205b7005a7ecb502d5712d1921f057fd3deb1c852724d548cd"
+ },
+ "⿕": {
+  "source": "龠",
+  "sha256": "97119fbecc5b0e49026615b426d757522c460429d6d0ef40a05b66e39dbd32ff"
+ },
+ "⿕-jp": {
+  "source": "龠-jp",
+  "sha256": "f2dce3b02ae2d47e6935d7358ca9ecba8b100afd6cc013dc2d420e4f96ecec30"
+ },
+ "豈-jp": {
+  "source": "豈-jp",
+  "sha256": "bd4ee22700310abf7e44967f081b4612f180f81bef6d6516bea81bf08fad505b"
+ },
+ "更": {
+  "source": "更",
+  "sha256": "5e95e399c46393270c0dc5258389862f35ee9650895d4472f1afea9668bcd5f9"
+ },
+ "更-jp": {
+  "source": "更-jp",
+  "sha256": "e426e1da7116503606db083576372cec8da7a93d7967079eac29c3a33f3ed58a"
+ },
+ "車": {
+  "source": "車",
+  "sha256": "4aac763ff988798714781a80b8a624c7fd9d206a82707d2d93e8188983df5f83"
+ },
+ "車-jp": {
+  "source": "車-jp",
+  "sha256": "44080654cba17c2ff3085f4192619e1e5f078f430e5863d07a0fd32825090a07"
+ },
+ "車-ko": {
+  "source": "車-ko",
+  "sha256": "a130a2038d8ed78623345c5b5e8a363bb61f8be82ac502628428356809f5a732"
+ },
+ "賈": {
+  "source": "賈",
+  "sha256": "8f21ac11d4ea4ab92c4495b24ab94f4561fe4bf28550ba505efbffd5abdc9718"
+ },
+ "賈-jp": {
+  "source": "賈-jp",
+  "sha256": "898775f4ebca25f0dad9a398270f3922c7ae04829db03c35a988c9e0aca4a706"
+ },
+ "滑-jp": {
+  "source": "滑-jp",
+  "sha256": "805644291656c0abe822820e30366bceb6b08e2ed9be7a2f2cbfe0f79003b7f5"
+ },
+ "串": {
+  "source": "串",
+  "sha256": "af14cf978a85938320763b376500579c7b487c6f0d372d76993a44a499405f1a"
+ },
+ "串-jp": {
+  "source": "串-jp",
+  "sha256": "a79a5fd6c8c41ee1ad0abead7a8674584357c47cde1a20d6b965463fa7c941f1"
+ },
+ "句": {
+  "source": "句",
+  "sha256": "5f40875128cc785ddd0ce77c550513da374906e03a5c94fecd3578121bdb7bdd"
+ },
+ "句-jp": {
+  "source": "句-jp",
+  "sha256": "502757c824153e07c585e669f086b8ddebc4892f4150504cada81611dcb6e0c2"
+ },
+ "句-ko": {
+  "source": "句-ko",
+  "sha256": "502757c824153e07c585e669f086b8ddebc4892f4150504cada81611dcb6e0c2"
+ },
+ "金-jp": {
+  "source": "金-jp",
+  "sha256": "1f60370b533b50942cccee6e3f0d187a211a9f83b81e4cd59ec2edfc2b894dbf"
+ },
+ "金-ko": {
+  "source": "金-ko",
+  "sha256": "1f60370b533b50942cccee6e3f0d187a211a9f83b81e4cd59ec2edfc2b894dbf"
+ },
+ "喇": {
+  "source": "喇",
+  "sha256": "007b850bb1be01dad3eabc6325ff01ab8c10df8d8aa68c6f19b8efed90ac73f4"
+ },
+ "喇-jp": {
+  "source": "喇-jp",
+  "sha256": "6f1842e9aaa7546eafd9e32ec94bd8fcc092497b4e8e2f69656d0ae8b129ce26"
+ },
+ "奈-jp": {
+  "source": "奈-jp",
+  "sha256": "da15735df2a22b6e6debe2c0a43a63ac606255f3a34a37ae57b1d2b43e3f663b"
+ },
+ "懶-jp": {
+  "source": "懶-jp",
+  "sha256": "f3dd3e4cf5185d8150410d8c0442dd9fedb853a312bddaad2b8bf55d9a9c3293"
+ },
+ "癩-jp": {
+  "source": "癩-jp",
+  "sha256": "eef7d49fbab8c87fd0e5a5bbd700ee047a06214f5b75ab8c4195ee249d258830"
+ },
+ "羅-jp": {
+  "source": "羅-jp",
+  "sha256": "c59020a5537044e43d92c98f0995e80725c314cd357969cfcc987b76ebe1e54c"
+ },
+ "蘿-jp": {
+  "source": "蘿-jp",
+  "sha256": "976342ae32ba7318a148393cb7f8cd963af57fe9db6c9e5397331e81f9f0580f"
+ },
+ "螺-jp": {
+  "source": "螺-jp",
+  "sha256": "f8535554f667934c40b16d67a11a650fff9fef45a516a7339a40416ca05d72f5"
+ },
+ "裸-jp": {
+  "source": "裸-jp",
+  "sha256": "a23f2ecd93c16acb91e10b6ebd221be68a4b3c59d5e955c315a0755c64c1dd92"
+ },
+ "邏-jp": {
+  "source": "邏-jp",
+  "sha256": "7a12832f806c9558fdbd04393e7bccf4a0037bd647a9c6bfef199e291b5ea679"
+ },
+ "樂-jp": {
+  "source": "樂-jp",
+  "sha256": "e41911cdf99fd9686a302c7b1fbddb8a7f3476ee855b5e230748feb3f97876d2"
+ },
+ "樂-ko": {
+  "source": "樂-ko",
+  "sha256": "e41911cdf99fd9686a302c7b1fbddb8a7f3476ee855b5e230748feb3f97876d2"
+ },
+ "洛": {
+  "source": "洛",
+  "sha256": "1687535becb4980a25d8fe439f9449b79eb006de27b18a89981955aa5ac135e7"
+ },
+ "洛-jp": {
+  "source": "洛-jp",
+  "sha256": "61c2356c41e8e19eb021f094a80b542193f2d652ff02d2aaf3f5b30c85066555"
+ },
+ "烙-jp": {
+  "source": "烙-jp",
+  "sha256": "a72d20c08d80c295d2c501c7c3ef33837d78e65c52f611a0adee1008a4a6d94b"
+ },
+ "珞": {
+  "source": "珞",
+  "sha256": "969d096c0e47c2999fe350cf9fa59f258ef2e5aef69cd183c12972a93e435370"
+ },
+ "珞-jp": {
+  "source": "珞-jp",
+  "sha256": "138e0a7b43bec7e2f6c61c89fc4f91c373a418061e57dafb97ebe44764e46b37"
+ },
+ "落-jp": {
+  "source": "落-jp",
+  "sha256": "48fb2bfe6a2820a02c66b937cd6ffcfec2f195929b515245e139ffba4a690235"
+ },
+ "落-ko": {
+  "source": "落-ko",
+  "sha256": "0f2e41160b25863dd33c3f54bce082212d7259e7eef8a7c80efdaea2819a568e"
+ },
+ "酪-jp": {
+  "source": "酪-jp",
+  "sha256": "b4ee7c3d05f0092ea409278e242f548b5da4ce14943731a71bbda8bf8458c68f"
+ },
+ "駱": {
+  "source": "駱",
+  "sha256": "dc043358bbbd0fafe3dcee025e7442f018751c383a3e4ca042267ddf51fc9512"
+ },
+ "駱-jp": {
+  "source": "駱-jp",
+  "sha256": "788764721eaa57be18fd047d967f8433f0b6603191e42202e2d925303ecadbf7"
+ },
+ "亂-jp": {
+  "source": "亂-jp",
+  "sha256": "dc14be8f5c8ed582138612ce3accfeb458d43f1c1d8d568fd8524f7c3e5f6077"
+ },
+ "卵-jp": {
+  "source": "卵-jp",
+  "sha256": "adcfc1bd0559ee4002fd2a4ed5fd403102e21fa25c13dfa6e165c370f380eb07"
+ },
+ "爛-jp": {
+  "source": "爛-jp",
+  "sha256": "874d7d7169c991b709744d936e9ea33cb0dd15474f612f778634dcf1695be19d"
+ },
+ "鸞-jp": {
+  "source": "鸞-jp",
+  "sha256": "f49e08957ee708920b94c1eec5dbd80c78006d39d55b130b3e1ca0c168cf1402"
+ },
+ "嵐-jp": {
+  "source": "嵐-jp",
+  "sha256": "9da22d6736cbc8f6e05e316005a941092f19703ff219c90f4cd598b0c19adac9"
+ },
+ "濫-jp": {
+  "source": "濫-jp",
+  "sha256": "f49e1b64fbc2ba38412805ed5bb656d6f810f8cd6da9ee7677a27465267b8a87"
+ },
+ "藍-jp": {
+  "source": "藍-jp",
+  "sha256": "dbd9d925a0993d0077f70bb56815dd31d224efe0eab742e7382bb50813618d5c"
+ },
+ "襤-jp": {
+  "source": "襤-jp",
+  "sha256": "cd082fa64cd79f35023768503734cb45ec1af890308ceaa2ae4643ec9aae52f2"
+ },
+ "拉-jp": {
+  "source": "拉-jp",
+  "sha256": "6136327f8edddf2247a03add7899731222e647b033334bd1beb25a9a82012b96"
+ },
+ "臘-jp": {
+  "source": "臘-jp",
+  "sha256": "7ea72673b2b42e7b9e92010c9facffb6da074b40b6c21a746c38865551d9cbc5"
+ },
+ "蠟-jp": {
+  "source": "蠟-jp",
+  "sha256": "0ae9176fbb367153535713e071b3363ee7b07154d2c622abcc9e6fd9c139b8f7"
+ },
+ "朗-ko": {
+  "source": "朗-ko",
+  "sha256": "c2aee6a0348893e691151bc45575b7ec7b55e686dbcd988277b7fdbb98b4a39a"
+ },
+ "浪-jp": {
+  "source": "浪-jp",
+  "sha256": "5e6f42abca747839ea7eb8fd91cdfa86b4b4caf1cd104d988407e6acc874e1e3"
+ },
+ "狼-jp": {
+  "source": "狼-jp",
+  "sha256": "37179d9c93b5c141ecf07472bfb0f2e32badf063739c2240bb17cade5f614797"
+ },
+ "郎-jp": {
+  "source": "郎-jp",
+  "sha256": "12ceb53799beea46b3a1d93d0e79c5b03a3f1e335f6d3afa3c761f9938d98ac3"
+ },
+ "來": {
+  "source": "來",
+  "sha256": "d5e4aba4c3d6a4cac89a54ace08d7e5d0bf3e5f7d9833e8a5fae9f4164a042c9"
+ },
+ "來-jp": {
+  "source": "來-jp",
+  "sha256": "a7a7a5ecbe5e901114dbd5466b077dfa098f4dfe83eb7c01d41b15d45806a81d"
+ },
+ "來-ko": {
+  "source": "來-ko",
+  "sha256": "a7a7a5ecbe5e901114dbd5466b077dfa098f4dfe83eb7c01d41b15d45806a81d"
+ },
+ "冷-jp": {
+  "source": "冷-jp",
+  "sha256": "6fdb5e2d4d64a68bec22b5512ee45a41019b9296a0cd0af6e82ef012f3430d6d"
+ },
+ "冷-ko": {
+  "source": "冷-ko",
+  "sha256": "773f3df2065cce6b9ff6c77db61b0d2488d3f00f0d9b01bdd29ceba5cb42e865"
+ },
+ "勞-jp": {
+  "source": "勞-jp",
+  "sha256": "26398e4bfd9fe4dc662f14de7b7b4c7f417b54d0d887668459c4d6d4f00832e7"
+ },
+ "勞-ko": {
+  "source": "勞-ko",
+  "sha256": "26398e4bfd9fe4dc662f14de7b7b4c7f417b54d0d887668459c4d6d4f00832e7"
+ },
+ "櫓": {
+  "source": "櫓",
+  "sha256": "b72b605e635d196365fbb3f4c9c41de15dd5560d2c67413ef2b147e13bf19c6b"
+ },
+ "櫓-jp": {
+  "source": "櫓-jp",
+  "sha256": "f7a44fd655fc314b32ead6db5d61c36be75395f79c3b2bc410b1c6ba3718f8c0"
+ },
+ "爐-jp": {
+  "source": "爐-jp",
+  "sha256": "5cbb01f96e70192c20385a08887b8019be98d0c988650bddeadfe68d29bbf4b7"
+ },
+ "盧-jp": {
+  "source": "盧-jp",
+  "sha256": "33ba0806ad613642c220e3754b4b04d3b82b7f03b710055a99468c324a00b1ff"
+ },
+ "老-jp": {
+  "source": "老-jp",
+  "sha256": "5d618321a3902b007c3214db7982bbfc526b5e2fef8cf7447865be9b8747b89d"
+ },
+ "老-ko": {
+  "source": "老-ko",
+  "sha256": "5d618321a3902b007c3214db7982bbfc526b5e2fef8cf7447865be9b8747b89d"
+ },
+ "蘆-jp": {
+  "source": "蘆-jp",
+  "sha256": "0f8883e05a8b22072410cfc60c0943047da9341a14271e70958523a4b6871b85"
+ },
+ "路": {
+  "source": "路",
+  "sha256": "4fc1e8fa3e00667f3c229258597ab745e9354e2a1cb17add330bcd1718a0e7f2"
+ },
+ "路-jp": {
+  "source": "路-jp",
+  "sha256": "520109beb6cf4323c5aeef36bf2d7ac1f92f950e762527644d3e7ccd50fdd5f2"
+ },
+ "路-ko": {
+  "source": "路-ko",
+  "sha256": "520109beb6cf4323c5aeef36bf2d7ac1f92f950e762527644d3e7ccd50fdd5f2"
+ },
+ "露-jp": {
+  "source": "露-jp",
+  "sha256": "02c8ba75e81ef6fb035f61222aebcb66e82a5c6f08e9f497d5a569a71c04fc22"
+ },
+ "魯": {
+  "source": "魯",
+  "sha256": "809325bd3ab5d4c228ce7d11797ef4b7390e5914bf3b4a619539b00318a6dcb8"
+ },
+ "魯-jp": {
+  "source": "魯-jp",
+  "sha256": "8609ee7b934a48818dea4ec3b4c23bd0572f1f212abc840b17c572b786d59f35"
+ },
+ "鷺": {
+  "source": "鷺",
+  "sha256": "ddfe7529cd3e0aea33008cb6444d03db91aec3c7e496333d66fe8caa4f1263e2"
+ },
+ "鷺-jp": {
+  "source": "鷺-jp",
+  "sha256": "8fbe800a143e350d9c669f0b8976416e6e3c3acca35238c8a0e6739622b440d6"
+ },
+ "碌-jp": {
+  "source": "碌-jp",
+  "sha256": "755f58d6d3e3bbc4f171e8c8a0b3560a08745ee26c88a43a21f20ee32a6186aa"
+ },
+ "祿-jp": {
+  "source": "祿-jp",
+  "sha256": "83a8c34c88f340ead3086c88eaee971863d3fb6d4f43c3995b5294409ab77f0f"
+ },
+ "綠-jp": {
+  "source": "綠-jp",
+  "sha256": "5886a94bddc1727b6eb78605497ad6e76250e9cd443a7f9b719d2556cb9ab068"
+ },
+ "綠-ko": {
+  "source": "綠-ko",
+  "sha256": "5886a94bddc1727b6eb78605497ad6e76250e9cd443a7f9b719d2556cb9ab068"
+ },
+ "錄-jp": {
+  "source": "錄-jp",
+  "sha256": "845ab52b21e99b01691fbe90cb1a954066b509f55a9a5e7425a0e2a4852c9706"
+ },
+ "鹿-jp": {
+  "source": "鹿-jp",
+  "sha256": "7eebecf1b5cb281f2f6094883f2d104736e3f37b856ad875d0756f76e53426a5"
+ },
+ "論-jp": {
+  "source": "論-jp",
+  "sha256": "b3bf5afc096590bf142a6aff89f6a1963855605f5913aae1750d4e68d9475d80"
+ },
+ "壟-jp": {
+  "source": "壟-jp",
+  "sha256": "05177e61f4b94ad1005c0912abab5332d8e70bb0d1f6a8b90dd919e124e0a5e2"
+ },
+ "弄": {
+  "source": "弄",
+  "sha256": "f23cea048a90eec1622a130d36adff4dc03ab403b77f307b1ae4b56bc5682853"
+ },
+ "弄-jp": {
+  "source": "弄-jp",
+  "sha256": "17ddd228dbcad9f0e439795d0368ba86f1e0f75b46c3b5491634719981132bd3"
+ },
+ "籠-jp": {
+  "source": "籠-jp",
+  "sha256": "d171bf894245611de3adb585f1868868cbde19b36ccd8fb773ab9fc00db2ffd8"
+ },
+ "聾-jp": {
+  "source": "聾-jp",
+  "sha256": "69e3fd729f3236be0aba1de41ff511193785a0118513511418d4d823d9a7e133"
+ },
+ "牢-jp": {
+  "source": "牢-jp",
+  "sha256": "08d8433e9fe02c3e8c9a922505b9f8262ed0c7e3dcf62b229de8d9424faa130c"
+ },
+ "磊": {
+  "source": "磊",
+  "sha256": "257bde769581aa77b0ea6b36b525b3a136321e98d75abc0a7341a0d9c3ef50b5"
+ },
+ "磊-jp": {
+  "source": "磊-jp",
+  "sha256": "f51b0c85d8366321cb2f082f2c8504e6b1a52af3d5c6435d78820e52f59b2e4e"
+ },
+ "賂": {
+  "source": "賂",
+  "sha256": "6f419da44527412fa72035ce5ebb09fb4f4018d64520fb76df6e05eb9a42a4c2"
+ },
+ "賂-jp": {
+  "source": "賂-jp",
+  "sha256": "d51dd824d980ac1ada61cfc5e79329c76ee4011b8617ad7adb488643a45f41cf"
+ },
+ "雷-jp": {
+  "source": "雷-jp",
+  "sha256": "6aa0db4f08859229decb6861acf918ff8bcbadd80b3825c91f23b0ed283721e7"
+ },
+ "壘": {
+  "source": "壘",
+  "sha256": "5a9a26bd9f5448a2fef497793a001b96fc07faad85e54dffacf8b07e8f1ce62c"
+ },
+ "壘-jp": {
+  "source": "壘-jp",
+  "sha256": "1074ae1e45a5fae17aff664e6df4ad826b2ff4d3957adb4850caa4581e46fa7b"
+ },
+ "樓-jp": {
+  "source": "樓-jp",
+  "sha256": "6887bee5d04d12468747138894146d961fb8941b83672475afeb6cc57d946ea3"
+ },
+ "淚-jp": {
+  "source": "淚-jp",
+  "sha256": "37ad253f7e59aa5a09c438cc423b9071bf0e69a865482d4f11a621091a21bc9b"
+ },
+ "漏-jp": {
+  "source": "漏-jp",
+  "sha256": "5a98a30dc687cbf9949c23a5838ee264d4cc4c67b2d41dac2442ca0917184f3a"
+ },
+ "累-jp": {
+  "source": "累-jp",
+  "sha256": "437b3ac58d4608eebc894c98322aeeda4367eebfab7722eb74e827edc3cbe5eb"
+ },
+ "縷-jp": {
+  "source": "縷-jp",
+  "sha256": "6829d445fb9c39c37d14cb5de3004110e840b4394540ad149163b1ad3bf52a1e"
+ },
+ "陋-jp": {
+  "source": "陋-jp",
+  "sha256": "0d233ab731452a2119be27de5c97cb04c9b35b32c8ff3e26b5fe3bfdcdfe40b2"
+ },
+ "勒": {
+  "source": "勒",
+  "sha256": "7c6baa2cf0eeef88aefb13c6945ed85a62e54daabe1431774b355ab0f444415c"
+ },
+ "勒-jp": {
+  "source": "勒-jp",
+  "sha256": "65c4e271fb943e5d52e723d8707eac2f278a25d8245604bcf38d4d68f2ab6007"
+ },
+ "肋-jp": {
+  "source": "肋-jp",
+  "sha256": "49e4a2be2daeed55787a7c4ec8d091852c9663494b882604b73d55766bd99335"
+ },
+ "凜-jp": {
+  "source": "凜-jp",
+  "sha256": "6191a59d62570eb207a3d1579e1cf0ca07fc406defb1d297705f7134ea4e82f1"
+ },
+ "凌-jp": {
+  "source": "凌-jp",
+  "sha256": "45af812ae3f5a670973521e8a396cce0a104d8d1a2bafc951d8e425f324a4d1e"
+ },
+ "稜-jp": {
+  "source": "稜-jp",
+  "sha256": "344f3f151b51562b89c4a33c64d32a54b68f2114c1601a0f0c1bfdf56cdf1432"
+ },
+ "綾-jp": {
+  "source": "綾-jp",
+  "sha256": "de3cfa8b1b27cf142a3e77db5591803ba2b6aed3691212d7018ae074ec12696f"
+ },
+ "菱-jp": {
+  "source": "菱-jp",
+  "sha256": "585df9dbf1ae7a8a4f8b5540b6a4e513f9aef4443302081befa0174c629823bb"
+ },
+ "陵-jp": {
+  "source": "陵-jp",
+  "sha256": "22c84fbad499bbfeb13a71276392f3c665580934ffa9099168af48c3de4f8d29"
+ },
+ "讀-ko": {
+  "source": "讀-ko",
+  "sha256": "b4c11da96cbc70e8b52d52978d43d79579a04bbc5078ff9ff909bedddc627f93"
+ },
+ "樂-jp": {
+  "source": "樂-jp",
+  "sha256": "e41911cdf99fd9686a302c7b1fbddb8a7f3476ee855b5e230748feb3f97876d2"
+ },
+ "樂-ko": {
+  "source": "樂-ko",
+  "sha256": "e41911cdf99fd9686a302c7b1fbddb8a7f3476ee855b5e230748feb3f97876d2"
+ },
+ "諾-jp": {
+  "source": "諾-jp",
+  "sha256": "b5189905cac8ed11faf4be377c4f525c14723939876469b2d652a40710cb01a8"
+ },
+ "丹": {
+  "source": "丹",
+  "sha256": "ab7accca26d641705a1688f6307a18fe73961da543663084aa593f6a7e10fdc7"
+ },
+ "丹-jp": {
+  "source": "丹-jp",
+  "sha256": "2ffd86d4716b0cd9b7d766d44a74b6c4b93b651137ce4f7dc8fcd0659363363f"
+ },
+ "寧-jp": {
+  "source": "寧-jp",
+  "sha256": "6f6e4792a46e40e88bc0e48a262bbe4f8be2b53a1ca90f1c4ffad2e737a51910"
+ },
+ "怒-jp": {
+  "source": "怒-jp",
+  "sha256": "019dc258fe37779503ea82c7dc8e89b4e6e56d4c6e07fb26ae92312f31d2b5b4"
+ },
+ "率-jp": {
+  "source": "率-jp",
+  "sha256": "a4651cd06e3ff70ab9fe6cc1251ac015c9fdf2b0363419c9e8ccd63c41704109"
+ },
+ "異": {
+  "source": "異",
+  "sha256": "f7d5ac980f4b95e27424431155f26c3085ba164a0511ff6442e8a13e80763708"
+ },
+ "異-jp": {
+  "source": "異-jp",
+  "sha256": "93767e75bbc30f7c8d45826d466331b64f18aa703d1313c73e3037447562741b"
+ },
+ "北-jp": {
+  "source": "北-jp",
+  "sha256": "814eec1752796cfd4b41042fe06032c6afadee52c79bce2fbaa8c2b0dd987bd1"
+ },
+ "北-ko": {
+  "source": "北-ko",
+  "sha256": "6615aaa239ed8cce01d49461209d2a4a935388c1045f9e06a002d03e012b2ae1"
+ },
+ "便": {
+  "source": "便",
+  "sha256": "ce0a14a78ac9c2d2fcc2562d0b38c49bd6fe563ab3a8ee6db5b58083da567cc0"
+ },
+ "便-jp": {
+  "source": "便-jp",
+  "sha256": "7c80f31bad34e901607b573232b00b67cd19204c03616504ca401cb6ad5bff27"
+ },
+ "復-jp": {
+  "source": "復-jp",
+  "sha256": "303dbacc155bc9df08570fe9fbbab48e3295b3bb10074f48fcc1e567efcdf171"
+ },
+ "不": {
+  "source": "不",
+  "sha256": "2b4d1cabdf4af0788cba2d2e4645b87b4a56cdcc33907d2f61205bfd607572b6"
+ },
+ "不-jp": {
+  "source": "不-jp",
+  "sha256": "4cbb14e591f1aeb1ca205aea839ea4d97eaf38c57aed60d569c7dc9aff387b71"
+ },
+ "不-ko": {
+  "source": "不-ko",
+  "sha256": "4cbb14e591f1aeb1ca205aea839ea4d97eaf38c57aed60d569c7dc9aff387b71"
+ },
+ "泌-jp": {
+  "source": "泌-jp",
+  "sha256": "0695ad9e202ad02b200b42a8a73d6c3e14fd31e75255a9bf300ce55f8ff1dd87"
+ },
+ "數-jp": {
+  "source": "數-jp",
+  "sha256": "efd8565c117522e96cfe6cb818aad4996e45f9a0895ee1aea1fee30921b34313"
+ },
+ "數-ko": {
+  "source": "數-ko",
+  "sha256": "f1017e8f863e710bdc734a9c86fac9906a8e50a02d0b468f860c102b68e201fb"
+ },
+ "索-jp": {
+  "source": "索-jp",
+  "sha256": "02c6565f30d78f99ea1bddf11d7adf0dfeeb6985131ba709a581f214c6d842f0"
+ },
+ "參-jp": {
+  "source": "參-jp",
+  "sha256": "87322ae7c64fbd43e29e2fcfd0c1fe562262dda3c9e416c5818c75ed994cef5e"
+ },
+ "參-ko": {
+  "source": "參-ko",
+  "sha256": "100136fd5dd089b40e7a294a90e7f68130166bae2a01273161204321bebc5501"
+ },
+ "塞-jp": {
+  "source": "塞-jp",
+  "sha256": "e9923e29598729c2cf213c509d4cf8b504b8ce51a099693e20570303b18a7993"
+ },
+ "省-jp": {
+  "source": "省-jp",
+  "sha256": "ca78d7a29153b475ec6f534373278f1631ca8e8b45d074a6538caa7e8802e763"
+ },
+ "省-ko": {
+  "source": "省-ko",
+  "sha256": "ca78d7a29153b475ec6f534373278f1631ca8e8b45d074a6538caa7e8802e763"
+ },
+ "葉-jp": {
+  "source": "葉-jp",
+  "sha256": "2b67c6b31f01d1e66347b93f389d6c719d10838d452d8801b78ed1c10e3fba08"
+ },
+ "葉-ko": {
+  "source": "葉-ko",
+  "sha256": "2b67c6b31f01d1e66347b93f389d6c719d10838d452d8801b78ed1c10e3fba08"
+ },
+ "說-ko": {
+  "source": "說-ko",
+  "sha256": "030189e0ad4fe1087171956e5f80bb3c89af65998288227394647736215e8bcc"
+ },
+ "辰-jp": {
+  "source": "辰-jp",
+  "sha256": "a3cce49e88743ea2588e34f43141c8440cb4e3ba512d50c49f1c245f369e48a8"
+ },
+ "沈": {
+  "source": "沈",
+  "sha256": "dee151f49ff9a91a0d19b951a916397d6821ca2d586b981a47b04a9e0f270beb"
+ },
+ "沈-jp": {
+  "source": "沈-jp",
+  "sha256": "322d90fe57dbd3b7b50cf16c475760e6d8fed0c5e19800235ef2e7608722b4c6"
+ },
+ "拾-jp": {
+  "source": "拾-jp",
+  "sha256": "8ae138351130bfac641b9fd37d04c1ee4b180afe4515be38084d7e6ac89b432c"
+ },
+ "若-jp": {
+  "source": "若-jp",
+  "sha256": "1239761eda1d80f7008a90af05bdafbd5730eafeeec55752e849f8e046d2ed5e"
+ },
+ "掠-jp": {
+  "source": "掠-jp",
+  "sha256": "19795ac919678f64a5140f4d533e0fa63a2a137c0446e28d6fac5222d0bee694"
+ },
+ "略": {
+  "source": "略",
+  "sha256": "ef87ef1539b90ed6f0b1bd169ea5ac6e3d0582c456eedd15716e84e5b405cd56"
+ },
+ "略-jp": {
+  "source": "略-jp",
+  "sha256": "6f1ffc11717443133c330329745ba6719136648c3e5b65aec610dc92800299e5"
+ },
+ "亮-jp": {
+  "source": "亮-jp",
+  "sha256": "1c880ed78ba5ad3470738219ed72447e3a328f785df682f85194fe1a39c8a707"
+ },
+ "兩-jp": {
+  "source": "兩-jp",
+  "sha256": "e43fac299f8988e68763b4797ce7cf167a4ed923adaeb486e05570f5456f94e6"
+ },
+ "凉": {
+  "source": "凉",
+  "sha256": "49ec973d16991b0d6cedc6da138f36a6d2cc0696d4f195552cfbc3a5196c8982"
+ },
+ "凉-jp": {
+  "source": "凉-jp",
+  "sha256": "33b72415788d18c6ae5354a42aed030727fa334500957ff3afe5baf66cad5456"
+ },
+ "梁-jp": {
+  "source": "梁-jp",
+  "sha256": "262388a240c0eb2546e06edfc91a358449f3bb1d25e7c7bb1b7a6fc02ee88b2f"
+ },
+ "糧-jp": {
+  "source": "糧-jp",
+  "sha256": "43a31626dc5362d8e4a029017d5552ae6fbcdf96da880171f3a4740049e937b5"
+ },
+ "良-jp": {
+  "source": "良-jp",
+  "sha256": "f273a441b6122006f3868775c8745c14c6ee42f59d2109e49500eefb1a00e82b"
+ },
+ "良-ko": {
+  "source": "良-ko",
+  "sha256": "f273a441b6122006f3868775c8745c14c6ee42f59d2109e49500eefb1a00e82b"
+ },
+ "諒-jp": {
+  "source": "諒-jp",
+  "sha256": "179e18e480a790f98b5a8d367e6e8f30c8bdd1ae69fc705ad1cd02851f5834d2"
+ },
+ "量": {
+  "source": "量",
+  "sha256": "b33905c102d81ae70622efedcd771c5063131b238b806ffeeb0619f467e262ea"
+ },
+ "量-jp": {
+  "source": "量-jp",
+  "sha256": "8b7a53769da8dccd6a1a2e8c748307a0993d56bccf312801ae71e0c7b839f751"
+ },
+ "量-ko": {
+  "source": "量-ko",
+  "sha256": "b8ea5a05a453d52caa0796b6db5c0b9d732232f0610039a4c69d8e406b32f89d"
+ },
+ "勵-jp": {
+  "source": "勵-jp",
+  "sha256": "845a157f73cefa3d638844cf37292280f184cb61058ba38da43ab45b02a5a2dd"
+ },
+ "呂": {
+  "source": "呂",
+  "sha256": "b512456321f741a4eeb40811f4cdb21bf387d82f1ccfcf7fb3cc7f59a204579e"
+ },
+ "呂-jp": {
+  "source": "呂-jp",
+  "sha256": "0d903efd064abeaae5121551cfd22faaede0478fa0a44e50d605453304672900"
+ },
+ "女-jp": {
+  "source": "女-jp",
+  "sha256": "56c7c3d0a6d1475f09c1256511b0bb95bee1df5fd384981f16c52a95dfefa31b"
+ },
+ "女-ko": {
+  "source": "女-ko",
+  "sha256": "40888c5d822fc9a6e847dc9b838f1f3572a6970f942bdeabe5fff0c5a6ee4866"
+ },
+ "廬-jp": {
+  "source": "廬-jp",
+  "sha256": "70d9ec87a349168704d750c18ed67a3351fde130d73489aab3e51334c0eb74ca"
+ },
+ "旅-ko": {
+  "source": "旅-ko",
+  "sha256": "bf8bb6078b6fb8da415b89bdc7eee3d69d112e4169b590bc0bed5e724a101510"
+ },
+ "濾-jp": {
+  "source": "濾-jp",
+  "sha256": "1ab92d3b7de4bfa2fdc5124df81393c777f7fe3785d661a2c4a051c037d06c87"
+ },
+ "閭-jp": {
+  "source": "閭-jp",
+  "sha256": "6ff7d650cb986b63ee9c8b9681511a827aa85b2744651d47bf6753d83ac4804e"
+ },
+ "驪-jp": {
+  "source": "驪-jp",
+  "sha256": "a82a1f8e30a2426704905bd5c226790b3539998c2abbc2eb28861c7e832bc6f0"
+ },
+ "黎-jp": {
+  "source": "黎-jp",
+  "sha256": "ca69b755a6f7dd23a694308d0e054139d8589c9deccc7f2a1c25b5c347fbccf7"
+ },
+ "力": {
+  "source": "力",
+  "sha256": "c51740470368f15b32d3f8ee1d7b0c93b6aa92c015f286c27137adfb2d7844a3"
+ },
+ "力-jp": {
+  "source": "力-jp",
+  "sha256": "84344bcf6a6e7b34423ad55bcf356d609679029cd6d85dc977d6f67bda68dd70"
+ },
+ "力-ko": {
+  "source": "力-ko",
+  "sha256": "84344bcf6a6e7b34423ad55bcf356d609679029cd6d85dc977d6f67bda68dd70"
+ },
+ "曆-jp": {
+  "source": "曆-jp",
+  "sha256": "2ad1a6cb89dac0203ab20cd81879612e4dae2d3bf0a495c840194a5b589f4199"
+ },
+ "歷-jp": {
+  "source": "歷-jp",
+  "sha256": "11a440d861e4e6683f066f62c7cc37f5f33d06310a7fa61462aa4dc31c3b18ee"
+ },
+ "歷-ko": {
+  "source": "歷-ko",
+  "sha256": "11a440d861e4e6683f066f62c7cc37f5f33d06310a7fa61462aa4dc31c3b18ee"
+ },
+ "年": {
+  "source": "年",
+  "sha256": "2da9f7d7526442de1cad442cce66970ac1b41f72c2a388dc851d503ebab554c0"
+ },
+ "年-jp": {
+  "source": "年-jp",
+  "sha256": "b373b61653a590530446bcc325d6b37e4c03a8db20ce0b3a72f7bc9b1343a586"
+ },
+ "年-ko": {
+  "source": "年-ko",
+  "sha256": "a234be1743a306ffed748b8ee1d9170ff8cf844c19eebe2f10a7e6ab92b0f8eb"
+ },
+ "憐-jp": {
+  "source": "憐-jp",
+  "sha256": "e2a05e5242c1b323b02e99615011bd67ea153474a8c11226fe0f95e1bb928668"
+ },
+ "戀-jp": {
+  "source": "戀-jp",
+  "sha256": "8c8ba5c596f4fa4a8049265e8a13cd1a9295759481012ef0aa30ccacca994941"
+ },
+ "漣-jp": {
+  "source": "漣-jp",
+  "sha256": "528cacac101b8a7040c7b389f4670121085e45f814a445bcdbf0304d5ebdfb34"
+ },
+ "煉-jp": {
+  "source": "煉-jp",
+  "sha256": "9c0bb764834bb8677467146fc70b6a851e55f0b7c53cd76e538fa9291c7d4ecc"
+ },
+ "練-ko": {
+  "source": "練-ko",
+  "sha256": "0036cc1d7bbb4851491a9516b85623ce20ad2ccbc2e2ebc8940db66e3b92d377"
+ },
+ "聯-jp": {
+  "source": "聯-jp",
+  "sha256": "b9f85eea3c48fea4781a8c35c152a049365354ff6f4c238f29e91c6309f11088"
+ },
+ "輦-jp": {
+  "source": "輦-jp",
+  "sha256": "12a769964e7d9bf452bd066e3abe7f28a214a50c8b56cc697c8a8deb6d1d9dbd"
+ },
+ "鍊-jp": {
+  "source": "鍊-jp",
+  "sha256": "d45ec178ff13856d05ed72997d21f92726c6951752fbaae7025b14f7d97125bf"
+ },
+ "列-jp": {
+  "source": "列-jp",
+  "sha256": "cb005cfd3d5ba60916fa3298896ffb0ca0798b7ccb791aac0c302bc862d84f00"
+ },
+ "劣-jp": {
+  "source": "劣-jp",
+  "sha256": "f446f270df3bf8b6d20352392e313a6cb1dbf1e1ccdc05b8e4508ef8ce5f984a"
+ },
+ "咽-jp": {
+  "source": "咽-jp",
+  "sha256": "ce49145c677ff03693b993bc91b896eca14a815df39bc6c3839c6cdfc8747538"
+ },
+ "烈-jp": {
+  "source": "烈-jp",
+  "sha256": "460b2333589544b729884d49dc6cfa6214e8661ae4cf896e095449ee1f33ce72"
+ },
+ "裂-jp": {
+  "source": "裂-jp",
+  "sha256": "b592ed8300706f2e1ed56feb3247296ed1019532c57196bfd160d1734b6a5a59"
+ },
+ "說-ko": {
+  "source": "說-ko",
+  "sha256": "030189e0ad4fe1087171956e5f80bb3c89af65998288227394647736215e8bcc"
+ },
+ "念-jp": {
+  "source": "念-jp",
+  "sha256": "332ce8c39925fc0deb5c82c96e550a3e271ce0bbe0102ac087a7e20cdd25d71d"
+ },
+ "念-ko": {
+  "source": "念-ko",
+  "sha256": "9156f3f7683d9f0bdf3b0ce1e65cd7bc3a2f17b92dd87b69abff5b05a0f95848"
+ },
+ "捻-jp": {
+  "source": "捻-jp",
+  "sha256": "b02d1b63742feefe427bf4032f4eb14b9c18eb77b8c99629d4b7691826712747"
+ },
+ "簾-jp": {
+  "source": "簾-jp",
+  "sha256": "5f497aff403a0fe966c868523b88259c3c6c21c3374bf95c66194f3dce605234"
+ },
+ "獵-jp": {
+  "source": "獵-jp",
+  "sha256": "2d915c2d341c7b2dde40eec2f847f0243b7c1416c12be0bd039d7dec14aed8c2"
+ },
+ "令-jp": {
+  "source": "令-jp",
+  "sha256": "8e9b568abb209d7df13220a14b156a98fa62aa98bc615c7e09c12d1a13a5763c"
+ },
+ "令-ko": {
+  "source": "令-ko",
+  "sha256": "8ea9f3a3511405d5188bcb54171278f4d29f6ce7691f667957baa6ce8207ca06"
+ },
+ "囹-jp": {
+  "source": "囹-jp",
+  "sha256": "052a8b7577ffd9c98211a9c44894b24874fe7b4ba2eb6de32ee307d34fb0d5e9"
+ },
+ "寧-jp": {
+  "source": "寧-jp",
+  "sha256": "6f6e4792a46e40e88bc0e48a262bbe4f8be2b53a1ca90f1c4ffad2e737a51910"
+ },
+ "嶺-jp": {
+  "source": "嶺-jp",
+  "sha256": "a604d9273280956fc1fc0c9dfc54a4807dbb05b6aa214e0404cef684509a85e5"
+ },
+ "怜-jp": {
+  "source": "怜-jp",
+  "sha256": "ace3b66526573c6e6887f25abafe9ebf2d2c90c4a608dd4996ee22ec2ab75647"
+ },
+ "玲-jp": {
+  "source": "玲-jp",
+  "sha256": "d4819f4aaad6897a4d52e5b791a433f38f0329113569c76b0875c3ff51bfd028"
+ },
+ "瑩-jp": {
+  "source": "瑩-jp",
+  "sha256": "29bea19b525ad607085a5b8436706371b4af0b69951be0f52d053deb452ce910"
+ },
+ "羚-jp": {
+  "source": "羚-jp",
+  "sha256": "939b98624c85974f59cb802d19863dc42b0a3c1464c59d102cdbb3848e3d26bb"
+ },
+ "聆-jp": {
+  "source": "聆-jp",
+  "sha256": "3723642dc122ceecc8fc9ab05ddeb5497c43e008eaf48ca02202310388047331"
+ },
+ "鈴-jp": {
+  "source": "鈴-jp",
+  "sha256": "122c7a8975234313c5d35ea0e5ee93797d3d2082a89358e7be60dbbef3841fc6"
+ },
+ "零-jp": {
+  "source": "零-jp",
+  "sha256": "9c7b7820c16646337f11038ef2ea404c413a4ccb206360e2e948a8034bc3650d"
+ },
+ "靈-jp": {
+  "source": "靈-jp",
+  "sha256": "c211c2d2747186732fedbecc6ac0bc9ac01a6fe707dc734822722846cf17f7e8"
+ },
+ "領-jp": {
+  "source": "領-jp",
+  "sha256": "9735d926cedc98465384b93c129837cfa1e5df077505898bd31442de12c5005d"
+ },
+ "領-ko": {
+  "source": "領-ko",
+  "sha256": "2b1ed41c70a5188fad38d4d3f988b0dca4bf93586495a8ba298ea4420cba2a7a"
+ },
+ "例-jp": {
+  "source": "例-jp",
+  "sha256": "fd6e43e531cd7648585b0e5af9061a377b0319054c970472022064360623f614"
+ },
+ "例-ko": {
+  "source": "例-ko",
+  "sha256": "d1f0a76cbddcd6a30b414ff9fa659895f4501fbed81375984db5d3302f45ab31"
+ },
+ "禮-jp": {
+  "source": "禮-jp",
+  "sha256": "564edb7ad4dcb3109dc072e06ca79cb283cc8dc31259810f8e20785b4d08813c"
+ },
+ "禮-ko": {
+  "source": "禮-ko",
+  "sha256": "7b2cee2d6a7a621644931e4e7f9b89a759fabda139bc1cf5db0c9c5f3409319c"
+ },
+ "醴-jp": {
+  "source": "醴-jp",
+  "sha256": "3508a9178d40a919ca67a9f66f0e0c9ecf1a40387be27e266c81be2056e66db2"
+ },
+ "隸-jp": {
+  "source": "隸-jp",
+  "sha256": "217ccd1203ea53f4ab11cea0c986a85d9cfbaf663b8f489bb9fdf635e1b7e146"
+ },
+ "惡-jp": {
+  "source": "惡-jp",
+  "sha256": "3c97910bf1f52e838cb1b9763bed47db566e09fdf3d4e58958be13540fbaccd6"
+ },
+ "惡-ko": {
+  "source": "惡-ko",
+  "sha256": "3c97910bf1f52e838cb1b9763bed47db566e09fdf3d4e58958be13540fbaccd6"
+ },
+ "了-jp": {
+  "source": "了-jp",
+  "sha256": "5fd5b23b8c11240ae9181477cc77fd8cabf3643b46839d2b547a7f1f43803e10"
+ },
+ "僚": {
+  "source": "僚",
+  "sha256": "333c17da9d14fe3144e4ff2228a01e52d62c81b4b5ca4995ce5bc2a0655775d9"
+ },
+ "僚-jp": {
+  "source": "僚-jp",
+  "sha256": "b8f7ee8f4f0e8bd1292fa1701c395a58366a70634df585e98bdb569bd092dcea"
+ },
+ "寮-jp": {
+  "source": "寮-jp",
+  "sha256": "da61f235079cee44214675f1347ec9b712d62c91398fe1f45a6600dfea6f243e"
+ },
+ "尿": {
+  "source": "尿",
+  "sha256": "29dd37cac459423cc64c37c4db3e27d58d660a1e718e96d14fdeb1b327c0a901"
+ },
+ "尿-jp": {
+  "source": "尿-jp",
+  "sha256": "e1ccff9f4087604ac2477ab0ddfd7a377cd848cf27ecfc67335a295d08670fa6"
+ },
+ "料-jp": {
+  "source": "料-jp",
+  "sha256": "303f526f3c4ac42d18371099288880622369ba46ab421d17394023dcc0fb0fb3"
+ },
+ "料-ko": {
+  "source": "料-ko",
+  "sha256": "303f526f3c4ac42d18371099288880622369ba46ab421d17394023dcc0fb0fb3"
+ },
+ "樂-jp": {
+  "source": "樂-jp",
+  "sha256": "e41911cdf99fd9686a302c7b1fbddb8a7f3476ee855b5e230748feb3f97876d2"
+ },
+ "樂-ko": {
+  "source": "樂-ko",
+  "sha256": "e41911cdf99fd9686a302c7b1fbddb8a7f3476ee855b5e230748feb3f97876d2"
+ },
+ "燎-jp": {
+  "source": "燎-jp",
+  "sha256": "c978ed6006bf31158275cf2fe803fe9668f36cb30c1686851c5ffce4df256ec1"
+ },
+ "療-jp": {
+  "source": "療-jp",
+  "sha256": "6beebc973db9574dcf6f4e5b2546b9569655b30a464f2ffcc33b4f70f2c23d2f"
+ },
+ "蓼-jp": {
+  "source": "蓼-jp",
+  "sha256": "16c5d10db11956b51cee126a4c4c1138091241502bbbe3e5271b296944aa8781"
+ },
+ "龍-jp": {
+  "source": "龍-jp",
+  "sha256": "bf8a7aec48eaa75dc36f14d6d94fd3ef16a6eccbd4a56f1f84676d3006d2c604"
+ },
+ "暈": {
+  "source": "暈",
+  "sha256": "8bf4aa964297add8f42f85a614242ddd9fae9ab76cba8216f9ba48d8f3e05613"
+ },
+ "暈-jp": {
+  "source": "暈-jp",
+  "sha256": "8e41ddf2a45cb2e93eb3f3b30597d926d0bdb0fc0426a49590daad3f30f63773"
+ },
+ "阮": {
+  "source": "阮",
+  "sha256": "20d8e930c0699c4a43c7972765b3d8f928f4b38c0134635f6f644b826dcc8a87"
+ },
+ "阮-jp": {
+  "source": "阮-jp",
+  "sha256": "19f9bd2763b73476e4f83ca4e86d4c6e8c65e251e144fa76c69be3800f50a3d4"
+ },
+ "劉-jp": {
+  "source": "劉-jp",
+  "sha256": "6463324de888eeaadb00285abb5f57185bac835b42e34bb67933a58b6732b2f5"
+ },
+ "柳-jp": {
+  "source": "柳-jp",
+  "sha256": "016f52497ace52eccab0500634b8db20967977bd5394c8a0c10370936babb156"
+ },
+ "流-jp": {
+  "source": "流-jp",
+  "sha256": "d3df4a67639859b7edd6747788bd86d965cfde96d4bd24c2a61f4988f0f7b0e9"
+ },
+ "流-ko": {
+  "source": "流-ko",
+  "sha256": "bd2d00d5d46a50a86e564d9b9eeafc8c2b6166f00f93afc09367fb8d65504116"
+ },
+ "溜-jp": {
+  "source": "溜-jp",
+  "sha256": "a06ca070dca781deae30326c972207e8721129b1a6991ff627fb72d6b13b5242"
+ },
+ "琉-jp": {
+  "source": "琉-jp",
+  "sha256": "52149b53306ab26daf3ec14a652f0e830de4bd9a7261e9c713769f0cb9cf46da"
+ },
+ "留-jp": {
+  "source": "留-jp",
+  "sha256": "1201986df84f91603a3e26346107d5079357b0b888c35d75a12802815f4f7c21"
+ },
+ "硫-jp": {
+  "source": "硫-jp",
+  "sha256": "047213f0d878a7399f1e7a73ca8312b9c7918655374f5ce7d8f29a137497dc1f"
+ },
+ "紐-jp": {
+  "source": "紐-jp",
+  "sha256": "763bea06c05f9d338008c8a7c4796889443a13d822a5e5e2e726e04f6a08b386"
+ },
+ "類-ko": {
+  "source": "類-ko",
+  "sha256": "32355e49bb781607ad8c2095af7f478c679889067f8dc07b124c2dede4561eab"
+ },
+ "六-jp": {
+  "source": "六-jp",
+  "sha256": "7ef0cb159087f816e42e3d6cffbfce1f22735402ea972f1677a870d600b33d9d"
+ },
+ "六-ko": {
+  "source": "六-ko",
+  "sha256": "7ef0cb159087f816e42e3d6cffbfce1f22735402ea972f1677a870d600b33d9d"
+ },
+ "戮-jp": {
+  "source": "戮-jp",
+  "sha256": "44c2e3a34f14ab8475b88b4dd472b0bb917bc0c08966fa62b275ac88c898e87a"
+ },
+ "陸-jp": {
+  "source": "陸-jp",
+  "sha256": "cf395bed20458b8e8f380aa86d242d84c3bdab592edca29d579a2d838de1d838"
+ },
+ "陸-ko": {
+  "source": "陸-ko",
+  "sha256": "778f8fb9854a045164a1fc7a5cf53d16256a19a7b85a937cb88c29a797be569f"
+ },
+ "倫-jp": {
+  "source": "倫-jp",
+  "sha256": "98fdf2947c938d456561398b1e6a15aa64a4df96a87d6c78611262ca00250a56"
+ },
+ "崙-jp": {
+  "source": "崙-jp",
+  "sha256": "8988e442fe27eb5f40e11de0ffbd2d888c1b593b24600876f33f8aeb742d9eda"
+ },
+ "淪-jp": {
+  "source": "淪-jp",
+  "sha256": "917f81e9330710800fe2b1e8550662273995bac85f891be9e665daccdd040558"
+ },
+ "輪-jp": {
+  "source": "輪-jp",
+  "sha256": "dc8915820df811146a36127ef55f334805c8479dfde09840303daabb754d70c0"
+ },
+ "律": {
+  "source": "律",
+  "sha256": "5d098067da35645a5fe51530dd8e416e735c8d5bc71937fd0365d9f3a658abe1"
+ },
+ "律-jp": {
+  "source": "律-jp",
+  "sha256": "fc7fe16a51127192d0e69c3950e3167b234e9a6383c8c8682543108db88a410a"
+ },
+ "慄-jp": {
+  "source": "慄-jp",
+  "sha256": "0682f9f850aef390967f37579cae0403f130ec50ec4502c6e00b8d29f80c9ca5"
+ },
+ "栗-jp": {
+  "source": "栗-jp",
+  "sha256": "436fc0643586b99421f8bc39abfbe636d5ddda883e1aad442f584053c7ee41fa"
+ },
+ "率-jp": {
+  "source": "率-jp",
+  "sha256": "a4651cd06e3ff70ab9fe6cc1251ac015c9fdf2b0363419c9e8ccd63c41704109"
+ },
+ "隆": {
+  "source": "隆",
+  "sha256": "acf5c3d492afe107837a56fad61d3e7404ea3c058c5232bba5c28e89e2abf937"
+ },
+ "利": {
+  "source": "利",
+  "sha256": "330067c5912ee9da7dbbe603660049997085632bc7f26a1781ac55aeaecd500d"
+ },
+ "利-jp": {
+  "source": "利-jp",
+  "sha256": "1dee18740bdc31adc1d978c565954b69f0fb5bc31cc655965934d22fbb0578c7"
+ },
+ "利-ko": {
+  "source": "利-ko",
+  "sha256": "1dee18740bdc31adc1d978c565954b69f0fb5bc31cc655965934d22fbb0578c7"
+ },
+ "吏": {
+  "source": "吏",
+  "sha256": "a0374ef4a773614618e3f3d0b9304af6db671a9466a3e57859324f2fb8c98a4f"
+ },
+ "吏-jp": {
+  "source": "吏-jp",
+  "sha256": "b23c7ab13aa8c8e0523d8ed5613de6ba73784d5ed28f65b358e2f22bb34bc780"
+ },
+ "履-jp": {
+  "source": "履-jp",
+  "sha256": "c42a4a4d2ce273ac2ae0d9f007bdca80c0d3592d1392f46841b1c8cfbffb7339"
+ },
+ "易": {
+  "source": "易",
+  "sha256": "17df0c760cb3b7c7f2db20b7c97cb044d141628b7e0bc0935d7721c1d79e3173"
+ },
+ "易-jp": {
+  "source": "易-jp",
+  "sha256": "76aa75550d785cc7dae1d806fa3fd252544a729a23dd34b7694257a2ff133777"
+ },
+ "李-jp": {
+  "source": "李-jp",
+  "sha256": "e54f1271c1ed2259dbf232158f11b901b2df93393e8f446d085bd6908b71d934"
+ },
+ "李-ko": {
+  "source": "李-ko",
+  "sha256": "e54f1271c1ed2259dbf232158f11b901b2df93393e8f446d085bd6908b71d934"
+ },
+ "梨-jp": {
+  "source": "梨-jp",
+  "sha256": "d11b43cf6d3a11c0506dbd0bf6993f387df2d8fd2516b65f08194d7f01ce8375"
+ },
+ "泥-jp": {
+  "source": "泥-jp",
+  "sha256": "b9a96fc99347150b734571d363a80e0fd2da7c75b952966f9ec825a2c9fb7dd1"
+ },
+ "理": {
+  "source": "理",
+  "sha256": "7787773d34fa42fae14fe1f6dc9a0cdf60d510bd7dbd72570ec9316a14b53f48"
+ },
+ "理-jp": {
+  "source": "理-jp",
+  "sha256": "e80a461d0e5632be2d778b4340b57ca07aed17c14489d6be817439ea08dd11d1"
+ },
+ "理-ko": {
+  "source": "理-ko",
+  "sha256": "fec1cec9d3e6b92d1a6ce82629f0f9265997bbd7e3742637bf74d574c2de4bda"
+ },
+ "痢-jp": {
+  "source": "痢-jp",
+  "sha256": "6b7f7dc57f4e010631ce463d87af06363354a156250d7afe8acffc156649e208"
+ },
+ "罹-jp": {
+  "source": "罹-jp",
+  "sha256": "c9f5164e80f6bdc0874a9835dd54519411dcdb09eb6a27d724869f8006488eee"
+ },
+ "裏": {
+  "source": "裏",
+  "sha256": "d3d1f3e205debb3644b7df6be6b9814983f3d82b5c61e5c830ed8ef85aa08742"
+ },
+ "裏-jp": {
+  "source": "裏-jp",
+  "sha256": "116b8577faf12abc8be184e239c860002588b81aed3b7d04b904d1dbe3305047"
+ },
+ "裡-jp": {
+  "source": "裡-jp",
+  "sha256": "5351b0956729d4cd4f7ce5bee66efce1df6f110d17945ea66d2ead79b49f97d2"
+ },
+ "里": {
+  "source": "里",
+  "sha256": "5f0d84aa3b6f871759148b105314fd01c4a9019d3234afac345cbbf1ca263d5d"
+ },
+ "里-jp": {
+  "source": "里-jp",
+  "sha256": "cf7a6353e030f9d6b274a90b64f44ae99c184f8f9c546a2318a4e5df434ec52d"
+ },
+ "里-ko": {
+  "source": "里-ko",
+  "sha256": "8f67332522cada79cf67d6403235c76c74c4796702c9258665e63cb9ce6b3313"
+ },
+ "離-jp": {
+  "source": "離-jp",
+  "sha256": "6f19372227b2ad73e108c49b27f3d813c16d90b5157acace69d2abc27180c21e"
+ },
+ "匿-jp": {
+  "source": "匿-jp",
+  "sha256": "d7d88a765538a456c822d589fb7fa073564793995b96cf0fa9d6598a36e49124"
+ },
+ "溺-jp": {
+  "source": "溺-jp",
+  "sha256": "0721de44f18540e72701d525e2fc6f1f2dd577b4072db7b5447a9e46b04860b9"
+ },
+ "吝-jp": {
+  "source": "吝-jp",
+  "sha256": "bcb0e49c91723da141dde4946806c24b123150329d19e16e896e9c7f87aa6102"
+ },
+ "藺-jp": {
+  "source": "藺-jp",
+  "sha256": "b0b69bda82b0bc021689657805292c194c527758bf74d1f87ab6d68016b1e70d"
+ },
+ "鱗-jp": {
+  "source": "鱗-jp",
+  "sha256": "5ac7c223068d56106dbe4aea25b62caaab36a6e6b96781eb322ab7c8b33f3978"
+ },
+ "林": {
+  "source": "林",
+  "sha256": "dc5643ade9f4bdebed056743076e447c24cbb5767237bd71973c28ad17544162"
+ },
+ "林-jp": {
+  "source": "林-jp",
+  "sha256": "c3c5eca3668dcf256ad0e1b9f665c7ac8f509288c52d61e8ca38e99bbca54e3a"
+ },
+ "林-ko": {
+  "source": "林-ko",
+  "sha256": "c3c5eca3668dcf256ad0e1b9f665c7ac8f509288c52d61e8ca38e99bbca54e3a"
+ },
+ "淋": {
+  "source": "淋",
+  "sha256": "94a858cc710c4c4e9d0037062e48bdf0d62b57efda4b7d6faaf547c138dfb21e"
+ },
+ "淋-jp": {
+  "source": "淋-jp",
+  "sha256": "07a88bc0a6da1667d2d5ad8c7ce4425ea266ee628e09920c7e875d0521857400"
+ },
+ "臨-jp": {
+  "source": "臨-jp",
+  "sha256": "871ca27f46a7402962aa8d2f063f23f516160af979f8acd127dc3934f9388544"
+ },
+ "立-jp": {
+  "source": "立-jp",
+  "sha256": "5004412a3709188f0ecfb8c6165a2cb50d532bf374dae5bd0b8e95a46785b7b8"
+ },
+ "立-ko": {
+  "source": "立-ko",
+  "sha256": "5004412a3709188f0ecfb8c6165a2cb50d532bf374dae5bd0b8e95a46785b7b8"
+ },
+ "笠-jp": {
+  "source": "笠-jp",
+  "sha256": "397c13583464ef9fb05f6398d46a76f7b5f16bb77924f58b7f8bd0b7039014e7"
+ },
+ "粒-jp": {
+  "source": "粒-jp",
+  "sha256": "370eb1d99ff1e023dbaa7b3cf158635c189a0f20003e28f8ffb7e21576565ead"
+ },
+ "狀": {
+  "source": "狀",
+  "sha256": "2e947285a5b9137ab8db695aacd26b6d409e50bf1d4320e2527c07761742247c"
+ },
+ "炙-jp": {
+  "source": "炙-jp",
+  "sha256": "df454a16429d33976778728dff18a8cae174735c76dae969b2a7585843422edd"
+ },
+ "識-jp": {
+  "source": "識-jp",
+  "sha256": "49d8597745e664f7c0a1bd7581e9108010884e640d2dcac8cba7d42f48ed3b38"
+ },
+ "識-ko": {
+  "source": "識-ko",
+  "sha256": "af0a132d9fe2a3411d9c30f48569030b74d92b99e0c0fff8aa5c0635446b879e"
+ },
+ "什": {
+  "source": "什",
+  "sha256": "9bc6bb09b416264a378bd94f848b6a295b081d641f51ea6ced53927a66350e4a"
+ },
+ "什-jp": {
+  "source": "什-jp",
+  "sha256": "0c34a025fc7c00168a8e8d02c87e7372cf6d8184865ed967270dccb3d6767db7"
+ },
+ "茶-jp": {
+  "source": "茶-jp",
+  "sha256": "13c2f1bc36dd32f37448269c64f31688ce2ea2b03ff570d81f3122e0efadbe25"
+ },
+ "刺": {
+  "source": "刺",
+  "sha256": "582876b5c993e27bf60753a3c16cb469beb0750538f888b13db53f8ca9be8191"
+ },
+ "刺-jp": {
+  "source": "刺-jp",
+  "sha256": "823844b3e81a1096729909a0325403e798d8a97fe8224525b388a57f9d207d8e"
+ },
+ "切-jp": {
+  "source": "切-jp",
+  "sha256": "29df4538eb9f37365b365f08eb9d11fc7a96acb8c7b74fea46c7c2084cb99cfb"
+ },
+ "切-ko": {
+  "source": "切-ko",
+  "sha256": "29df4538eb9f37365b365f08eb9d11fc7a96acb8c7b74fea46c7c2084cb99cfb"
+ },
+ "度-jp": {
+  "source": "度-jp",
+  "sha256": "e89c5a88170efe7ca7eddebb50072ca2736951c5ed7f22c680353c24238e8132"
+ },
+ "度-ko": {
+  "source": "度-ko",
+  "sha256": "3d32f53121094fa913d65ac795a6c42543c9956d1a84e7ecd8a67c190bc8bfa0"
+ },
+ "拓": {
+  "source": "拓",
+  "sha256": "8afdfeeec15e043297ebf1970c4b682bed67ed72a1486c3c770bc3279af27b69"
+ },
+ "拓-jp": {
+  "source": "拓-jp",
+  "sha256": "d9d342888fbe6096f1c56f457ea1972b8ef2089b7398ea08aba5f266843564b6"
+ },
+ "宅-jp": {
+  "source": "宅-jp",
+  "sha256": "1f3f65623a35452657a8e02dc8f03c1cf8fa819df7baee45865d154f7686734e"
+ },
+ "宅-ko": {
+  "source": "宅-ko",
+  "sha256": "07ae958ee413aaf9656bdb92394eaa0a4535d9572ce15c94416192a11bea9ad0"
+ },
+ "洞": {
+  "source": "洞",
+  "sha256": "dd7666ac4fe481073fae24a6c28eeacebeccd48694fed2d4027b3097ffa05bdb"
+ },
+ "洞-jp": {
+  "source": "洞-jp",
+  "sha256": "918a0146278c4f5f69ff5e512990dbfb707b0d8b47222863c582f4709291b569"
+ },
+ "洞-ko": {
+  "source": "洞-ko",
+  "sha256": "918a0146278c4f5f69ff5e512990dbfb707b0d8b47222863c582f4709291b569"
+ },
+ "暴": {
+  "source": "暴",
+  "sha256": "6ac286584b75e6d88e1b402d8e417581dddb5b869dd96829ec900d234d8211fe"
+ },
+ "暴-jp": {
+  "source": "暴-jp",
+  "sha256": "891b979a63b0409265ebf08ce44e17ac4c5f0058f6095d3c09f95b977d92a8ac"
+ },
+ "輻": {
+  "source": "輻",
+  "sha256": "b83ec9f9ccf06eabd10f68f1f0d7487a80ba468042c478b165bbf62a1e873ff8"
+ },
+ "輻-jp": {
+  "source": "輻-jp",
+  "sha256": "2dbcc9a1a69e251d39e71fab75c4513eaf243fbeeff7fa4034dd22da64eaf35a"
+ },
+ "行": {
+  "source": "行",
+  "sha256": "85961bf6902e4e34fa1ddb5c55033904b34fb6439f93ee5efdafbe0def014422"
+ },
+ "行-jp": {
+  "source": "行-jp",
+  "sha256": "d5e37a756f8311742e988cedcc54c690df8d49d05f7b8cd754738db74649e92a"
+ },
+ "行-ko": {
+  "source": "行-ko",
+  "sha256": "d5e37a756f8311742e988cedcc54c690df8d49d05f7b8cd754738db74649e92a"
+ },
+ "見": {
+  "source": "見",
+  "sha256": "43a54a4fbe49fde8bc75aec97670d9ee1ce041697fffb7f65b5b02481fcd8c8c"
+ },
+ "見-jp": {
+  "source": "見-jp",
+  "sha256": "771753e7c1b538862cea1f3b92f9773e1c2fa1b6ea7fe9f2998d2389bd0c1534"
+ },
+ "見-ko": {
+  "source": "見-ko",
+  "sha256": "771753e7c1b538862cea1f3b92f9773e1c2fa1b6ea7fe9f2998d2389bd0c1534"
+ },
+ "廓-jp": {
+  "source": "廓-jp",
+  "sha256": "4be45e8d6e4d9e60dc3759cf711481dd2bc306466391e6f919785158f244fca7"
+ },
+ "兀": {
+  "source": "兀",
+  "sha256": "47bbdfd1df8de7309fac8ab5c79fb2d98179241bacb0caf04bfeb3c6812d3038"
+ },
+ "神-ko": {
+  "source": "神-ko",
+  "sha256": "8d4cbf53494c0578b1d78ed7bef6f02e2cbef005fb70c996f90783a26a52abf9"
+ },
+ "福-ko": {
+  "source": "福-ko",
+  "sha256": "8a41d4da408be9376eede377738f76c15932ff759c6a411817378dcf00b0c2cf"
+ },
+ "都-ko": {
+  "source": "都-ko",
+  "sha256": "f79b51b6a87cf5caa093c41a1fe0d0dffda59ce66cf91e61f8d4e474aa89c8e8"
+ },
+ "郞-jp": {
+  "source": "郞-jp",
+  "sha256": "49281ad00e217241c3d2ce282afa9575800807a80b216090b65dd5c03520ae91"
+ },
+ "隷": {
+  "source": "隷",
+  "sha256": "e95652990d12a8e7f4f1949378dfc6942eb79137307cd5b8fae096b139c317b5"
+ },
+ "隷-jp": {
+  "source": "隷-jp",
+  "sha256": "e95652990d12a8e7f4f1949378dfc6942eb79137307cd5b8fae096b139c317b5"
+ },
+ "海-ko": {
+  "source": "海-ko",
+  "sha256": "75fba0d8111ec91882381b0705baddbf569202589f98428add3ef701ca82d74a"
+ },
+ "漢-ko": {
+  "source": "漢-ko",
+  "sha256": "b99cb01cbe6db81a9e0a829429930d69b564275e14bfdf615ddb97feaab356cc"
+ },
+ "社-ko": {
+  "source": "社-ko",
+  "sha256": "fdeceaef6e4561f4c10bba9e0d374e9c7ff0560c126ad94b0bb20a49824f64fb"
+ },
+ "祖-ko": {
+  "source": "祖-ko",
+  "sha256": "cd721fa136f56d6b270b1b8b5818797cfdd70ad56c904c65ea2736ac0a195f97"
+ },
+ "祝-ko": {
+  "source": "祝-ko",
+  "sha256": "c75a43f177be9083310199965abbacd71a08f5600c62f73f2c98ced73a05ebc4"
+ },
+ "練-ko": {
+  "source": "練-ko",
+  "sha256": "0036cc1d7bbb4851491a9516b85623ce20ad2ccbc2e2ebc8940db66e3b92d377"
+ },
+ "者-ko": {
+  "source": "者-ko",
+  "sha256": "ea7fdaebdd1e5eeca035dea798c6ba77ae177d40f765778f8d3f98fc35348aa2"
+ },
+ "再-ko": {
+  "source": "再-ko",
+  "sha256": "c374b4bc5ef1b796d4e8eb0c8e51c55869db6933fc740d63df47e338ba56a546"
+ },
+ "冤-jp": {
+  "source": "冤-jp",
+  "sha256": "cd43842b703ab504cfa8485c590562358697a86efe071e8a23ff861f28382a88"
+ },
+ "冬-ko": {
+  "source": "冬-ko",
+  "sha256": "ddba6a5123c4ab0858788ed29faa94e3cf0a8484117a537a555baef218d8369f"
+ },
+ "屠-jp": {
+  "source": "屠-jp",
+  "sha256": "b224a6cedc47fd4616ba62e2a739c5ed8ee678f59c60b86a6b7ebae39d37edcc"
+ },
+ "杓-jp": {
+  "source": "杓-jp",
+  "sha256": "446cb9b3bd430affb8ea303a518574091f5cee6a413242ed6127c85504f574ea"
+ },
+ "櫛-jp": {
+  "source": "櫛-jp",
+  "sha256": "d6d130637b219efc06a231bdbcc87389f7295ae08754cba358fa8417072a2ef6"
+ }
+}

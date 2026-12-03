@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 data/processed/
+data/equivalent_glyphs/
 checkpoints/
 outputs/
 *.egg-info/

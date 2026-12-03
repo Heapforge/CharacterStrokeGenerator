@@ -10,6 +10,7 @@ from torch.utils.data import Dataset
 
 from .features import augment, glyph_features, targets
 from .paths import PROCESSED, ROOT  # noqa: F401  (ROOT re-exported for older imports)
+from .synth import random_style, synth_glyph
 
 
 def load_split(name: str) -> list[dict]:
@@ -31,9 +32,17 @@ def worker_rng(state: dict) -> np.random.Generator:
 
 
 class CutDataset(Dataset):
-    def __init__(self, recs: list[dict], train: bool, max_segs: int = 400):
+    """Stage A items. synth_frac: in training, the share of items replaced by the same record's medians
+    drawn in a random synthetic font style (strokegen.synth); the real glyph is used when that fails.
+    Records of real_fonts are never replaced: they already are the style the synthetic glyphs imitate
+    (sans), so replacing them only hides the few real examples of it."""
+
+    def __init__(self, recs: list[dict], train: bool, max_segs: int = 400, synth_frac: float = 0.0,
+                 real_fonts: frozenset[str] = frozenset()):
         self.recs = [r for r in recs if sum(len(c) for c in r["contours"]) <= max_segs]
         self.train = train
+        self.synth_frac = synth_frac
+        self.real_fonts = real_fonts
         self._rng: dict = {}
 
     def __len__(self):
@@ -44,7 +53,12 @@ class CutDataset(Dataset):
         # segments the GT does not assign stay -1: targets() masks them out of both losses
         contours, lab = r["contours"], np.asarray(r["seg_stroke"])
         if self.train:
-            contours, lab = augment(contours, lab, worker_rng(self._rng))
+            rng = worker_rng(self._rng)
+            if self.synth_frac and r.get("font") not in self.real_fonts and rng.random() < self.synth_frac:
+                g = synth_glyph(r["medians"], random_style(rng, snap=True), rng)
+                if g is not None:
+                    contours, lab = g[0], g[1]
+            contours, lab = augment(contours, lab, rng)
         f = glyph_features(contours)
         f.update(targets(contours, lab, f["nxt"]))
         f["index"] = i
@@ -62,6 +76,7 @@ def collate(items: list[dict]) -> dict:
         bucket=torch.full((B, N, N), 10, dtype=torch.int8),
         probe=torch.zeros(B, N, P, 2),
         nxt=torch.zeros(B, N, dtype=torch.long),
+        cut_src=torch.zeros(B, N, dtype=torch.long),
         img=torch.from_numpy(np.stack([it["img"] for it in items])),
         index=torch.tensor([it["index"] for it in items]),
     )
@@ -80,6 +95,7 @@ def collate(items: list[dict]) -> dict:
         out["probe"][b, :n] = torch.from_numpy(it["probe"])
         out["nxt"][b, :n] = torch.from_numpy(it["nxt"])
         out["nxt"][b, n:] = torch.arange(n, N)
+        out["cut_src"][b, :n] = torch.from_numpy(it["cut_src"])
         if has_t:
             out["lab"][b, :n] = torch.from_numpy(it["lab"])
             out["cut"][b, :n] = torch.from_numpy(it["cut"])

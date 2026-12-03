@@ -6,11 +6,14 @@ import numpy as np
 from .medians import resample, stroke_median, stroke_polygon
 from .svg_io import NORM_CX, NORM_CY, NORM_SC
 
-# Bumped whenever stroke_record / stroke_features / pair_features change meaning.
+# Bumped whenever stroke_record / stroke_features / pair_features / order_inputs change meaning.
 # 1: original. 2: stroke shapes keep their counters (nonzero winding) for area, bbox and median.
-FEATURE_VERSION = 2
+# 3: glyph raster + probe points along each median (order_inputs).
+FEATURE_VERSION = 3
 
 N_MED = 16
+ORDER_IMG = 128  # glyph raster size for the order model
+N_OPROBE = 8  # raster probe points per stroke, evenly spaced along its median
 CX, CY, SC = NORM_CX, NORM_CY, NORM_SC
 
 
@@ -57,20 +60,40 @@ def stroke_features(strokes: list[dict]) -> np.ndarray:
 N_SFEAT = 2 * N_MED + 4 + 6 + 4
 
 
-def augment_strokes(strokes: list[dict], rng: np.random.Generator) -> list[dict]:
+def random_affine(rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+    """(A, b) for x -> A x + b: small rotation and per-axis scale about the glyph centre, plus a shift."""
     ang = np.radians(rng.uniform(-4, 4))
     sx, sy = rng.uniform(0.9, 1.1, 2)
-    R = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]]) @ np.diag([sx, sy])
+    A = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]]) @ np.diag([sx, sy])
     c = np.array([CX, CY])
-    t = rng.uniform(-25, 25, 2)
+    return A, c - A @ c + rng.uniform(-25, 25, 2)
+
+
+def augment_strokes(strokes: list[dict], rng: np.random.Generator, A: np.ndarray | None = None,
+                    b: np.ndarray | None = None) -> list[dict]:
+    """Stroke records under the affine map (A, b) (random_affine when not given), medians jittered."""
+    if A is None or b is None:
+        A, b = random_affine(rng)
     out = []
     for st in strokes:
-        m = (st["median"] - c) @ R.T + c + t + rng.normal(0, 2.0, st["median"].shape)
+        m = st["median"] @ A.T + b + rng.normal(0, 2.0, st["median"].shape)
         bb = st["bbox"].reshape(2, 2)
         corners = np.array([[bb[0, 0], bb[0, 1]], [bb[1, 0], bb[0, 1]], [bb[0, 0], bb[1, 1]], [bb[1, 0], bb[1, 1]]])
-        corners = (corners - c) @ R.T + c + t
-        out.append(dict(median=m, area=st["area"] * sx * sy, bbox=np.r_[corners.min(0), corners.max(0)]))
+        corners = corners @ A.T + b
+        out.append(dict(median=m, area=st["area"] * abs(np.linalg.det(A)), bbox=np.r_[corners.min(0), corners.max(0)]))
     return out
+
+
+def order_inputs(strokes: list[dict], contours) -> dict:
+    """Everything Stage C sees for one glyph: x (S, N_SFEAT), pair (S, S, N_PFEAT), the glyph raster
+    img (1, ORDER_IMG, ORDER_IMG) uint8, and probe (S, N_OPROBE, 2) grid_sample coordinates along each median."""
+    from .features import img_xy
+    from .raster import render
+
+    img = (render(contours, ORDER_IMG) * 255).round().astype(np.uint8)[None]
+    probe = np.stack([img_xy(resample(st["median"].astype(float), N_OPROBE)) for st in strokes]).astype(np.float32) \
+        if strokes else np.zeros((0, N_OPROBE, 2), np.float32)
+    return dict(x=stroke_features(strokes), pair=pair_features(strokes), img=img, probe=probe)
 
 
 def decode_order(prec_logits: np.ndarray, refine: bool = True) -> np.ndarray:
