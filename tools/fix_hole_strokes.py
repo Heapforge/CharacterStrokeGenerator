@@ -49,7 +49,21 @@ def fit(loops):
 
 
 def raster(loops) -> np.ndarray:
-    return render(fit(loops), SIZE)
+    from strokegen.raster import _trace
+
+    surf = cairo.ImageSurface(cairo.FORMAT_A8, SIZE, SIZE)
+    ctx = cairo.Context(surf)
+    s = SIZE / 1024.0
+    a = float(FIT_A[0, 0]) * s
+    ctx.set_matrix(cairo.Matrix(a, 0.0, 0.0, -a, float(FIT_B[0]) * s, (900.0 - float(FIT_B[1])) * s))
+    ctx.set_fill_rule(cairo.FILL_RULE_WINDING)
+    for loop in loops:
+        if loop:
+            _trace(ctx, loop)
+    ctx.fill()
+    surf.flush()
+    buf = np.frombuffer(surf.get_data(), np.uint8).reshape(SIZE, surf.get_stride())[:, :SIZE]
+    return buf.astype(np.float32) * (1.0 / 255.0)
 
 
 def poly(loop) -> Polygon | None:
@@ -291,17 +305,30 @@ def curated_median(loops) -> list[list[int]] | None:
     return [[int(round(x)), int(round(y))] for x, y in best[1]]
 
 
-def median_coverage(loops, med) -> float:
+def _mask_bbox(r_bool: np.ndarray, pad: int = 1) -> tuple[int, int, int, int] | None:
+    ys, xs = np.nonzero(r_bool)
+    if len(ys) == 0:
+        return None
+    h, w = r_bool.shape
+    return (max(0, int(xs.min()) - pad), max(0, int(ys.min()) - pad),
+            min(w, int(xs.max()) + 1 + pad), min(h, int(ys.max()) + 1 + pad))
+
+
+def median_coverage(loops, med, r_bool: np.ndarray | None = None) -> float:
     """Share of the stroke within reach of its median (reach = 1.4 x the stroke's half-width)."""
     from scipy.ndimage import distance_transform_edt
-    r = raster(loops) > 0.5
-    if not r.any():
+    r = (raster(loops) > 0.5) if r_bool is None else r_bool
+    box = _mask_bbox(r, pad=1)
+    if box is None:
         return 1.0
-    half = distance_transform_edt(r).max()
-    surf = cairo.ImageSurface(cairo.FORMAT_A8, SIZE, SIZE)
+    x0, y0, x1, y1 = box
+    sub = r[y0:y1, x0:x1]
+    half = float(distance_transform_edt(sub).max())
+    w, h = x1 - x0, y1 - y0
+    surf = cairo.ImageSurface(cairo.FORMAT_A8, w, h)
     ctx = cairo.Context(surf)
     s = SIZE / 1024
-    ctx.set_matrix(cairo.Matrix(s, 0, 0, -s, 0, 900 * s))
+    ctx.set_matrix(cairo.Matrix(s, 0, 0, -s, -x0, 900 * s - y0))
     pts = np.asarray(med, float) @ FIT_A.T + FIT_B
     ctx.move_to(*pts[0])
     for p in pts[1:]:
@@ -311,8 +338,8 @@ def median_coverage(loops, med) -> float:
     ctx.set_line_join(cairo.LINE_JOIN_ROUND)
     ctx.stroke()
     surf.flush()
-    band = np.frombuffer(surf.get_data(), np.uint8).reshape(SIZE, surf.get_stride())[:, :SIZE] > 127
-    return float((r & band).sum() / r.sum())
+    band = np.frombuffer(surf.get_data(), np.uint8).reshape(h, surf.get_stride())[:, :w] > 127
+    return float((sub & band).sum() / sub.sum())
 
 
 def main():

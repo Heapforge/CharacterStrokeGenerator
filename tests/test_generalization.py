@@ -124,3 +124,23 @@ def test_snapped_junction_is_flush_and_exactly_labelled():
         assert iou(render_union(loops), render(contours)) > 0.99
         assert len(contours) == 1  # the bar now touches the post
     assert ends == {560, 600}  # centre line and far edge
+
+
+def test_clean_sans_synthetic_preserves_labels_and_merges_collinear():
+    medians = [
+        np.array([[150, 700], [500, 702], [850, 700]]),
+        np.array([[500, 700], [502, 400], [500, 100]]),
+    ]
+    rng = np.random.default_rng(3)
+    saw_clean = False
+    for _ in range(12):
+        style = random_style(rng, snap=True, clean_sans=True)
+        g = synth_glyph(medians, style, rng)
+        assert g is not None
+        contours, lab, loops, _ = g
+        assert set(lab[lab >= 0].tolist()) == {0, 1}
+        assert iou(render_union(loops), render(contours)) > 0.97
+        if style.get("merge_collinear", 0) > 0:
+            saw_clean = True
+            assert sum(len(c) for c in contours) <= 24
+    assert saw_clean

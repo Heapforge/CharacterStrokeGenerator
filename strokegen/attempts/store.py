@@ -42,7 +42,7 @@ CHECKPOINTS_LOG = "_checkpoints.jsonl"
 _FONT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 SCHEMA = """
-CREATE TABLE IF NOT EXISTS files (path TEXT PRIMARY KEY, size INTEGER, mtime_ns INTEGER);
+CREATE TABLE IF NOT EXISTS files (path TEXT PRIMARY KEY, size INTEGER, mtime_ns INTEGER, line_count INTEGER DEFAULT -1);
 CREATE TABLE IF NOT EXISTS glyphs (file TEXT, font TEXT, char TEXT, glyph_key TEXT, outline TEXT, at TEXT,
     PRIMARY KEY (font, char, glyph_key));
 CREATE TABLE IF NOT EXISTS attempts (attempt_id TEXT PRIMARY KEY, file TEXT, line INTEGER, font TEXT, char TEXT,
@@ -55,6 +55,29 @@ CREATE TABLE IF NOT EXISTS verdicts (attempt_id TEXT, file TEXT, line INTEGER, a
     tags TEXT, by TEXT);
 CREATE INDEX IF NOT EXISTS verdicts_attempt ON verdicts (attempt_id);
 CREATE TABLE IF NOT EXISTS checkpoints (sha TEXT PRIMARY KEY, line INTEGER, first_seen TEXT, info TEXT);
+"""
+
+_ATTEMPTS_WITH_LATEST_SQL = """
+WITH target AS (
+    SELECT * FROM attempts WHERE {where}
+),
+latest_v AS (
+    SELECT attempt_id, verdict, reason, tags, by, at,
+           ROW_NUMBER() OVER (PARTITION BY attempt_id ORDER BY at DESC, line DESC) AS rn
+    FROM verdicts WHERE attempt_id IN (SELECT attempt_id FROM target)
+),
+latest_c AS (
+    SELECT attempt_id, checker,
+           ROW_NUMBER() OVER (PARTITION BY attempt_id ORDER BY at DESC, line DESC) AS rn
+    FROM checks WHERE attempt_id IN (SELECT attempt_id FROM target)
+)
+SELECT a.*,
+       v.verdict AS v_verdict, v.reason AS v_reason, v.tags AS v_tags, v.by AS v_by, v.at AS v_at,
+       c.checker AS c_checker
+FROM target a
+LEFT JOIN latest_v v ON v.attempt_id = a.attempt_id AND v.rn = 1
+LEFT JOIN latest_c c ON c.attempt_id = a.attempt_id AND c.rn = 1
+{order}
 """
 
 
@@ -113,8 +136,15 @@ class AttemptStore:
         os.makedirs(self.log_dir, exist_ok=True)
         self._db = sqlite3.connect(os.path.join(self.root, "index.sqlite"), timeout=30, check_same_thread=False)
         self._db.row_factory = sqlite3.Row
-        with self._lock, self._db:
-            self._db.executescript(SCHEMA)
+        with self._lock:
+            self._db.execute("PRAGMA journal_mode=WAL")
+            self._db.execute("PRAGMA synchronous=NORMAL")
+            self._db.execute("PRAGMA temp_store=MEMORY")
+            with self._db:
+                self._db.executescript(SCHEMA)
+                cols = {r["name"] for r in self._db.execute("PRAGMA table_info(files)")}
+                if "line_count" not in cols:
+                    self._db.execute("ALTER TABLE files ADD COLUMN line_count INTEGER DEFAULT -1")
         self.sync()
 
     def close(self) -> None:
@@ -130,12 +160,34 @@ class AttemptStore:
 
     def _append(self, path: str, events: list[dict]) -> None:
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        rel = self._rel(path)
+        prev_st = os.stat(path) if os.path.exists(path) else None
         data = "".join(_dumps(e) + "\n" for e in events).encode()
         fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
         try:  # one write per call: concurrent appenders never interleave inside a line
             os.write(fd, data)
         finally:
             os.close(fd)
+        new_st = os.stat(path)
+        with self._lock:
+            row = self._db.execute("SELECT size, mtime_ns, line_count FROM files WHERE path = ?", (rel,)).fetchone()
+            can_inc = (
+                (prev_st is None and row is None and new_st.st_size == len(data))
+                or (prev_st is not None and row is not None
+                    and row["size"] == prev_st.st_size and row["mtime_ns"] == prev_st.st_mtime_ns
+                    and row["line_count"] is not None and row["line_count"] >= 0
+                    and new_st.st_size == prev_st.st_size + len(data))
+            )
+            if can_inc:
+                base_line = 0 if prev_st is None else int(row["line_count"])
+                with self._db:
+                    for off, e in enumerate(events):
+                        self._index_event(rel, base_line + off, e)
+                    self._db.execute(
+                        "INSERT OR REPLACE INTO files (path, size, mtime_ns, line_count) VALUES (?, ?, ?, ?)",
+                        (rel, new_st.st_size, new_st.st_mtime_ns, base_line + len(events)),
+                    )
+                return
         self._index_file(path, force=True)
 
     def sync(self, font: str | None = None) -> int:
@@ -189,7 +241,10 @@ class AttemptStore:
                     except ValueError:  # a half-resolved merge conflict marker, say: skip, don't lose the rest
                         continue
                     self._index_event(rel, i, e)
-                self._db.execute("INSERT OR REPLACE INTO files VALUES (?, ?, ?)", (rel, st.st_size, st.st_mtime_ns))
+                self._db.execute(
+                    "INSERT OR REPLACE INTO files (path, size, mtime_ns, line_count) VALUES (?, ?, ?, ?)",
+                    (rel, st.st_size, st.st_mtime_ns, len(lines)),
+                )
         return 1
 
     def _index_event(self, rel: str, line: int, e: dict) -> None:
@@ -216,27 +271,32 @@ class AttemptStore:
               (e["sha"], line, e["at"], _dumps({k: v for k, v in e.items() if k not in ("type", "sha", "at")})))
 
     # ------------------------------------------------------------------ reading
-    def _attempt(self, row: sqlite3.Row) -> dict:
-        a = dict(attempt_id=row["attempt_id"], parent_attempt_id=row["parent"], font=row["font"], char=row["char"],
-                 glyph_key=row["glyph_key"], source_type=row["source_type"], source_ref=json.loads(row["source_ref"]),
-                 script=row["script"], content_hash=row["content_hash"], created_at=row["created_at"],
-                 tags=json.loads(row["tags"]), labels=json.loads(row["labels"]), hw=json.loads(row["hw"]))
-        v = self._db.execute("SELECT * FROM verdicts WHERE attempt_id = ? ORDER BY at DESC, line DESC LIMIT 1",
-                             (a["attempt_id"],)).fetchone()
-        a.update(verdict=v["verdict"] if v else "pending", reason=v["reason"] if v else None,
-                 verdict_tags=json.loads(v["tags"]) if v else [], verdict_by=v["by"] if v else None,
-                 verdict_at=v["at"] if v else None)
-        c = self._db.execute("SELECT checker FROM checks WHERE attempt_id = ? ORDER BY at DESC, line DESC LIMIT 1",
-                             (a["attempt_id"],)).fetchone()
-        a["checker"] = json.loads(c["checker"]) if c else None
-        return a
+    @staticmethod
+    def _attempt_from_joined(row: sqlite3.Row) -> dict:
+        v_verdict = row["v_verdict"]
+        c_checker = row["c_checker"]
+        return dict(
+            attempt_id=row["attempt_id"], parent_attempt_id=row["parent"], font=row["font"], char=row["char"],
+            glyph_key=row["glyph_key"], source_type=row["source_type"], source_ref=json.loads(row["source_ref"]),
+            script=row["script"], content_hash=row["content_hash"], created_at=row["created_at"],
+            tags=json.loads(row["tags"]), labels=json.loads(row["labels"]), hw=json.loads(row["hw"]),
+            verdict=v_verdict if v_verdict is not None else "pending",
+            reason=row["v_reason"] if v_verdict is not None else None,
+            verdict_tags=json.loads(row["v_tags"]) if v_verdict is not None else [],
+            verdict_by=row["v_by"] if v_verdict is not None else None,
+            verdict_at=row["v_at"] if v_verdict is not None else None,
+            checker=json.loads(c_checker) if c_checker is not None else None,
+        )
 
     def get(self, attempt_id: str) -> dict:
         with self._lock:
-            row = self._db.execute("SELECT * FROM attempts WHERE attempt_id = ?", (attempt_id,)).fetchone()
+            row = self._db.execute(
+                _ATTEMPTS_WITH_LATEST_SQL.format(where="attempt_id = ?", order=""),
+                (attempt_id,),
+            ).fetchone()
             if row is None:
                 raise KeyError(f"no attempt {attempt_id!r}")
-            return self._attempt(row)
+            return self._attempt_from_joined(row)
 
     def history(self, font: str, char: str, sync: bool = True) -> list[dict]:
         """Every version of one glyph, oldest first."""
@@ -244,9 +304,11 @@ class AttemptStore:
             p = self.log_path(font, char)
             if sync and os.path.exists(p):
                 self._index_file(p)
-            rows = self._db.execute("SELECT * FROM attempts WHERE font = ? AND char = ? ORDER BY created_at, line",
-                                    (font, char)).fetchall()
-            return [self._attempt(r) for r in rows]
+            rows = self._db.execute(
+                _ATTEMPTS_WITH_LATEST_SQL.format(where="font = ? AND char = ?", order="ORDER BY a.created_at, a.line"),
+                (font, char),
+            ).fetchall()
+            return [self._attempt_from_joined(r) for r in rows]
 
     def glyphs(self, font: str | None = None) -> list[tuple[str, str]]:
         with self._lock:
@@ -477,20 +539,61 @@ class AttemptStore:
                        for f in fonts if os.path.isdir(os.path.join(self.staging_dir, f)))
 
     def staged_list(self, font: str) -> list[dict]:
-        """Summary rows of the staged glyphs of a font, read from the staging view (synced first)."""
+        """Summary rows of the staged glyphs of a font, served directly from SQLite (synced first)."""
+        font = check_font(font)
         if self.sync(font):
             self.stage(font)
-        d = os.path.join(self.staging_dir, check_font(font))
+        hw_have: set[str] = set()
+        if self.hwdata and os.path.isdir(self.hwdata):
+            hw_have = {n[:-5] for n in os.listdir(self.hwdata) if n.endswith(".json")}
+        sql = """
+        WITH target AS (
+            SELECT attempt_id, char, source_type, created_at, line
+            FROM attempts WHERE font = ?
+        ),
+        latest_v AS (
+            SELECT attempt_id, verdict, reason,
+                   ROW_NUMBER() OVER (PARTITION BY attempt_id ORDER BY at DESC, line DESC) AS rn
+            FROM verdicts WHERE attempt_id IN (SELECT attempt_id FROM target)
+        ),
+        latest_c AS (
+            SELECT attempt_id, passed,
+                   ROW_NUMBER() OVER (PARTITION BY attempt_id ORDER BY at DESC, line DESC) AS rn
+            FROM checks WHERE attempt_id IN (SELECT attempt_id FROM target)
+        )
+        SELECT a.char, a.attempt_id, a.source_type,
+               COALESCE(v.verdict, 'pending') AS verdict, v.reason,
+               c.passed AS passed
+        FROM target a
+        LEFT JOIN latest_v v ON v.attempt_id = a.attempt_id AND v.rn = 1
+        LEFT JOIN latest_c c ON c.attempt_id = a.attempt_id AND c.rn = 1
+        ORDER BY a.char, a.created_at, a.line
+        """
+        with self._lock:
+            rows = self._db.execute(sql, (font,)).fetchall()
+        by_char: dict[str, list[sqlite3.Row]] = {}
+        for r in rows:
+            by_char.setdefault(r["char"], []).append(r)
         out = []
-        if os.path.isdir(d):
-            for name in sorted(os.listdir(d)):
-                if name.endswith(".json"):
-                    try:
-                        with open(os.path.join(d, name), encoding="utf-8") as f:
-                            r = json.load(f)
-                    except (OSError, ValueError):
-                        continue
-                    out.append({k: r.get(k) for k in ("char", "status", "attempt_id", "source_type", "verdict",
-                                                      "reason", "versions", "has_training_file")}
-                               | {"passed": (r.get("checker") or {}).get("passed")})
+        for char in sorted(by_char, key=glyph_stem):
+            hist = by_char[char]
+            if any(h["verdict"] == "approved" for h in hist):
+                continue
+            live = [h for h in hist if h["verdict"] in LIVE]
+            if not live:
+                continue
+            top = live[-1]
+            status = "unresolved" if top["verdict"] == "unresolved" else "pending"
+            passed = None if top["passed"] is None else bool(top["passed"])
+            out.append({
+                "char": char,
+                "status": status,
+                "attempt_id": top["attempt_id"],
+                "source_type": top["source_type"],
+                "verdict": top["verdict"],
+                "reason": top["reason"],
+                "versions": len(hist),
+                "has_training_file": char in hw_have,
+                "passed": passed,
+            })
         return out

@@ -24,7 +24,6 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from strokegen.raster import iou  # noqa: E402
 from strokegen.svg_io import load_svg_glyph, parse_hw_path  # noqa: E402
 from tools.fix_hole_strokes import FIT_A, FIT_B, SIZE, median_coverage, raster  # noqa: E402
 
@@ -45,22 +44,29 @@ def check_glyph(font_contours, data: dict, reveal: bool = True, masks: bool = Fa
     if len(strokes) != len(medians):
         return dict(passed=False, iou=0.0, extra_px=0, missing_px=0, font_px=0, n_strokes=len(strokes),
                     n_medians=len(medians), failures=["stroke_median_count"], strokes=[])
-    rf = raster(font_contours)
-    union = np.zeros_like(rf)
+    A = raster(font_contours) > 0.5
+    B = np.zeros_like(A)
     rows = []
     s = SIZE / 1024
+    if reveal:
+        from tools.reveal_check import MIN_AREA, MIN_SHARE, hidden
     for st, med in zip(strokes, medians):
         loops = parse_hw_path(st)
-        r = raster(loops)
-        union = np.maximum(union, r)
-        inside = 0
-        for x, y in med:
-            q = np.array([x, y], float) @ FIT_A.T + FIT_B
-            px, py = int(q[0] * s), int((900 - q[1]) * s)
-            if 0 <= px < SIZE and 0 <= py < SIZE and r[max(0, py - 2):py + 3, max(0, px - 2):px + 3].max() > 0.5:
-                inside += 1
+        r_bool = raster(loops) > 0.5
+        B |= r_bool
+        if len(med):
+            q = np.asarray(med, float) @ FIT_A.T + FIT_B
+            pxs = (q[:, 0] * s).astype(int)
+            pys = ((900.0 - q[:, 1]) * s).astype(int)
+            inside = sum(
+                1 for px, py in zip(pxs.tolist(), pys.tolist())
+                if 0 <= px < SIZE and 0 <= py < SIZE
+                and r_bool[max(0, py - 2):py + 3, max(0, px - 2):px + 3].any()
+            )
+        else:
+            inside = 0
         frac = inside / max(1, len(med))
-        cov = median_coverage(loops, med)
+        cov = median_coverage(loops, med, r_bool=r_bool)
         fails = []
         if len(med) < 2:
             fails.append("short_median")
@@ -71,15 +77,14 @@ def check_glyph(font_contours, data: dict, reveal: bool = True, masks: bool = Fa
         row = dict(loops=len(loops), median_pts=len(med), median_inside=frac, coverage=cov,
                    start=list(med[0]) if len(med) else None, end=list(med[-1]) if len(med) else None)
         if reveal:
-            from tools.reveal_check import MIN_AREA, MIN_SHARE, hidden
-            area, share = hidden(st, med) if len(med) else (0.0, 0.0)
+            area, share = hidden(st, med, r_bool=r_bool) if len(med) else (0.0, 0.0)
             row.update(hidden_area=area, hidden_share=share)
             if area > MIN_AREA and share > MIN_SHARE:
                 fails.append("hidden")
         row["failures"] = fails
         rows.append(row)
-    A, B = rf > 0.5, union > 0.5
-    score = iou(rf, union)
+    u = int((A | B).sum())
+    score = float(int((A & B).sum()) / u) if u else 1.0
     glyph_fails = ["low_iou"] if score < MIN_IOU else []
     out = dict(
         passed=not glyph_fails and not any(r["failures"] for r in rows),

@@ -635,3 +635,62 @@ def test_a_whole_counter_is_never_a_stroke_of_its_own():
     assert out[4] == out[0] and out[8] != out[0] and len(set(out.tolist())) == 2
     # the island alone is ink, not a counter: it keeps its stroke
     assert (absorb_counters(glyph, np.array([0] * 8 + [1] * 4), np.ones((n, n))) == [0] * 8 + [1] * 4).all()
+
+
+def test_grow_mask_matches_scipy_maximum_filter():
+    from scipy.ndimage import maximum_filter
+
+    from strokegen.decode import _grow_mask
+
+    rng = np.random.default_rng(0)
+    mask = rng.random((64, 64)) > 0.92
+    mask[0, 0] = mask[-1, -1] = True  # exercise image-edge padding
+    assert np.array_equal(_grow_mask(mask, 5), maximum_filter(mask, size=5))
+
+
+def test_cropped_median_coverage_matches_full_edt():
+    from scipy.ndimage import distance_transform_edt
+
+    fhs = _load_tool("fix_hole_strokes", "tools/fix_hole_strokes.py")
+    bar = parse_path("M 100 400 L 900 400 L 900 500 L 100 500 Z")
+    med = [[150, 450], [850, 450]]
+    r_bool = fhs.raster(bar) > 0.5
+    box = fhs._mask_bbox(r_bool, pad=1)
+    assert box is not None
+    x0, y0, x1, y1 = box
+    assert abs(float(distance_transform_edt(r_bool).max())
+               - float(distance_transform_edt(r_bool[y0:y1, x0:x1]).max())) < 1e-9
+    c_direct = fhs.median_coverage(bar, med)
+    c_cached = fhs.median_coverage(bar, med, r_bool=r_bool)
+    assert c_direct == c_cached and c_direct > 0.95
+
+
+def test_bucket_batch_sampler_covers_all_indices_and_reduces_padding():
+    from strokegen.data import BucketBatchSampler
+
+    rng = np.random.default_rng(0)
+    lengths = rng.integers(10, 300, size=256)
+    sampler = BucketBatchSampler(lengths, batch_size=16, drop_last=True, pool_mult=8, seed=0)
+    batches = list(sampler)
+    assert len(batches) == len(sampler) == 16
+    flat = [i for b in batches for i in b]
+    assert sorted(flat) == list(range(256))
+    buck_pad = np.mean([1.0 - lengths[b].mean() / lengths[b].max() for b in batches])
+    rand_perm = rng.permutation(256).reshape(16, 16)
+    rand_pad = np.mean([1.0 - lengths[b].mean() / lengths[b].max() for b in rand_perm])
+    assert buck_pad < rand_pad * 0.5
+
+
+def test_ring_stroke_median_traces_closed_cycle():
+    ring = parse_path(RING)
+    med = stroke_median(ring)
+    assert len(med) >= 5
+    # Closed loop: starts and ends at the same top point, covers all four sides of the ring.
+    assert np.allclose(med[0], med[-1], atol=1.0)
+    assert med[:, 0].min() < 250 and med[:, 0].max() > 750
+    assert med[:, 1].min() < 250 and med[:, 1].max() > 750
+    # Tailed ring (a vertical stem sticking down below the ring) stays an open path.
+    tailed = parse_path("M 100 100 L 250 100 L 250 300 L 900 300 L 900 900 L 100 900 Z "
+                        "M 300 450 L 300 750 L 700 750 L 700 450 Z")
+    med_t = stroke_median(tailed)
+    assert not np.allclose(med_t[0], med_t[-1], atol=1.0)

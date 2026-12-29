@@ -18,6 +18,7 @@ import random
 from collections import Counter
 
 import numpy as np
+from scipy.spatial import cKDTree
 
 from .fonts import FONT_PRIORITY, font_rank  # noqa: F401  (FONT_PRIORITY re-exported)
 from .paths import GLYPHS, HWDATA, ROOT  # noqa: F401
@@ -40,7 +41,7 @@ def _key(p) -> tuple[int, int]:
 
 
 def _vertex_match_frac(hw_pts: np.ndarray, font_pts: np.ndarray) -> float:
-    d = np.abs(hw_pts[:, None, :] - font_pts[None, :, :]).max(-1).min(1)
+    d, _ = cKDTree(font_pts).query(hw_pts, p=np.inf)
     return float((d <= TOL).mean())
 
 
@@ -75,7 +76,7 @@ class _VertexIndex:
         return out
 
 
-def decompose(contours: list[list[Seg]], hw: dict) -> dict:
+def decompose(contours: list[list[Seg]], hw: dict, parsed_strokes: list | None = None) -> dict:
     """Match hw strokes to font segments. Returns the labels plus match-quality counters for process()."""
     # vertex table: vertex v = start point of segment (ci, si)
     seg_ids = [(ci, si) for ci, c in enumerate(contours) for si in range(len(c))]
@@ -97,10 +98,11 @@ def decompose(contours: list[list[Seg]], hw: dict) -> dict:
     loops = []  # per stroke: list of ("F", n, reversed) | ("B", Seg)
     n_bridge_bad = 0  # bridge ends off the font outline
     n_bridge_on_edge = 0  # bridge ends on a font edge but not at a vertex
-    # outline as line pieces (a -> b), for point-to-outline distance
+    # outline as line pieces (a -> b), for point-to-outline distance (also reused in same_shape)
     poly = [s.flatten(0.5) for c in contours for s in c]
     edge_a = np.concatenate([p[:-1] for p in poly])
     edge_d = np.concatenate([p[1:] for p in poly]) - edge_a
+    font_s5 = [None] * len(seg_ids)
 
     def outline_dist(p) -> float:
         return float(_edge_dist(np.asarray(p, float)[None], edge_a, edge_d)[0])
@@ -111,11 +113,13 @@ def decompose(contours: list[list[Seg]], hw: dict) -> dict:
         # Compared geometrically, not by parameter: hw data often writes lines as degenerate Qs.
         ci, si = seg_ids[n]
         f = contours[ci][si]
-        return max(_path_dist(s.sample(5)[1:-1], f.flatten(0.5)),
-                   _path_dist(f.sample(5)[1:-1], s.flatten(0.5))) <= SHAPE_TOL
+        if font_s5[n] is None:
+            font_s5[n] = f.sample(5)[1:-1]
+        return max(_path_dist(s.sample(5)[1:-1], poly[n]),
+                   _path_dist(font_s5[n], s.flatten(0.5))) <= SHAPE_TOL
 
-    for k, sd in enumerate(hw["strokes"]):
-        sc = parse_hw_path(sd)
+    stroke_contours = parsed_strokes if parsed_strokes is not None else [parse_hw_path(sd) for sd in hw["strokes"]]
+    for k, sc in enumerate(stroke_contours):
         loop = []
         for c in sc:
             for s in c:
@@ -198,10 +202,8 @@ def process(item, min_coverage: float = MIN_COVERAGE, min_vertex_match: float = 
         hw = json.load(f)
     if not hw.get("strokes"):
         return char, None, "empty_hw"
-    hw_pts = []
-    for sd in hw["strokes"]:
-        for c in parse_hw_path(sd):
-            hw_pts += [s.p0 for s in c]
+    parsed_strokes = [parse_hw_path(sd) for sd in hw["strokes"]]
+    hw_pts = [s.p0 for sc in parsed_strokes for c in sc for s in c]
     if not hw_pts:
         return char, None, "empty_hw"
     hw_pts = np.array(hw_pts)
@@ -226,7 +228,7 @@ def process(item, min_coverage: float = MIN_COVERAGE, min_vertex_match: float = 
     frac, font, contours = best
     if frac < min_vertex_match:
         return char, None, "no_exact_font"
-    lab = decompose(contours, hw)
+    lab = decompose(contours, hw, parsed_strokes=parsed_strokes)
     if lab["coverage"] < min_coverage:
         return char, None, "low_coverage"
     if lab["n_bridge_bad"] > 0:

@@ -34,21 +34,28 @@ def _deficit_segments(contours, deficit: np.ndarray) -> list[int]:
 
     from tools.fix_hole_strokes import FIT_A, FIT_B, SIZE
 
-    if not deficit.any():
+    ys, xs = np.nonzero(deficit)
+    if len(ys) == 0:
         return []
-    near = binary_dilation(deficit, iterations=DEFICIT_RADIUS_PX)
+    h, w = deficit.shape
+    pad = DEFICIT_RADIUS_PX
+    y0, y1 = max(0, int(ys.min()) - pad), min(h, int(ys.max()) + 1 + pad)
+    x0, x1 = max(0, int(xs.min()) - pad), min(w, int(xs.max()) + 1 + pad)
+    near_sub = binary_dilation(deficit[y0:y1, x0:x1], iterations=DEFICIT_RADIUS_PX)
     s = SIZE / 1024
-    out = []
-    n = 0
-    for c in contours:
-        for seg in c:
-            q = seg.sample(9) @ FIT_A.T + FIT_B
-            px = np.clip((q[:, 0] * s).astype(int), 0, SIZE - 1)
-            py = np.clip(((900 - q[:, 1]) * s).astype(int), 0, SIZE - 1)
-            if near[py, px].any():
-                out.append(n)
-            n += 1
-    return out
+    segs = [seg for c in contours for seg in c]
+    if not segs:
+        return []
+    from ..svg_io import sample_cubics, segs_to_cubics
+    pts = sample_cubics(segs_to_cubics(segs), 9)  # (N, 9, 2)
+    q = pts @ FIT_A.T + FIT_B
+    px = np.clip((q[..., 0] * s).astype(int), 0, SIZE - 1)
+    py = np.clip(((900 - q[..., 1]) * s).astype(int), 0, SIZE - 1)
+    in_roi = (px >= x0) & (px < x1) & (py >= y0) & (py < y1)
+    hit = np.zeros(px.shape, dtype=bool)
+    if in_roi.any():
+        hit[in_roi] = near_sub[py[in_roi] - y0, px[in_roi] - x0]
+    return np.nonzero(hit.any(axis=1))[0].tolist()
 
 
 def run_check(contours, hw: dict) -> dict:

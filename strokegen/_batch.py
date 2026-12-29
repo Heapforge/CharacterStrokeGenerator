@@ -12,9 +12,10 @@ import os
 
 import numpy as np
 
-from .decode import assemble_strokes, partition_from_predictions
+from .decode import _partition_from_predictions, assemble_strokes, glyph_mask_from_raster, partition_from_predictions
 from .features import glyph_features
-from .order import order_inputs, stroke_record
+from .order import ORDER_IMG, order_inputs, stroke_record
+from .raster import render_u8
 from .svg_io import load_svg_glyph, segs_to_path
 
 MISSING = "missing"
@@ -70,13 +71,15 @@ def stage_bc_prep(args: tuple) -> tuple:
     contours, cut_p, aff_p, labels = args
     try:
         vetoed = None
+        mask512 = render_u8(contours, 512)
+        inside = glyph_mask_from_raster(mask512)
         if labels is None:
             rep: dict = {}
-            lab = partition_from_predictions(contours, cut_p, aff_p, report=rep)
+            lab = _partition_from_predictions(contours, cut_p, aff_p, report=rep, inside=inside)
             vetoed = rep["vetoed"]
         else:
             lab = np.asarray(labels)
-        assembled = assemble_strokes(contours, lab)
+        assembled = assemble_strokes(contours, lab, inside=inside)
         kept = [k for k, s in enumerate(assembled) if s]
         if not kept:
             return lab, kept, [], [], None, vetoed, None
@@ -84,7 +87,9 @@ def stage_bc_prep(args: tuple) -> tuple:
         records = [stroke_record(loops) for loops in strokes]
         paths = [" ".join(segs_to_path(loop) for loop in s) for s in strokes]
         medians = [r["median"] for r in records]
-        return lab, kept, paths, medians, order_inputs(records, contours), vetoed, None
+        f = 512 // ORDER_IMG
+        img128 = mask512.reshape(ORDER_IMG, f, ORDER_IMG, f).mean(axis=(1, 3)).round().astype(np.uint8)[None]
+        return lab, kept, paths, medians, order_inputs(records, contours, img=img128), vetoed, None
     except Exception as e:  # noqa: BLE001
         return None, [], [], [], None, None, _err(e)
 

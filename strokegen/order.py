@@ -62,21 +62,32 @@ N_SFEAT = 2 * N_MED + 4 + 6 + 4
 
 def random_affine(rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
     """(A, b) for x -> A x + b: small rotation and per-axis scale about the glyph centre, plus a shift."""
-    ang = np.radians(rng.uniform(-4, 4))
-    sx, sy = rng.uniform(0.9, 1.1, 2)
+    ang = np.radians(rng.uniform(-6, 6))
+    sx, sy = rng.uniform(0.85, 1.15, 2)
     A = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]]) @ np.diag([sx, sy])
     c = np.array([CX, CY])
     return A, c - A @ c + rng.uniform(-25, 25, 2)
 
 
 def augment_strokes(strokes: list[dict], rng: np.random.Generator, A: np.ndarray | None = None,
-                    b: np.ndarray | None = None) -> list[dict]:
-    """Stroke records under the affine map (A, b) (random_affine when not given), medians jittered."""
+                    b: np.ndarray | None = None, end_jitter: float = 0.0) -> list[dict]:
+    """Stroke records under the affine map (A, b) (random_affine when not given), medians jittered.
+
+    end_jitter: optional random tangential shift of stroke endpoints (simulates Voronoi skeleton end
+    variation at flush/sans junctions)."""
     if A is None or b is None:
         A, b = random_affine(rng)
     out = []
     for st in strokes:
         m = st["median"] @ A.T + b + rng.normal(0, 2.0, st["median"].shape)
+        if end_jitter > 0 and len(m) >= 2:
+            for end, nbr in ((0, 1), (-1, -2)):
+                if rng.random() < 0.5:
+                    d = m[end] - m[nbr]
+                    L = float(np.hypot(*d))
+                    if L > 15.0:
+                        shift = float(rng.uniform(-min(end_jitter, 0.35 * L), end_jitter))
+                        m[end] = m[end] + (d / L) * shift
         bb = st["bbox"].reshape(2, 2)
         corners = np.array([[bb[0, 0], bb[0, 1]], [bb[1, 0], bb[0, 1]], [bb[0, 0], bb[1, 1]], [bb[1, 0], bb[1, 1]]])
         corners = corners @ A.T + b
@@ -84,13 +95,14 @@ def augment_strokes(strokes: list[dict], rng: np.random.Generator, A: np.ndarray
     return out
 
 
-def order_inputs(strokes: list[dict], contours) -> dict:
+def order_inputs(strokes: list[dict], contours, img: np.ndarray | None = None) -> dict:
     """Everything Stage C sees for one glyph: x (S, N_SFEAT), pair (S, S, N_PFEAT), the glyph raster
     img (1, ORDER_IMG, ORDER_IMG) uint8, and probe (S, N_OPROBE, 2) grid_sample coordinates along each median."""
     from .features import img_xy
-    from .raster import render
+    from .raster import render_u8
 
-    img = (render(contours, ORDER_IMG) * 255).round().astype(np.uint8)[None]
+    if img is None:
+        img = render_u8(contours, ORDER_IMG)[None]
     probe = np.stack([img_xy(resample(st["median"].astype(float), N_OPROBE)) for st in strokes]).astype(np.float32) \
         if strokes else np.zeros((0, N_OPROBE, 2), np.float32)
     return dict(x=stroke_features(strokes), pair=pair_features(strokes), img=img, probe=probe)
@@ -167,7 +179,8 @@ def pair_features(strokes: list[dict]) -> np.ndarray:
     cross = np.zeros((S, S))
     for i in range(S):
         for j in range(i + 1, S):
-            cross[i, j] = cross[j, i] = _seg_cross(strokes[i]["median"], strokes[j]["median"])
+            if ox[i, j] > 0.0 and oy[i, j] > 0.0:
+                cross[i, j] = cross[j, i] = _seg_cross(strokes[i]["median"], strokes[j]["median"])
 
     def diff(a, b):
         return (a[:, None] - b[None]) / SC

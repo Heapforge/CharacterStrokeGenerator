@@ -10,6 +10,7 @@ cached as order_train_synth.pkl).
 from __future__ import annotations
 
 import argparse
+import copy
 import multiprocessing as mp
 import os
 import pickle
@@ -18,12 +19,11 @@ import time
 import numpy as np
 import torch
 import torch.nn.functional as F
-from torch.optim.swa_utils import AveragedModel, get_ema_multi_avg_fn
 from torch.utils.data import DataLoader, Dataset
 
-from .data import load_split, to_device, worker_rng
+from .data import CachedDataset, load_split, to_device, worker_rng
 from .medians import median_distance
-from .model import OrderNet
+from .model import OrderNet, _smoothed
 from .order import (
     FEATURE_VERSION,
     N_OPROBE,
@@ -39,12 +39,13 @@ from .order import (
 from .paths import CKPT, PROCESSED
 from .svg_io import parse_hw_path
 from .synth import synth_record
-from .train_cut import default_workers, lr_schedule
+from .train_cut import default_workers, lr_schedule, update_ema
 
 __all__ = ["OrderNet", "order_split"]  # OrderNet lives in model.py; re-exported for older imports
 
 
 SYNTH_SEED = 2
+CACHE_REV = 2  # bumped when Stage B medians or synthetic generation changes
 
 
 def _prep(r):
@@ -62,18 +63,22 @@ def _prep(r):
 
 
 def _prep_synth(args):
-    r, seed = args
-    return _prep(synth_record(r, seed))
+    r, seed, snap, clean_sans = args
+    return _prep(synth_record(r, seed, snap=snap, clean_sans=clean_sans))
 
 
-def order_split(name: str, workers: int = 8) -> list[dict | None]:
+def order_split(name: str, workers: int = 8, seed: int = SYNTH_SEED, snap: bool = False,
+                clean_sans: bool = False) -> list[dict | None]:
     """Stage B output for a split, cached; the cache is rebuilt when the split file or the order
-    features changed since it was written. "train_synth" is the train split drawn in synthetic font
-    styles, aligned with "train" by index (None where a glyph could not be drawn)."""
+    features changed since it was written. Synthetic splits (`*_synth*`) are aligned with their base
+    split by index (None where a glyph could not be drawn)."""
     path = os.path.join(PROCESSED, f"order_{name}.pkl")
-    base = name.removesuffix("_synth")
-    key = dict(feat_version=FEATURE_VERSION, source_mtime=os.path.getmtime(os.path.join(PROCESSED, f"{base}.pkl")),
-               synth_seed=SYNTH_SEED if name != base else None)
+    is_synth = "_synth" in name
+    base = name.split("_synth", 1)[0]
+    key = dict(feat_version=FEATURE_VERSION, cache_rev=CACHE_REV,
+               source_mtime=os.path.getmtime(os.path.join(PROCESSED, f"{base}.pkl")),
+               synth_seed=seed if is_synth else None, snap=snap if is_synth else None,
+               clean_sans=clean_sans if is_synth else None)
     if os.path.exists(path):
         with open(path, "rb") as f:
             cached = pickle.load(f)
@@ -82,19 +87,29 @@ def order_split(name: str, workers: int = 8) -> list[dict | None]:
         print(f"{path} is stale, rebuilding", flush=True)
     recs = load_split(base)
     with mp.get_context().Pool(workers) as pool:
-        if name == base:
+        if not is_synth:
             out = pool.map(_prep, recs, chunksize=16)
         else:
-            out = pool.map(_prep_synth, [(r, SYNTH_SEED * 1_000_003 + i) for i, r in enumerate(recs)], chunksize=16)
+            out = pool.map(_prep_synth, [(r, seed * 1_000_003 + i, snap, clean_sans) for i, r in enumerate(recs)],
+                           chunksize=16)
     with open(path, "wb") as f:
         pickle.dump(dict(key=key, recs=out), f, protocol=pickle.HIGHEST_PROTOCOL)
     return out
 
 
 class OrderDataset(Dataset):
-    def __init__(self, recs, train: bool, synth: list | None = None, synth_frac: float = 0.0):
+    def __init__(self, recs, train: bool, synth: list | None = None, synth_frac: float = 0.0,
+                 end_jitter: float = 0.0):
         self.recs, self.train = recs, train
-        self.synth, self.synth_frac = synth, synth_frac
+        # Accept either a single synthetic list or a list of multiple synthetic banks.
+        if synth is not None and synth and isinstance(synth[0], list):
+            self.synth_banks = synth
+        elif synth is not None:
+            self.synth_banks = [synth]
+        else:
+            self.synth_banks = []
+        self.synth_frac = synth_frac
+        self.end_jitter = end_jitter
         self._rng: dict = {}
 
     def __len__(self):
@@ -105,10 +120,12 @@ class OrderDataset(Dataset):
         perm = np.arange(len(r["strokes"]))
         if self.train:
             rng = worker_rng(self._rng)
-            if self.synth is not None and self.synth[i] is not None and rng.random() < self.synth_frac:
-                r = self.synth[i]
+            if self.synth_banks and rng.random() < self.synth_frac:
+                bank = self.synth_banks[int(rng.integers(len(self.synth_banks)))]
+                if bank[i] is not None:
+                    r = bank[i]
             A, b = random_affine(rng)
-            strokes = augment_strokes(r["strokes"], rng, A, b)
+            strokes = augment_strokes(r["strokes"], rng, A, b, end_jitter=self.end_jitter)
             contours = [[s.transformed(A, b) for s in c] for c in r["contours"]]
             perm = rng.permutation(len(strokes))
         else:
@@ -143,25 +160,26 @@ def run(model, batch):
     return model(batch["x"], batch["pad"], batch["pair"], batch["img"], batch["probe"])
 
 
-def order_losses(out, batch):
+def order_losses(out, batch, smooth: float = 0.0):
     valid = ~batch["pad"]
-    l_dir = F.binary_cross_entropy_with_logits(out["dir"].float()[valid], batch["dir"][valid])
+    l_dir = F.binary_cross_entropy_with_logits(out["dir"].float()[valid], _smoothed(batch["dir"][valid], smooth))
     r = batch["rank"]
     pm = valid[:, :, None] & valid[:, None, :]
     pm &= ~torch.eye(r.shape[1], dtype=torch.bool, device=r.device)[None]
     tgt = (r[:, :, None] < r[:, None, :]).float()
-    l_prec = F.binary_cross_entropy_with_logits(out["prec"].float()[pm], tgt[pm])
+    l_prec = F.binary_cross_entropy_with_logits(out["prec"].float()[pm], _smoothed(tgt[pm], smooth))
     return l_dir, l_prec
 
 
-@torch.no_grad()
+@torch.inference_mode()
 def evaluate(model, loader, dev):
     model.eval()
     n = dir_ok = n_glyph = exact = 0
     taus = []
     for batch in loader:
         batch = to_device(batch, dev)
-        out = run(model, batch)
+        with torch.autocast(dev.type, dtype=torch.float16, enabled=dev.type == "cuda"):
+            out = run(model, batch)
         dl = out["dir"].float().cpu().numpy()
         pl = out["prec"].float().cpu().numpy()
         for b in range(len(dl)):
@@ -183,11 +201,15 @@ def main():
     ap.add_argument("--bs", type=int, default=64)
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--layers", type=int, default=6)
-    ap.add_argument("--workers", type=int, default=default_workers(6), help="DataLoader workers")
+    ap.add_argument("--workers", type=int, default=default_workers(12), help="DataLoader workers")
     ap.add_argument("--prep-workers", type=int, default=default_workers(8), help="processes for the Stage B cache")
     ap.add_argument("--out", default="order.pt")
-    ap.add_argument("--synth-frac", type=float, default=0.3,
+    ap.add_argument("--synth-frac", type=float, default=0.4,
                     help="share of training glyphs replaced by a synthetic font style (strokegen.synth)")
+    ap.add_argument("--synth-banks", type=int, default=3,
+                    help="number of distinct snapped+clean-sans synthetic banks to sample from")
+    ap.add_argument("--smooth", type=float, default=0.05, help="label smoothing of direction and precedence targets")
+    ap.add_argument("--end-jitter", type=float, default=12.0, help="random median endpoint shift in hw units")
     ap.add_argument("--ema", type=float, default=0.999, help="decay of the weight EMA that is evaluated and saved")
     args = ap.parse_args()
     torch.manual_seed(0)
@@ -197,44 +219,65 @@ def main():
     t0 = time.time()
     train, val = order_split("train", args.prep_workers), order_split("val", args.prep_workers)
     order_split("test", args.prep_workers)
-    synth = order_split("train_synth", args.prep_workers) if args.synth_frac > 0 else None
-    print(f"prepared order data in {time.time() - t0:.0f}s ({len(train)} train glyphs)", flush=True)
-    tl = DataLoader(OrderDataset(train, True, synth, args.synth_frac), args.bs, shuffle=True,
-                    num_workers=args.workers, collate_fn=collate, drop_last=True, persistent_workers=True)
-    vl = DataLoader(OrderDataset(val, False), 128, num_workers=min(2, args.workers), collate_fn=collate)
+    synth_banks = None
+    if args.synth_frac > 0:
+        synth_banks = [
+            order_split(f"train_synth_{b}", args.prep_workers, seed=SYNTH_SEED + b, snap=True, clean_sans=True)
+            for b in range(max(1, args.synth_banks))
+        ]
+    val_sf = [r for r in order_split("val_synth_flush", args.prep_workers, seed=1, snap=True) if r is not None]
+    print(f"prepared order data in {time.time() - t0:.0f}s ({len(train)} train glyphs, "
+          f"{len(synth_banks or [])} synth banks)", flush=True)
+    tl = DataLoader(OrderDataset(train, True, synth_banks, args.synth_frac, end_jitter=args.end_jitter),
+                    args.bs, shuffle=True, num_workers=args.workers, collate_fn=collate, drop_last=True,
+                    persistent_workers=args.workers > 0, prefetch_factor=4 if args.workers else None,
+                    pin_memory=True)
+    vds = CachedDataset(OrderDataset(val, False), workers=min(4, args.workers))
+    vl = DataLoader(vds, 128, num_workers=0, collate_fn=collate, pin_memory=True)
+    vsds = CachedDataset(OrderDataset(val_sf, False), workers=min(4, args.workers))
+    vs = DataLoader(vsds, 128, num_workers=0, collate_fn=collate, pin_memory=True)
     model = OrderNet(layers=args.layers).to(dev)
-    ema = AveragedModel(model, multi_avg_fn=get_ema_multi_avg_fn(args.ema))
-    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.05)
+    ema = copy.deepcopy(model).eval()
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.05, fused=True)
     if not len(tl):
         raise SystemExit(f"not enough training glyphs for one batch of {args.bs}")
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_schedule(args.epochs * len(tl), 500))
+    scaler = torch.amp.GradScaler()
     os.makedirs(CKPT, exist_ok=True)
     ckpt_args = dict(vars(args), feat_version=FEATURE_VERSION)
-    best = -1
+    best = -1.0
+    step = 0
     for ep in range(args.epochs):
         model.train()
         t0 = time.time()
         sums = np.zeros(2)
         for batch in tl:
             batch = to_device(batch, dev)
-            out = run(model, batch)
-            l_dir, l_prec = order_losses(out, batch)
+            with torch.autocast("cuda", dtype=torch.float16):
+                out = run(model, batch)
+            l_dir, l_prec = order_losses(out, batch, smooth=args.smooth)
             loss = l_dir + l_prec
             opt.zero_grad(set_to_none=True)
-            loss.backward()
+            scaler.scale(loss).backward()
+            scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            opt.step()
-            ema.update_parameters(model)
+            scaler.step(opt)
+            scaler.update()
+            step += 1
+            update_ema(ema, model, args.ema, step)
             sched.step()
             sums += [l_dir.item(), l_prec.item()]
         sums /= len(tl)
-        m = evaluate(ema.module, vl, dev)
+        m = evaluate(ema, vl, dev)
+        ms = evaluate(ema, vs, dev)
+        m["synth_flush_dir_acc"], m["synth_flush_order_exact"] = ms["dir_acc"], ms["order_exact"]
         print(f"ep {ep:3d} | loss dir {sums[0]:.4f} prec {sums[1]:.4f} | val dir {m['dir_acc']:.4f} "
-              f"order_exact {m['order_exact']:.4f} tau {m['tau']:.4f} | {time.time() - t0:.0f}s", flush=True)
-        score = m["dir_acc"] + m["order_exact"]
+              f"order_exact {m['order_exact']:.4f} tau {m['tau']:.4f} | flush {ms['order_exact']:.4f} | "
+              f"{time.time() - t0:.0f}s", flush=True)
+        score = m["dir_acc"] + m["order_exact"] + 0.5 * ms["order_exact"]
         if score > best:
             best = score
-            torch.save(dict(model=ema.module.state_dict(), args=ckpt_args, epoch=ep, val=m),
+            torch.save(dict(model=ema.state_dict(), args=ckpt_args, epoch=ep, val=m),
                        os.path.join(CKPT, args.out))
     print("best", best)
 

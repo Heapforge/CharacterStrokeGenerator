@@ -27,6 +27,88 @@ def _ts(n: int) -> np.ndarray:
     return t
 
 
+@lru_cache(maxsize=32)
+def _bernstein(n: int) -> np.ndarray:
+    """(n, 4) cubic Bernstein basis matrix at uniform t in [0, 1]."""
+    t = np.linspace(0.0, 1.0, n)
+    u = 1.0 - t
+    B = np.stack([u**3, 3.0 * u**2 * t, 3.0 * u * t**2, t**3], axis=1)
+    B.flags.writeable = False
+    return B
+
+
+def segs_to_cubics(segs: list[Seg]) -> np.ndarray:
+    """Convert a list of Segs to an equivalent (N, 4, 2) float64 cubic control-point array."""
+    n = len(segs)
+    cub = np.empty((n, 4, 2), dtype=np.float64)
+    for i, s in enumerate(segs):
+        p = s.pts
+        if s.kind == "L":
+            p0, p1 = p[0], p[1]
+            d = (p1 - p0) * (1.0 / 3.0)
+            cub[i, 0] = p0
+            cub[i, 1] = p0 + d
+            cub[i, 2] = p1 - d
+            cub[i, 3] = p1
+        elif s.kind == "Q":
+            p0, p1, p2 = p[0], p[1], p[2]
+            cub[i, 0] = p0
+            cub[i, 1] = p0 + (2.0 / 3.0) * (p1 - p0)
+            cub[i, 2] = p2 + (2.0 / 3.0) * (p1 - p2)
+            cub[i, 3] = p2
+        else:
+            cub[i] = p
+    return cub
+
+
+def sample_cubics(cub: np.ndarray, n: int) -> np.ndarray:
+    """Evaluate (N, 4, 2) cubics at n uniform t in [0, 1] -> (N, n, 2)."""
+    return np.einsum("kt,ntd->nkd", _bernstein(n), cub)
+
+
+def cubics_lengths(cub: np.ndarray, segs: list[Seg] | None = None) -> np.ndarray:
+    """Vectorized arc lengths matching Seg.length() for (N, 4, 2) cubics."""
+    if len(cub) == 0:
+        return np.zeros(0, dtype=np.float64)
+    if segs is not None:
+        is_line = np.fromiter((s.kind == "L" for s in segs), dtype=bool, count=len(segs))
+        lens = np.empty(len(segs), dtype=np.float64)
+        if is_line.any():
+            d = cub[is_line, 3] - cub[is_line, 0]
+            lens[is_line] = np.hypot(d[:, 0], d[:, 1])
+        curved = ~is_line
+        if curved.any():
+            s17 = sample_cubics(cub[curved], 17)
+            lens[curved] = np.linalg.norm(np.diff(s17, axis=1), axis=2).sum(1)
+        return lens
+    s17 = sample_cubics(cub, 17)
+    return np.linalg.norm(np.diff(s17, axis=1), axis=2).sum(1)
+
+
+def cubics_tangents(cub: np.ndarray, segs: list[Seg]) -> tuple[np.ndarray, np.ndarray]:
+    """Vectorized (tangent_start, tangent_end) matching Seg.tangent_start/end."""
+    n = len(segs)
+    if n == 0:
+        z = np.zeros((0, 2), dtype=np.float64)
+        return z, z.copy()
+    d0 = cub[:, 1] - cub[:, 0]
+    l0 = np.hypot(d0[:, 0], d0[:, 1])
+    ok0 = l0 > 1e-6
+    t0 = np.where(ok0[:, None], d0 / np.where(ok0, l0, 1.0)[:, None], np.array([1.0, 0.0]))
+    if not ok0.all():
+        for i in np.nonzero(~ok0)[0]:
+            t0[i] = segs[i].tangent_start()
+
+    d1 = cub[:, 3] - cub[:, 2]
+    l1 = np.hypot(d1[:, 0], d1[:, 1])
+    ok1 = l1 > 1e-6
+    t1 = np.where(ok1[:, None], d1 / np.where(ok1, l1, 1.0)[:, None], np.array([1.0, 0.0]))
+    if not ok1.all():
+        for i in np.nonzero(~ok1)[0]:
+            t1[i] = segs[i].tangent_end()
+    return t0, t1
+
+
 @dataclass
 class Seg:
     """One outline segment. kind is 'L', 'Q' or 'C'; pts holds all control points incl. both ends."""

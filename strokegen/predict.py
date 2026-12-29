@@ -122,7 +122,8 @@ class StrokeGenerator:
         self.dev = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
         ck = load_checkpoint(cut_ckpt, features.FEATURE_VERSION, "strokegen.train_cut")
         a = ck["args"]
-        self.cut = CutModel(d=a.get("d", 256), layers=a.get("layers", 8)).to(self.dev).eval()
+        self.cut = CutModel(d=a.get("d", 256), layers=a.get("layers", 8),
+                            n_probe=a.get("n_probe", features.N_PROBE)).to(self.dev).eval()
         self.cut.load_state_dict(ck["model"])
         ok = load_checkpoint(order_ckpt, order.FEATURE_VERSION, "strokegen.train_order")
         self.order = OrderNet(layers=ok["args"].get("layers", 6)).to(self.dev).eval()
@@ -139,7 +140,8 @@ class StrokeGenerator:
                 raise RuntimeError(f"{refine_ckpt} has refiner inputs version {have}, this code builds version "
                                    f"{REFINE_VERSION}. Retrain it (python -m strokegen.train_refine).")
             ra = rk["args"]
-            self.refiner = RefineCutModel(d=ra.get("d", 256), layers=ra.get("layers", 8), n_rfeat=N_RFEAT)
+            self.refiner = RefineCutModel(d=ra.get("d", 256), layers=ra.get("layers", 8),
+                                          n_probe=ra.get("n_probe", features.N_PROBE), n_rfeat=N_RFEAT)
             self.refiner.load_state_dict(rk["model"])
             self.refiner.to(self.dev).eval()
             self._refine_ckpt = (refine_ckpt, rk)
@@ -199,7 +201,8 @@ class StrokeGenerator:
         if not items:
             return []
         w = workers if workers is not None else min(os.cpu_count() or 4, 16)
-        if w <= 1 or len(items) <= 2:
+        # Avoid paying ~1.5-2s cold spawn overhead for small batches; reuse a warm pool for >= 4 items.
+        if w <= 1 or len(items) < (4 if self._pool is not None else 24):
             return [fn(x) for x in items]
         if self._pool is None or self._pool_workers != w:
             self.close()
@@ -210,7 +213,7 @@ class StrokeGenerator:
             return list(self._pool.map(fn, items, chunksize=chunksize))
 
     # ------------------------------------------------------------ models
-    @torch.no_grad()
+    @torch.inference_mode()
     def _cut_probs(self, feats: list[dict], model=None, collate_fn=collate) -> list[tuple[np.ndarray, np.ndarray]]:
         """(cut_p, aff_p) per glyph, batching glyphs of similar size (model: the cut model by default)."""
         model = model or self.cut
@@ -232,7 +235,7 @@ class StrokeGenerator:
                 out[j] = (features.cut_to_original(cut_all[b, :n], feats[j]), aff_all[b, :n, :n].copy())
         return out
 
-    @torch.no_grad()
+    @torch.inference_mode()
     def _order_logits(self, items: list[dict]) -> list[tuple[np.ndarray, np.ndarray]]:
         """(dir_logits, prec_logits) per glyph from order.order_inputs dicts."""
         out: list = [None] * len(items)
@@ -251,7 +254,9 @@ class StrokeGenerator:
                 pair[b, :s, :s] = torch.from_numpy(items[i]["pair"])
                 probe[b, :s] = torch.from_numpy(items[i]["probe"])
                 pad[b, :s] = False
-            res = self.order(x.to(self.dev), pad.to(self.dev), pair.to(self.dev), img.to(self.dev), probe.to(self.dev))
+            with torch.autocast(self.dev.type, dtype=torch.float16, enabled=self.dev.type == "cuda"):
+                res = self.order(x.to(self.dev), pad.to(self.dev), pair.to(self.dev),
+                                 img.to(self.dev), probe.to(self.dev))
             dl, pl = res["dir"].float().cpu().numpy(), res["prec"].float().cpu().numpy()
             for b, i in enumerate(sub):
                 s = len(items[i]["x"])

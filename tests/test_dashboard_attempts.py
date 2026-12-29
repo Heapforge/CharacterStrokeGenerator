@@ -119,3 +119,37 @@ def test_dashboard_reject_needs_a_reason_and_a_failing_store_still_saves(monkeyp
     assert (tmp_path / "hw" / "十.json").exists()
 
 
+def test_dashboard_commit_batch_writes_manifest_once_and_approves(monkeypatch, tmp_path):
+    dashboard, store, hw = _dashboard(monkeypatch, tmp_path, with_store=True)
+    # Add a second glyph "二" to the temp font directory
+    (tmp_path / "glyphs" / "font-a" / "二.svg").write_text(
+        (tmp_path / "glyphs" / "font-a" / "十.svg").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    dashboard._invalidate_dir_cache(str(tmp_path / "glyphs" / "font-a"))
+    _post(dashboard, "/api/predict_batch", {"font": "font-a", "chars": ["十", "二"]})
+    dashboard.Handler.recorder.flush("font-a", "十")
+    dashboard.Handler.recorder.flush("font-a", "二")
+
+    flushes = []
+    real_flush = dashboard._flush_manifest
+    monkeypatch.setattr(dashboard, "_flush_manifest", lambda m: (flushes.append(1), real_flush(m)))
+
+    status, res = _post(dashboard, "/api/commit_batch", {"items": [
+        {"char": "十", "font": "font-a", "data": hw, "overwrite": False},
+        {"char": "二", "font": "font-a", "data": hw, "overwrite": False},
+    ]})
+    assert status == 200 and len(res["results"]) == 2
+    assert all("error" not in r for r in res["results"])
+    assert len(flushes) == 1  # manifest.json written once for the whole batch
+    assert (tmp_path / "hw" / "十.json").exists() and (tmp_path / "hw" / "二.json").exists()
+    assert _get(dashboard, "/api/staging?font=font-a")[1]["items"] == []
+
+    # Second call without overwrite returns 409 per-item without failing valid siblings
+    status, res = _post(dashboard, "/api/commit_batch", {"items": [
+        {"char": "十", "font": "font-a", "data": hw, "overwrite": False},
+        {"char": "二", "font": "font-a", "data": hw, "overwrite": True},
+    ]})
+    assert status == 200
+    assert res["results"][0]["status"] == 409 and "error" not in res["results"][1]
+
+

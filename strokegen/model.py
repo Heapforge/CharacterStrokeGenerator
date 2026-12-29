@@ -12,7 +12,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from .features import N_BUCKETS, N_FEAT
+from .features import N_BUCKETS, N_FEAT, N_PROBE
 from .order import N_OPROBE, N_PFEAT, N_SFEAT
 
 N_FOURIER = 16
@@ -72,7 +72,7 @@ class RasterCNN(nn.Module):
 
 
 class CutModel(nn.Module):
-    def __init__(self, d: int = 256, layers: int = 8, heads: int = 8, aff_dim: int = 128, n_probe: int = 4):
+    def __init__(self, d: int = 256, layers: int = 8, heads: int = 8, aff_dim: int = 128, n_probe: int = N_PROBE):
         super().__init__()
         self.heads = heads
         self.cnn = RasterCNN()
@@ -84,7 +84,9 @@ class CutModel(nn.Module):
         self.layers = nn.ModuleList([BiasedLayer(d, heads) for _ in range(layers)])
         self.norm = nn.LayerNorm(d)
         self.cut = nn.Sequential(nn.Linear(2 * d, d), nn.GELU(), nn.Linear(d, 1))
-        self.aff = nn.Linear(d, aff_dim)
+        self.aff = nn.Sequential(nn.Linear(d, d), nn.GELU(), nn.Linear(d, aff_dim))
+        self.aff_bucket = nn.Embedding(N_BUCKETS, 1)
+        nn.init.zeros_(self.aff_bucket.weight)
         self.aff_b = nn.Parameter(torch.zeros(1))
         self.aff_dim = aff_dim
 
@@ -106,7 +108,8 @@ class CutModel(nn.Module):
         hn = torch.gather(h, 1, batch["nxt"][..., None].expand(-1, -1, h.shape[-1]))
         cut = self.cut(torch.cat([h, hn], -1)).squeeze(-1)
         u = self.aff(h)
-        aff = u @ u.transpose(1, 2) / math.sqrt(self.aff_dim) + self.aff_b
+        b_aff = self.aff_bucket(batch["bucket"].long()).squeeze(-1)
+        aff = u @ u.transpose(1, 2) / math.sqrt(self.aff_dim) + 0.5 * (b_aff + b_aff.transpose(1, 2)) + self.aff_b
         return dict(cut=cut, aff=aff, h=h)
 
     def forward(self, batch):

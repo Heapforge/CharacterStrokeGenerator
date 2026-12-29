@@ -16,17 +16,33 @@ import shapely
 from shapely.geometry import LineString
 from shapely.geometry.polygon import orient
 
+from .medians import rdp
 from .svg_io import Seg, segs_to_path
 
 MAX_SEGS = 380  # CutDataset drops glyphs above 400 segments
 
 
-def random_style(rng: np.random.Generator, snap: bool = False) -> dict:
+def random_style(rng: np.random.Generator, snap: bool = False, clean_sans: bool = False) -> dict:
     """Pen and outline parameters for one synthetic glyph.
 
     snap: also draw a junction-snapping probability (see synth_glyph). Off by default so the random stream,
     and with it the synth_records benchmark, stays what it was before snapping existed.
-    """
+    clean_sans: mix in clean geometric sans outlines (simplified medians, mitre joins, flush snapped
+    corners, merged collinear edges) whose segment count & length distribution match Noto Sans CJK."""
+    if clean_sans and rng.random() < 0.35:
+        return dict(
+            width=float(rng.uniform(45, 105)),
+            contrast=0.0 if rng.random() < 0.8 else float(rng.uniform(0.1, 0.35)),
+            cap=str(rng.choice(["flat", "flat", "square"])),
+            join="mitre",
+            quad_segs=2,
+            smooth=0,
+            jitter=float(rng.uniform(0.0, 0.3)),
+            simplify=float(rng.uniform(3.5, 8.0)),
+            snap=float(rng.uniform(0.7, 1.0)) if snap else 0.0,
+            med_simplify=float(rng.uniform(14.0, 32.0)),
+            merge_collinear=float(rng.uniform(4.0, 8.0)),
+        )
     style = dict(
         width=float(rng.uniform(45, 115)),
         contrast=0.0 if rng.random() < 0.6 else float(rng.uniform(0.3, 0.6)),
@@ -113,6 +129,45 @@ def _loops(poly) -> list[list[Seg]]:
     return out
 
 
+def _merge_collinear(contours: list[list[Seg]], lab: np.ndarray, max_angle_deg: float = 4.0):
+    """Merge consecutive same-label line segments that are nearly collinear (keeps >= 3 segs/contour)."""
+    cos_thr = float(np.cos(np.radians(max_angle_deg)))
+    out_c: list[list[Seg]] = []
+    out_l: list[int] = []
+    off = 0
+    for c in contours:
+        n = len(c)
+        segs = list(c)
+        clab = lab[off:off + n].tolist()
+        off += n
+        changed = True
+        while changed and len(segs) > 3:
+            changed = False
+            i = 0
+            while i < len(segs) and len(segs) > 3:
+                j = (i + 1) % len(segs)
+                a, b = segs[i], segs[j]
+                if clab[i] == clab[j] and a.kind == "L" and b.kind == "L":
+                    va = a.p1 - a.p0
+                    vb = b.p1 - b.p0
+                    la, lb = float(np.hypot(*va)), float(np.hypot(*vb))
+                    if la > 1e-6 and lb > 1e-6 and float(np.dot(va, vb)) / (la * lb) >= cos_thr:
+                        merged = Seg("L", np.stack([a.p0, b.p1]))
+                        if j > i:
+                            segs[i:j + 1] = [merged]
+                            clab[i:j + 1] = [clab[i]]
+                        else:  # wrap-around merge of last segment with first
+                            segs[0] = merged
+                            segs.pop()
+                            clab.pop()
+                        changed = True
+                        continue
+                i += 1
+        out_c.append(segs)
+        out_l.extend(clab)
+    return out_c, np.array(out_l, dtype=np.int64)
+
+
 def synth_glyph(medians, style: dict, rng: np.random.Generator | None = None):
     """(contours, seg_stroke, stroke_loops, medians_used) for GT medians drawn in `style`, or None.
 
@@ -120,10 +175,13 @@ def synth_glyph(medians, style: dict, rng: np.random.Generator | None = None):
     boundary (only possible after simplification).
     """
     meds, widths, polys = [], [], []
+    med_simp = float(style.get("med_simplify", 0.0))
     for m in medians:
         m = np.asarray(m, float)
         if len(m) < 2:
             return None
+        if med_simp > 0 and len(m) >= 3:
+            m = rdp(m, med_simp)
         m = _chaikin(m, style["smooth"])
         if rng is not None and style["jitter"] > 0:
             m = m + rng.normal(0, style["jitter"], m.shape)
@@ -137,8 +195,8 @@ def synth_glyph(medians, style: dict, rng: np.random.Generator | None = None):
     for m, w in zip(meds, widths):
         if np.hypot(*np.diff(m, axis=0).T).sum() < 5:
             return None
-        p = LineString(m).buffer(w / 2, quad_segs=4, cap_style=style["cap"], join_style=style["join"],
-                                 mitre_limit=3.0)
+        p = LineString(m).buffer(w / 2, quad_segs=int(style.get("quad_segs", 4)),
+                                 cap_style=style["cap"], join_style=style["join"], mitre_limit=3.0)
         if p.is_empty:
             return None
         polys.append(p)
@@ -156,16 +214,20 @@ def synth_glyph(medians, style: dict, rng: np.random.Generator | None = None):
     lab[d.min(1) > style["simplify"] + 1.5] = -1
     if len(np.unique(lab[lab >= 0])) != len(polys):  # a stroke hidden inside the others
         return None
+    merge_deg = float(style.get("merge_collinear", 0.0))
+    if merge_deg > 0:
+        contours, lab = _merge_collinear(contours, lab, max_angle_deg=merge_deg)
     stroke_loops = [_loops(p) for p in polys]
     return contours, lab.astype(np.int64), stroke_loops, meds
 
 
-def synth_record(rec: dict, seed: int, style: dict | None = None, snap: bool = False) -> dict | None:
+def synth_record(rec: dict, seed: int, style: dict | None = None, snap: bool = False,
+                 clean_sans: bool = False) -> dict | None:
     """A build_dataset-shaped record for rec's medians in a random style (deterministic per seed)."""
     from .build_dataset import outline_hash
 
     rng = np.random.default_rng(seed)
-    style = style or random_style(rng, snap=snap)
+    style = style or random_style(rng, snap=snap, clean_sans=clean_sans)
     g = synth_glyph(rec["medians"], style, rng)
     if g is None:
         return None
@@ -178,11 +240,11 @@ def synth_record(rec: dict, seed: int, style: dict | None = None, snap: bool = F
     )
 
 
-def synth_records(recs: list[dict], seed: int = 0, snap: bool = False) -> list[dict]:
+def synth_records(recs: list[dict], seed: int = 0, snap: bool = False, clean_sans: bool = False) -> list[dict]:
     """One synthetic record per input record that can be drawn; seeded by position, so stable across runs."""
     out = []
     for i, r in enumerate(recs):
-        s = synth_record(r, seed * 1_000_003 + i, snap=snap)
+        s = synth_record(r, seed * 1_000_003 + i, snap=snap, clean_sans=clean_sans)
         if s is not None:
             out.append(s)
     return out

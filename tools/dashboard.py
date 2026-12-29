@@ -24,7 +24,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import queue
 import shutil
 import subprocess
 import sys
@@ -32,6 +31,7 @@ import tempfile
 import threading
 import time
 import webbrowser
+from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -132,32 +132,36 @@ class Model:
 
 
 class Recorder:
-    """Writes predictions to the attempt store and runs the checker, on one background thread.
+    """Writes predictions to the attempt store and runs the checker on background worker threads.
 
-    Recording a glyph (parsing, mapping it onto segment labels) and checking it take longer than
-    predicting it, so a bulk prediction answers right away; flush(font, char) waits until a glyph's
-    jobs are done, before a Save or a history lookup reads the store.
+    Recording a glyph (mapping it onto segment labels) and checking it run off the HTTP request
+    thread so bulk predictions answer right away; flush(font, char) prioritizes that glyph's pending
+    jobs to the front of the queue and waits until they are done, before Save or history reads it.
     """
 
-    def __init__(self, store, model: Model):
+    def __init__(self, store, model: Model, workers: int | None = None):
         self.store = store
         self.model = model
-        self.jobs: queue.Queue = queue.Queue()
+        self.jobs: deque = deque()
         self.cond = threading.Condition()
         self.pending: dict[tuple[str, str], int] = {}
         self.errors: list[str] = []
         self._noted = False
-        threading.Thread(target=self._run, daemon=True).start()
+        self._note_lock = threading.Lock()
+        n_workers = workers if workers is not None else min(4, max(2, (os.cpu_count() or 2) // 2))
+        for _ in range(n_workers):
+            threading.Thread(target=self._run, daemon=True).start()
 
     def _ref(self) -> dict:
         ref = getattr(self.model, "source_ref", dict)()
-        if not self._noted:
-            self._noted = True
-            for sha, info in getattr(self.model, "checkpoint_info", dict)().items():
-                self.store.note_checkpoint(sha, info)
+        with self._note_lock:
+            if not self._noted:
+                self._noted = True
+                for sha, info in getattr(self.model, "checkpoint_info", dict)().items():
+                    self.store.note_checkpoint(sha, info)
         return ref
 
-    def _store(self, font: str, char: str, contours, pred: dict) -> tuple[str, bool]:
+    def _store(self, font: str, char: str, contours, pred: dict, checker: dict | None = None) -> tuple[str, bool]:
         """Record a prediction: (attempt id of the version shown, whether it still needs a check).
 
         With the refinement loop on, every round is a version: round 0 as `model`, later rounds as
@@ -165,8 +169,9 @@ class Recorder:
         rounds = pred.get("_rounds")
         if not rounds:
             aid, created = self.store.record(font, char, contours, pred, "model", self._ref(),
-                                             seg_stroke=pred["segStroke"], vetoed=pred.get("_vetoed"))
-            return aid, created or self.store.get(aid)["checker"] is None
+                                             seg_stroke=pred["segStroke"], vetoed=pred.get("_vetoed"),
+                                             checker=checker)
+            return aid, (checker is None and (created or self.store.get(aid)["checker"] is None))
         aid = None
         for rd in rounds:
             first = rd["round"] == 0
@@ -180,30 +185,50 @@ class Recorder:
         """Record a prediction synchronously (one glyph) and queue its check. Returns the attempt id."""
         aid, needs_check = self._store(font, char, contours, pred)
         if needs_check:
-            self._submit(font, char, ("check", aid))
+            self._submit(font, char, ("check", aid), urgent=True)
         return aid
 
     def record_later(self, font: str, char: str, svg_path: str, pred: dict) -> None:
         self._submit(font, char, ("record", svg_path, pred))
 
-    def _submit(self, font: str, char: str, job: tuple) -> None:
+    def _submit(self, font: str, char: str, job: tuple, urgent: bool = False) -> None:
         with self.cond:
             self.pending[(font, char)] = self.pending.get((font, char), 0) + 1
-        self.jobs.put((font, char, job))
+            if urgent:
+                self.jobs.appendleft((font, char, job))
+            else:
+                self.jobs.append((font, char, job))
+            self.cond.notify()
 
     def flush(self, font: str, char: str, timeout: float = 120.0) -> None:
+        key = (font, char)
         with self.cond:
-            self.cond.wait_for(lambda: not self.pending.get((font, char)), timeout)
+            if self.pending.get(key):
+                # Promote this glyph's queued jobs ahead of bulk background items.
+                front = [item for item in self.jobs if (item[0], item[1]) == key]
+                if front:
+                    rest = [item for item in self.jobs if (item[0], item[1]) != key]
+                    self.jobs.clear()
+                    self.jobs.extend(front)
+                    self.jobs.extend(rest)
+                    self.cond.notify_all()
+            self.cond.wait_for(lambda: not self.pending.get(key), timeout)
 
     def _run(self):
         while True:
-            font, char, job = self.jobs.get()
+            with self.cond:
+                while not self.jobs:
+                    self.cond.wait()
+                font, char, job = self.jobs.popleft()
             try:
                 if job[0] == "record":
+                    from strokegen.attempts.check import run_check
                     from strokegen.svg_io import load_svg_glyph
                     with open(job[1], encoding="utf-8") as f:
                         contours = load_svg_glyph(f.read())
-                    aid, needs_check = self._store(font, char, contours, job[2])
+                    pred = job[2]
+                    chk = None if pred.get("_rounds") else run_check(contours, pred)
+                    aid, needs_check = self._store(font, char, contours, pred, checker=chk)
                     if needs_check:
                         self.store.check(aid)
                 else:
@@ -259,10 +284,61 @@ def _font_binary_exists(spec: str) -> bool:
     return os.path.exists(spec.split("(", 1)[0])
 
 
+_dir_cache_lock = threading.Lock()
+_dir_cache: dict[tuple[str, str], tuple[int, set[str]]] = {}
+
+
+def _dir_stems(path: str, suffix: str) -> set[str]:
+    """Cached set of filename stems ending with `suffix` in `path`, invalidated by directory mtime_ns."""
+    if not os.path.isdir(path):
+        return set()
+    mtime_ns = os.stat(path).st_mtime_ns
+    key = (path, suffix)
+    with _dir_cache_lock:
+        hit = _dir_cache.get(key)
+        if hit is not None and hit[0] == mtime_ns:
+            return hit[1]
+    n_suf = len(suffix)
+    stems = {e.name[:-n_suf] for e in os.scandir(path) if e.name.endswith(suffix)}
+    with _dir_cache_lock:
+        _dir_cache[key] = (mtime_ns, stems)
+    return stems
+
+
+def _invalidate_dir_cache(path: str, suffix: str | None = None) -> None:
+    with _dir_cache_lock:
+        if suffix is None:
+            for k in [k for k in _dir_cache if k[0] == path]:
+                del _dir_cache[k]
+        else:
+            _dir_cache.pop((path, suffix), None)
+
+
+def _hwdata_stems() -> set[str]:
+    return _dir_stems(HWDATA, ".json")
+
+
+def _glyph_stems(font: str) -> set[str]:
+    return _dir_stems(os.path.join(GLYPHS, font), ".svg")
+
+
+_font_names_lock = threading.Lock()
+_font_names_cache: tuple | None = None
+
+
 def font_names() -> list[str]:
-    dirs = {d for d in os.listdir(GLYPHS) if os.path.isdir(os.path.join(GLYPHS, d))} if os.path.isdir(GLYPHS) else set()
+    global _font_names_cache
+    mtime_ns = os.stat(GLYPHS).st_mtime_ns if os.path.isdir(GLYPHS) else -1
+    key = (GLYPHS, mtime_ns, tuple(FONT_FILES.items()))
+    with _font_names_lock:
+        if _font_names_cache is not None and _font_names_cache[0] == key:
+            return _font_names_cache[1]
+    dirs = {e.name for e in os.scandir(GLYPHS) if e.is_dir()} if os.path.isdir(GLYPHS) else set()
     srcs = {f for f, spec in FONT_FILES.items() if _font_binary_exists(spec)}
-    return sorted(dirs | srcs)
+    out = sorted(dirs | srcs)
+    with _font_names_lock:
+        _font_names_cache = (key, out)
+    return out
 
 
 _unpack_guard = threading.Lock()
@@ -299,7 +375,7 @@ def unpack_font_chars(font: str, chars: list[str] | None = None) -> str:
     out_dir = os.path.join(GLYPHS, font)
     spec = FONT_FILES.get(font)
     with lock:
-        present = {n for n in os.listdir(out_dir) if n.endswith(".svg")} if os.path.isdir(out_dir) else set()
+        present = _glyph_stems(font)
         if not spec or not _font_binary_exists(spec) or not os.path.exists(EXPORT_SCRIPT):
             return out_dir
         absent = _absent_chars.setdefault((out_dir, font), set())
@@ -309,8 +385,9 @@ def unpack_font_chars(font: str, chars: list[str] | None = None) -> str:
             py = _fontforge_python()
             os.makedirs(out_dir, exist_ok=True)
             subprocess.run([py, "-I", EXPORT_SCRIPT, spec, "--all", out_dir], check=True)
+            _invalidate_dir_cache(out_dir, ".svg")
             return out_dir
-        missing = sorted({c for c in chars if f"{c}.svg" not in present and c not in absent})
+        missing = sorted({c for c in chars if c not in present and c not in absent})
         if not missing:
             return out_dir
         py = _fontforge_python()
@@ -323,9 +400,10 @@ def unpack_font_chars(font: str, chars: list[str] | None = None) -> str:
         finally:
             if os.path.exists(tmp_path):
                 os.unlink(tmp_path)
-        after = {n for n in os.listdir(out_dir) if n.endswith(".svg")}
+        _invalidate_dir_cache(out_dir, ".svg")
+        after = _glyph_stems(font)
         for c in missing:
-            if f"{c}.svg" not in after:
+            if c not in after:
                 absent.add(c)
     return out_dir
 
@@ -443,11 +521,10 @@ def register_in_manifest(char: str) -> str:
             raise
 
 
-def _register(char: str) -> str:
-    m = _manifest()
-    fonts = [f for f in m["fonts"] if os.path.exists(os.path.join(GLYPHS, f, f"{char}.svg"))]
+def _manifest_update_char(m: dict, char: str) -> tuple[str, bool]:
+    fonts = [f for f in m["fonts"] if char in _glyph_stems(f)]
     if not fonts:
-        return "no font glyph for this character, so build_dataset will skip it"
+        return "no font glyph for this character, so build_dataset will skip it", False
     e = m["characters"].setdefault(char, {"data_files": [], "fonts": []})
     changed = False
     if f"{char}.json" not in e["data_files"]:
@@ -459,14 +536,44 @@ def _register(char: str) -> str:
     if char in m.get("missing", []):
         m["missing"].remove(char)
         changed = True
-    if not changed:
-        return "already in the training manifest"
+    return ("added to the training manifest" if changed else "already in the training manifest"), changed
+
+
+def _flush_manifest(m: dict) -> None:
     tmp = MANIFEST + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(m, f, ensure_ascii=False, indent=1)
+        json.dump(m, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, MANIFEST)
     _manifest_cache["mtime"] = os.path.getmtime(MANIFEST)
-    return "added to the training manifest"
+
+
+def _register(char: str) -> str:
+    m = _manifest()
+    note, changed = _manifest_update_char(m, char)
+    if changed:
+        _flush_manifest(m)
+    return note
+
+
+def register_batch_in_manifest(chars: list[str]) -> dict[str, str]:
+    """Update manifest.json once for a batch of plain saved characters."""
+    if not chars:
+        return {}
+    with _manifest_lock:
+        try:
+            m = _manifest()
+            notes: dict[str, str] = {}
+            any_changed = False
+            for c in dict.fromkeys(chars):
+                note, changed = _manifest_update_char(m, c)
+                notes[c] = note
+                any_changed = any_changed or changed
+            if any_changed:
+                _flush_manifest(m)
+            return notes
+        except BaseException:
+            _manifest_cache.clear()
+            raise
 
 
 def attempt_view(a: dict, full: bool = False) -> dict:
@@ -485,6 +592,7 @@ def attempt_view(a: dict, full: bool = False) -> dict:
 
 
 class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
     model: Model
     store = None  # strokegen.attempts.AttemptStore, or None with --no-attempts
     recorder: Recorder | None = None
@@ -521,6 +629,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "max-age=3600" if cache else "no-store")
+        if status >= 400:
+            self.close_connection = True
+            self.send_header("Connection", "close")
         self.end_headers()
         self.wfile.write(body)
 
@@ -548,7 +659,8 @@ class Handler(BaseHTTPRequestHandler):
         q = {k: v[0] for k, v in parse_qs(url.query).items()}
         try:
             if url.path in ("/", "/index.html"):
-                return self.send(200, open(PAGE, "rb").read(), "text/html; charset=utf-8")
+                with open(PAGE, "rb") as fh:
+                    return self.send(200, fh.read(), "text/html; charset=utf-8")
             if url.path == "/api/status":
                 return self.json({"model": self.model.status(), "fonts": font_names(),
                                   "dataDir": os.path.relpath(HWDATA, ROOT)})
@@ -556,14 +668,14 @@ class Handler(BaseHTTPRequestHandler):
                 font = q.get("font", "")
                 if font not in font_names():
                     return self.fail(404, f"unknown font: {font!r}")
-                gdir = os.path.join(GLYPHS, font)
                 spec = FONT_FILES.get(font)
-                unpacked = os.path.isdir(gdir) and any(n.endswith(".svg") for n in os.listdir(gdir))
-                if not unpacked and spec and _font_binary_exists(spec):
+                svg_stems = _glyph_stems(font)
+                if not svg_stems and spec and _font_binary_exists(spec):
                     if unpack_font_background(font) == "running":
                         return self.json({"font": font, "unpacking": True}, 202)
-                have = {n[:-5] for n in os.listdir(HWDATA) if n.endswith(".json")}
-                chars = sorted(n[:-4] for n in os.listdir(gdir) if n.endswith(".svg")) if os.path.isdir(gdir) else []
+                    svg_stems = _glyph_stems(font)
+                have = _hwdata_stems()
+                chars = sorted(svg_stems)
                 return self.json({"font": font, "chars": chars, "hasData": [c in have for c in chars]})
             if url.path == "/api/svg":
                 font, char = q.get("font", ""), q.get("char", "")
@@ -572,7 +684,8 @@ class Handler(BaseHTTPRequestHandler):
                     unpack_font_chars(font, [safe_char(char)])
                 if not os.path.exists(p):
                     return self.fail(404, "no such glyph")
-                return self.send(200, open(p, "rb").read(), "image/svg+xml", cache=True)
+                with open(p, "rb") as fh:
+                    return self.send(200, fh.read(), "image/svg+xml", cache=True)
             if url.path == "/api/staging":
                 if self.store is None:
                     return self.json({"enabled": False, "items": []})
@@ -600,7 +713,8 @@ class Handler(BaseHTTPRequestHandler):
                 p = data_path(q.get("char", ""), q.get("variant", ""))
                 if not os.path.exists(p):
                     return self.fail(404, "no training data for this character")
-                return self.json(json.load(open(p, encoding="utf-8")))
+                with open(p, encoding="utf-8") as fh:
+                    return self.json(json.load(fh))
             return self.fail(404, "not found")
         except FileNotFoundError as e:
             return self.fail(404, str(e))
@@ -625,7 +739,8 @@ class Handler(BaseHTTPRequestHandler):
             unpack_font_chars(font, [safe_char(char)])
         if not os.path.exists(p):
             raise FileNotFoundError("no such glyph")
-        return open(p, encoding="utf-8").read()
+        with open(p, encoding="utf-8") as fh:
+            return fh.read()
 
     def do_POST(self):
         url = urlparse(self.path)
@@ -670,19 +785,18 @@ class Handler(BaseHTTPRequestHandler):
                 t = time.perf_counter()
                 valid = [c for c in chars if c is not None]
                 gdir = unpack_font_chars(font, valid) if valid else os.path.join(GLYPHS, font)
-                present = set(os.listdir(gdir)) if os.path.isdir(gdir) else set()
+                present = _glyph_stems(font)
                 unique_chars = list(dict.fromkeys(valid))
-                paths = [os.path.join(gdir, f"{c}.svg") if f"{c}.svg" in present else None for c in unique_chars]
+                paths = [os.path.join(gdir, f"{c}.svg") if c in present else None for c in unique_chars]
                 preds_by_char = dict(zip(unique_chars, self.model.predict_files_batch(paths)))
                 total_ms = round((time.perf_counter() - t) * 1000)
                 n_ok = sum(1 for r in preds_by_char.values() if r and r["strokes"])
                 avg_ms = round(total_ms / max(1, n_ok))
-                have_data = set(os.listdir(HWDATA)) if os.path.isdir(HWDATA) else set()
+                have_data = _hwdata_stems()
                 existing_by_char: dict[str, dict | None] = {}
                 for c in unique_chars:
-                    fname = f"{c}.json"
-                    if fname in have_data:
-                        with open(os.path.join(HWDATA, fname), encoding="utf-8") as fh:
+                    if c in have_data:
+                        with open(os.path.join(HWDATA, f"{c}.json"), encoding="utf-8") as fh:
                             existing_by_char[c] = json.load(fh)
                     else:
                         existing_by_char[c] = None
@@ -690,7 +804,7 @@ class Handler(BaseHTTPRequestHandler):
                 for i, c in enumerate(chars):
                     if c is None:
                         results.append({"error": invalid[i]})
-                    elif f"{c}.svg" not in present:
+                    elif c not in present:
                         results.append({"error": "no such glyph"})
                     else:
                         r = preds_by_char.get(c)
@@ -713,6 +827,7 @@ class Handler(BaseHTTPRequestHandler):
                 with open(tmp, "w", encoding="utf-8") as f:
                     json.dump(data, f, ensure_ascii=False)
                 os.replace(tmp, p)
+                _invalidate_dir_cache(HWDATA, ".json")
                 note = register_in_manifest(char) if variant == "" else "variant files are not used for training"
                 out = {"path": os.path.relpath(p, ROOT), "overwrote": existed, "note": note}
                 font = req.get("font")
@@ -726,6 +841,52 @@ class Handler(BaseHTTPRequestHandler):
                         out["store"] = f"attempt store failed: {type(e).__name__}: {e}"
                     out["note"] += " · " + out["store"]
                 return self.json(out)
+            if url.path == "/api/commit_batch":
+                raw_items = req.get("items")
+                if not isinstance(raw_items, list) or not raw_items:
+                    raise ValueError("items must be a non-empty list")
+                results: list[dict] = []
+                plain_chars: list[str] = []
+                saved_meta: list[tuple[int, dict, str, str, dict, bool]] = []
+                for idx, item in enumerate(raw_items):
+                    try:
+                        char, variant = safe_char(item.get("char")), item.get("variant", "")
+                        p = data_path(char, variant)
+                        data = validate_hw(item.get("data"))
+                        existed = os.path.exists(p)
+                        if existed and not item.get("overwrite"):
+                            results.append({"error": f"{os.path.basename(p)} already exists", "status": 409})
+                            continue
+                        tmp = p + ".tmp"
+                        with open(tmp, "w", encoding="utf-8") as f:
+                            json.dump(data, f, ensure_ascii=False)
+                        os.replace(tmp, p)
+                        if variant == "":
+                            plain_chars.append(char)
+                        out = {"path": os.path.relpath(p, ROOT), "overwrote": existed,
+                               "note": "variant files are not used for training"}
+                        results.append(out)
+                        saved_meta.append((idx, item, char, variant, data, existed))
+                    except Exception as e:  # noqa: BLE001
+                        results.append({"error": str(e), "status": 400})
+                if saved_meta:
+                    _invalidate_dir_cache(HWDATA, ".json")
+                manifest_notes = register_batch_in_manifest(plain_chars) if plain_chars else {}
+                for idx, item, char, variant, data, _ in saved_meta:
+                    out = results[idx]
+                    if variant == "":
+                        out["note"] = manifest_notes.get(char, out["note"])
+                    font = item.get("font")
+                    if self.store is not None and variant == "" and isinstance(font, str) and font:
+                        try:
+                            if self.recorder:
+                                self.recorder.flush(font, char)
+                            out["store"] = approve_saved(self.store, font, char, data, item.get("attemptId"),
+                                                         item.get("edits"), self.reviewer)
+                        except Exception as e:  # noqa: BLE001
+                            out["store"] = f"attempt store failed: {type(e).__name__}: {e}"
+                        out["note"] += " · " + out["store"]
+                return self.json({"results": results})
             if url.path == "/api/reject":
                 if self.store is None:
                     return self.fail(409, "the attempt store is off (--no-attempts)")

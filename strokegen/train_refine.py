@@ -21,12 +21,12 @@ import torch
 from torch.utils.data import DataLoader
 
 from .attempts.refs import file_sha256
-from .data import load_split, to_device
+from .data import BucketBatchSampler, CachedDataset, load_split, to_device
 from .decode import match_strokes
-from .features import FEATURE_VERSION
+from .features import FEATURE_VERSION, N_PROBE
 from .model import RefineCutModel, cut_losses
 from .paths import CKPT
-from .predict import load_checkpoint
+from .predict import load_checkpoint, worker_env
 from .refine import N_RFEAT, REFINE_FEATURES, REFINE_VERSION, RefineDataset, collate_refine
 from .train_cut import default_workers, evaluate, lr_schedule
 
@@ -73,8 +73,10 @@ def make_optimizer(model: RefineCutModel, lr: float, new_lr: float) -> torch.opt
     """AdamW; the zero-initialised refiner inputs learn at new_lr, the warm-started rest at lr."""
     new = {id(p) for p in model.new_parameters()}
     old = [p for p in model.parameters() if id(p) not in new]
+    fused = all(p.is_cuda for p in model.parameters())
     return torch.optim.AdamW([dict(params=old, lr=lr), dict(params=model.new_parameters(), lr=new_lr,
-                                                             weight_decay=0.0)], lr=lr, weight_decay=0.05)
+                                                             weight_decay=0.0)],
+                             lr=lr, weight_decay=0.05, fused=fused)
 
 
 def main():
@@ -102,7 +104,8 @@ def main():
     deadline = t_start + args.budget_min * 60
     base = load_checkpoint(args.base, FEATURE_VERSION, "strokegen.train_cut")
     d, layers = base["args"].get("d", 256), base["args"].get("layers", 8)
-    model = RefineCutModel.from_cut(base["model"], d=d, layers=layers, n_rfeat=N_RFEAT).to(dev)
+    n_probe = base["args"].get("n_probe", N_PROBE)
+    model = RefineCutModel.from_cut(base["model"], d=d, layers=layers, n_probe=n_probe, n_rfeat=N_RFEAT).to(dev)
 
     train = load_split("refine_train")
     if args.limit:
@@ -112,9 +115,13 @@ def main():
     print(f"pairs: train {len(tds)} val {len(vds)} · refiner inputs {', '.join(REFINE_FEATURES)}")
     if len(tds) < args.bs:
         raise SystemExit(f"not enough refiner pairs for one batch of {args.bs}")
-    tl = DataLoader(tds, args.bs, shuffle=True, num_workers=args.workers, collate_fn=collate_refine,
-                    drop_last=True, persistent_workers=args.workers > 0, prefetch_factor=4 if args.workers else None)
-    vl = DataLoader(vds, 16, shuffle=False, num_workers=min(4, args.workers), collate_fn=collate_refine)
+    lengths = [sum(len(c) for c in r["contours"]) for r in tds.recs]
+    sampler = BucketBatchSampler(lengths, args.bs, drop_last=True)
+    tl = DataLoader(tds, batch_sampler=sampler, num_workers=args.workers, collate_fn=collate_refine,
+                    persistent_workers=args.workers > 0, prefetch_factor=4 if args.workers else None,
+                    pin_memory=True)
+    vds_cached = CachedDataset(vds, workers=min(4, args.workers))
+    vl = DataLoader(vds_cached, 16, shuffle=False, num_workers=0, collate_fn=collate_refine, pin_memory=True)
     print("val inputs as they are:", {k: round(v, 4) for k, v in input_baseline(vds.recs).items()})
 
     opt = make_optimizer(model, args.lr, args.new_lr)
@@ -122,10 +129,11 @@ def main():
     scaler = torch.amp.GradScaler()
     pool = None
     if args.decode_workers > 1:
-        pool = ProcessPoolExecutor(args.decode_workers, mp_context=mp.get_context("spawn"))
-    ckpt_args = dict(vars(args), d=d, layers=layers, feat_version=FEATURE_VERSION, refine_version=REFINE_VERSION,
-                     refine_features=list(REFINE_FEATURES), base_sha=file_sha256(args.base),
-                     base_epoch=base.get("epoch"))
+        with worker_env():
+            pool = ProcessPoolExecutor(args.decode_workers, mp_context=mp.get_context("spawn"))
+    ckpt_args = dict(vars(args), d=d, layers=layers, n_probe=n_probe, feat_version=FEATURE_VERSION,
+                     refine_version=REFINE_VERSION, refine_features=list(REFINE_FEATURES),
+                     base_sha=file_sha256(args.base), base_epoch=base.get("epoch"))
     os.makedirs(CKPT, exist_ok=True)
     m0 = evaluate(model, vl, dev, pool=pool)  # == the base Stage A model (zero-init)
     print(f"ep  -1 | base model on the refiner inputs: stroke {m0['stroke_exact']:.4f} glyph {m0['glyph_exact']:.4f} "

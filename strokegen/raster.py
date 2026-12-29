@@ -13,16 +13,21 @@ X0, Y_TOP, SPAN = 0.0, HW_BASE, HW_EM
 def _trace(ctx: cairo.Context, loop: list[Seg]) -> None:
     ctx.move_to(*loop[0].p0)
     for s in loop:
-        c = s.cubic()
+        p = s.pts
         if s.kind == "L":
-            ctx.line_to(*c[3])
-        else:
-            ctx.curve_to(*c[1], *c[2], *c[3])
+            ctx.line_to(*p[1])
+        elif s.kind == "C":
+            ctx.curve_to(*p[1], *p[2], *p[3])
+        else:  # Q -> exact cubic control points inline
+            p0, p1, p2 = p[0], p[1], p[2]
+            c1 = p0 + (2.0 / 3.0) * (p1 - p0)
+            c2 = p2 + (2.0 / 3.0) * (p1 - p2)
+            ctx.curve_to(*c1, *c2, *p2)
     ctx.close_path()
 
 
-def render(loops: list[list[Seg]], size: int = 256, even_odd: bool = False) -> np.ndarray:
-    """Fill the given closed loops together (one fill), return float32 coverage in [0, 1], shape (size, size)."""
+def render_u8(loops: list[list[Seg]], size: int = 256, even_odd: bool = False) -> np.ndarray:
+    """Fill the given closed loops together (one fill), return uint8 coverage in [0, 255], shape (size, size)."""
     surf = cairo.ImageSurface(cairo.FORMAT_A8, size, size)
     ctx = cairo.Context(surf)
     s = size / SPAN
@@ -35,7 +40,12 @@ def render(loops: list[list[Seg]], size: int = 256, even_odd: bool = False) -> n
     surf.flush()
     stride = surf.get_stride()
     buf = np.frombuffer(surf.get_data(), np.uint8).reshape(size, stride)[:, :size]
-    return buf.astype(np.float32) / 255.0
+    return buf.copy()
+
+
+def render(loops: list[list[Seg]], size: int = 256, even_odd: bool = False) -> np.ndarray:
+    """Fill the given closed loops together (one fill), return float32 coverage in [0, 1], shape (size, size)."""
+    return render_u8(loops, size=size, even_odd=even_odd).astype(np.float32) * (1.0 / 255.0)
 
 
 def render_union(strokes: list[list[list[Seg]]], size: int = 256) -> np.ndarray:

@@ -6,7 +6,7 @@ import pickle
 
 import numpy as np
 import torch
-from torch.utils.data import Dataset
+from torch.utils.data import DataLoader, Dataset, Sampler
 
 from .features import augment, glyph_features, targets
 from .paths import PROCESSED, ROOT  # noqa: F401  (ROOT re-exported for older imports)
@@ -38,11 +38,12 @@ class CutDataset(Dataset):
     (sans), so replacing them only hides the few real examples of it."""
 
     def __init__(self, recs: list[dict], train: bool, max_segs: int = 400, synth_frac: float = 0.0,
-                 real_fonts: frozenset[str] = frozenset()):
+                 real_fonts: frozenset[str] = frozenset(), clean_sans: bool = False):
         self.recs = [r for r in recs if sum(len(c) for c in r["contours"]) <= max_segs]
         self.train = train
         self.synth_frac = synth_frac
         self.real_fonts = real_fonts
+        self.clean_sans = clean_sans
         self._rng: dict = {}
 
     def __len__(self):
@@ -55,7 +56,7 @@ class CutDataset(Dataset):
         if self.train:
             rng = worker_rng(self._rng)
             if self.synth_frac and r.get("font") not in self.real_fonts and rng.random() < self.synth_frac:
-                g = synth_glyph(r["medians"], random_style(rng, snap=True), rng)
+                g = synth_glyph(r["medians"], random_style(rng, snap=True, clean_sans=self.clean_sans), rng)
                 if g is not None:
                     contours, lab = g[0], g[1]
             contours, lab = augment(contours, lab, rng)
@@ -101,6 +102,67 @@ def collate(items: list[dict]) -> dict:
             out["cut"][b, :n] = torch.from_numpy(it["cut"])
             out["cut_mask"][b, :n] = torch.from_numpy(it["cut_mask"])
     return out
+
+
+class BucketBatchSampler(Sampler[list[int]]):
+    """Yield length-grouped batches to cut O(N^2) transformer padding while keeping epoch stochasticity.
+
+    Each epoch shuffles indices into mega-pools of `batch_size * pool_mult`, sorts each mega-pool by
+    sequence length, slices into batches, and yields the batches in random order. Optional `weights`
+    enables gentle weighted sampling (with replacement when non-uniform)."""
+
+    def __init__(self, lengths, batch_size: int, drop_last: bool = True, pool_mult: int = 16,
+                 seed: int = 0, weights=None):
+        self.lengths = np.asarray(lengths, dtype=np.int64)
+        self.batch_size = int(batch_size)
+        self.drop_last = bool(drop_last)
+        self.pool_mult = max(1, int(pool_mult))
+        self.seed = int(seed)
+        self.weights = None if weights is None else np.asarray(weights, dtype=np.float64)
+        self._epoch = 0
+
+    def __len__(self) -> int:
+        n = len(self.lengths)
+        return n // self.batch_size if self.drop_last else (n + self.batch_size - 1) // self.batch_size
+
+    def __iter__(self):
+        rng = np.random.default_rng(self.seed + self._epoch)
+        self._epoch += 1
+        n = len(self.lengths)
+        if self.weights is not None:
+            p = self.weights / self.weights.sum()
+            order = rng.choice(n, size=n, replace=True, p=p)
+        else:
+            order = rng.permutation(n)
+        pool_sz = self.batch_size * self.pool_mult
+        batches: list[list[int]] = []
+        for s in range(0, n, pool_sz):
+            chunk = order[s:s + pool_sz]
+            chunk = chunk[np.argsort(self.lengths[chunk], kind="mergesort")]
+            for b in range(0, len(chunk), self.batch_size):
+                batch = chunk[b:b + self.batch_size]
+                if len(batch) == self.batch_size or not self.drop_last:
+                    batches.append(batch.tolist())
+        for bi in rng.permutation(len(batches)):
+            yield batches[int(bi)]
+
+
+class CachedDataset(Dataset):
+    """Precompute a deterministic (train=False) Dataset once in memory to skip per-epoch recomputation."""
+
+    def __init__(self, base: Dataset, workers: int = 0):
+        self.recs = getattr(base, "recs", None)
+        if workers > 0 and len(base) >= 32:
+            loader = DataLoader(base, batch_size=1, shuffle=False, num_workers=workers, collate_fn=lambda x: x[0])
+            self.items = list(loader)
+        else:
+            self.items = [base[i] for i in range(len(base))]
+
+    def __len__(self) -> int:
+        return len(self.items)
+
+    def __getitem__(self, i: int):
+        return self.items[i]
 
 
 def to_device(batch: dict, dev) -> dict:

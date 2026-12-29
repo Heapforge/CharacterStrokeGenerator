@@ -267,27 +267,25 @@ def cluster_chains(chain_id: np.ndarray, aff_p: np.ndarray, w: np.ndarray, thr: 
     clusters grows: a bigger cluster can make a merge valid that was not before.
     on_veto(chains_a, chains_b) is told about every vetoed merge (it does not change the result)."""
     K = int(chain_id.max()) + 1
+    if K <= 1:
+        return np.zeros_like(chain_id, dtype=np.int64)
     M = np.zeros((K, len(chain_id)))
     M[chain_id, np.arange(len(chain_id))] = w
     A = 0.5 * (aff_p + aff_p.T)
     S = M @ A @ M.T  # weighted affinity sums between chains
     W = M.sum(1)
     members = {k: [k] for k in range(K)}
-    alive = list(range(K))
-    vetoed: set[tuple[int, int]] = set()
-    while len(alive) > 1:
-        idx = np.array(alive)
-        avg = S[np.ix_(idx, idx)] / np.outer(W[idx], W[idx])
-        np.fill_diagonal(avg, -1)
-        for x, y in vetoed:
-            if x in members and y in members:
-                avg[alive.index(x), alive.index(y)] = avg[alive.index(y), alive.index(x)] = -1
-        a, b = np.unravel_index(np.argmax(avg), avg.shape)
-        if avg[a, b] <= thr:
+    alive_mask = np.ones(K, dtype=bool)
+    n_alive = K
+    W_safe = np.maximum(W, 1e-12)
+    avg = S / np.outer(W_safe, W_safe)
+    np.fill_diagonal(avg, -1.0)
+    while n_alive > 1:
+        ka, kb = np.unravel_index(int(np.argmax(avg)), avg.shape)
+        if avg[ka, kb] <= thr:
             break
-        ka, kb = idx[a], idx[b]
         if valid is not None and not valid(members[ka] + members[kb]):
-            vetoed.add((int(ka), int(kb)))
+            avg[ka, kb] = avg[kb, ka] = -1.0
             if on_veto is not None:
                 on_veto(members[ka], members[kb])
             continue
@@ -295,22 +293,40 @@ def cluster_chains(chain_id: np.ndarray, aff_p: np.ndarray, w: np.ndarray, thr: 
         S[:, ka] += S[:, kb]
         W[ka] += W[kb]
         members[ka] += members.pop(kb)
-        alive.remove(kb)
-        vetoed = {v for v in vetoed if ka not in v and kb not in v}
+        alive_mask[kb] = False
+        n_alive -= 1
+        avg[kb, :] = -1.0
+        avg[:, kb] = -1.0
+        # Recompute row/col ka (also lifts any prior vetoes involving ka now that it grew).
+        row = S[ka] / np.maximum(W[ka] * W, 1e-12)
+        row = np.where(alive_mask, row, -1.0)
+        row[ka] = -1.0
+        avg[ka, :] = row
+        avg[:, ka] = row
     lab_of_chain = np.zeros(K, np.int64)
-    for new, k in enumerate(alive):
+    for new, k in enumerate(np.nonzero(alive_mask)[0].tolist()):
         for c in members[k]:
             lab_of_chain[c] = new
     return lab_of_chain[chain_id]
 
 
-def glyph_mask(contours, res: int = 512, grow: int = 5):
-    """inside(points (n, 2)) -> bool (n,): point lies in the (slightly grown) glyph."""
+def _grow_mask(mask: np.ndarray, size: int) -> np.ndarray:
+    """Binary square dilation matching scipy.ndimage.maximum_filter(mask, size=size)."""
+    if size <= 1:
+        return mask
+    if size == 5:
+        p = np.pad(mask, ((0, 0), (2, 2)), mode="edge")
+        h = p[:, :-4] | p[:, 1:-3] | p[:, 2:-2] | p[:, 3:-1] | p[:, 4:]
+        p2 = np.pad(h, ((2, 2), (0, 0)), mode="edge")
+        return p2[:-4, :] | p2[1:-3, :] | p2[2:-2, :] | p2[3:-1, :] | p2[4:, :]
     from scipy.ndimage import maximum_filter
+    return maximum_filter(mask, size=size)
 
-    from .raster import render
 
-    mask = maximum_filter(render(contours, res) > 0.5, size=grow)
+def glyph_mask_from_raster(mask_u8: np.ndarray, grow: int = 5):
+    """inside(points (n, 2)) -> bool (n,) built from an already-rendered uint8 glyph raster."""
+    res = mask_u8.shape[0]
+    mask = _grow_mask(mask_u8 > 127, grow)
     s = res / HW_EM
 
     def inside(p):
@@ -319,6 +335,13 @@ def glyph_mask(contours, res: int = 512, grow: int = 5):
         return mask[y, x]
 
     return inside
+
+
+def glyph_mask(contours, res: int = 512, grow: int = 5):
+    """inside(points (n, 2)) -> bool (n,): point lies in the (slightly grown) glyph."""
+    from .raster import render_u8
+
+    return glyph_mask_from_raster(render_u8(contours, res), grow=grow)
 
 
 def bridge_validator(contours, chain_id: np.ndarray, inside=None):
@@ -344,11 +367,17 @@ def bridge_validator(contours, chain_id: np.ndarray, inside=None):
     t = np.linspace(0.1, 0.9, 9)[:, None]
     memo: dict[frozenset, bool] = {}
     pts: dict[int, np.ndarray] = {}
+    trees: dict[int, cKDTree] = {}
 
     def outline_pts(k: int) -> np.ndarray:
         if k not in pts:
             pts[k] = np.concatenate([segs[i].flatten(4.0) for i in chains[k].segs])
         return pts[k]
+
+    def outline_tree(k: int) -> cKDTree:
+        if k not in trees:
+            trees[k] = cKDTree(outline_pts(k))
+        return trees[k]
 
     def line_inside(a, b) -> bool:
         return bool(inside(a * (1 - t) + b * t).all())
@@ -381,10 +410,24 @@ def bridge_validator(contours, chain_id: np.ndarray, inside=None):
     def _attached(k, others, tries: int = 3) -> bool:
         """Is one of the closest point pairs between contour k and the other chains joined by ink?"""
         p = outline_pts(k)
-        q = np.concatenate([outline_pts(j) for j in others])
-        d, nearest = cKDTree(q).query(p)
-        for i in np.argsort(d)[:tries]:
-            if line_inside(p[i], q[nearest[i]]):
+        if len(others) == 1:
+            q = outline_pts(others[0])
+            d, nearest = outline_tree(others[0]).query(p)
+            for i in np.argsort(d)[:tries]:
+                if line_inside(p[i], q[nearest[i]]):
+                    return True
+            return False
+        best_d = np.full(len(p), np.inf)
+        best_q = np.empty_like(p)
+        for j in others:
+            qj = outline_pts(j)
+            dj, nj = outline_tree(j).query(p)
+            better = dj < best_d
+            if better.any():
+                best_d[better] = dj[better]
+                best_q[better] = qj[nj[better]]
+        for i in np.argsort(best_d)[:tries]:
+            if line_inside(p[i], best_q[i]):
                 return True
         return False
 
@@ -421,7 +464,7 @@ def _partition(contours, cut_p, aff_p, w, cut_thr, merge_thr, validate, inside=N
     return out
 
 
-def absorb_counters(contours, lab: np.ndarray, aff_p: np.ndarray) -> np.ndarray:
+def absorb_counters(contours, lab: np.ndarray, aff_p: np.ndarray, _ctx: dict | None = None) -> np.ndarray:
     """Give every stroke made only of whole counters to a stroke that owns the outline around them.
 
     A counter is a contour whose own region the glyph leaves empty (the total winding number there
@@ -443,9 +486,17 @@ def absorb_counters(contours, lab: np.ndarray, aff_p: np.ndarray) -> np.ndarray:
             whole[int(k)] = touched
     if not whole:
         return lab
-    polys = [contour_polygon(c, 4.0) for c in contours]
-    areas = np.abs([signed_area(p) if len(p) >= 3 else 0.0 for p in polys])
-    shapes: dict[int, object] = {}
+    ctx = _ctx if _ctx is not None else {}
+    if "polys" not in ctx:
+        polys = [contour_polygon(c, 4.0) for c in contours]
+        ctx["polys"] = polys
+        ctx["areas"] = np.abs([signed_area(p) if len(p) >= 3 else 0.0 for p in polys])
+        ctx["shapes"] = {}
+        ctx["probes"] = {}
+        ctx["counters"] = {}
+        ctx["parents"] = {}
+    polys, areas = ctx["polys"], ctx["areas"]
+    shapes, probes, counters, parents = ctx["shapes"], ctx["probes"], ctx["counters"], ctx["parents"]
 
     def shape(i):
         if i not in shapes:
@@ -454,23 +505,30 @@ def absorb_counters(contours, lab: np.ndarray, aff_p: np.ndarray) -> np.ndarray:
 
     def probe(i):
         """A point inside contour i but outside the smaller contours (islands) within it."""
-        if shape(i) is None or shape(i).is_empty or areas[i] <= 1.0:
-            return None
-        region = shape(i)
-        for j in range(len(contours)):
-            if j != i and areas[j] < areas[i] and shape(j) is not None and region.intersects(shape(j)):
-                region = region.difference(shape(j))
-        return None if region.is_empty else region.representative_point().coords[0]
+        if i not in probes:
+            if shape(i) is None or shape(i).is_empty or areas[i] <= 1.0:
+                probes[i] = None
+            else:
+                region = shape(i)
+                for j in range(len(contours)):
+                    if j != i and areas[j] < areas[i] and shape(j) is not None and region.intersects(shape(j)):
+                        region = region.difference(shape(j))
+                probes[i] = None if region.is_empty else region.representative_point().coords[0]
+        return probes[i]
 
     def counter(i) -> bool:
-        p = probe(i)
-        return p is not None and _winding(*p, polys) == 0
+        if i not in counters:
+            p = probe(i)
+            counters[i] = p is not None and _winding(*p, polys) == 0
+        return counters[i]
 
     def parent(i):  # smallest other contour that encloses the counter
-        x, y = probe(i)
-        enc = [j for j in range(len(contours)) if j != i and areas[j] > areas[i] and not counter(j)
-               and _winding(x, y, [polys[j]]) != 0]
-        return min(enc, key=lambda j: areas[j], default=None)
+        if i not in parents:
+            x, y = probe(i)
+            enc = [j for j in range(len(contours)) if j != i and areas[j] > areas[i] and not counter(j)
+                   and _winding(x, y, [polys[j]]) != 0]
+            parents[i] = min(enc, key=lambda j: areas[j], default=None)
+        return parents[i]
 
     lab = lab.copy()
     for k, touched in whole.items():
@@ -492,23 +550,24 @@ def bridge_overflow(contours, lab: np.ndarray, inside=None) -> np.ndarray:
     return np.array([sum(int((~inside(b.sample(11)[1:-1])).sum()) for b in bs) for bs in bridges])
 
 
-def partition_from_predictions(contours, cut_p, aff_p, cut_thr=0.5, merge_thr=0.5, validate=True,
-                               refine_min=0.1, refine_steps=4, refine_candidates=8,
-                               report: dict | None = None) -> np.ndarray:
-    """Stroke label per segment from Stage A's predictions.
+def _partition_from_predictions(contours, cut_p, aff_p, cut_thr=0.5, merge_thr=0.5, validate=True,
+                                refine_min=0.1, refine_steps=4, refine_candidates=8,
+                                report: dict | None = None, inside=None) -> np.ndarray:
+    """Internal worker for partition_from_predictions that accepts a precomputed glyph mask `inside`."""
+    from .svg_io import cubics_lengths, segs_to_cubics
 
-    report: when given, report["vetoed"] is set to the segments (sorted flat indices) of chains whose
-    merge the bridge validator refused in the returned partition (refiner feedback; no effect on it)."""
     segs = flat_segments(contours)
-    w = np.array([max(s.length(), 1.0) for s in segs])
+    w = np.maximum(cubics_lengths(segs_to_cubics(segs), segs), 1.0)
     cut_p = np.asarray(cut_p, float)
-    inside = glyph_mask(contours) if validate else None
+    if validate and inside is None:
+        inside = glyph_mask(contours)
     vetoed: set[int] = set()
     lab = _partition(contours, cut_p, aff_p, w, cut_thr, merge_thr, validate, inside, vetoed)
     if report is not None:
         report["vetoed"] = sorted(vetoed)
+    counter_ctx: dict = {}
     if validate:
-        lab = absorb_counters(contours, lab, aff_p)
+        lab = absorb_counters(contours, lab, aff_p, _ctx=counter_ctx)
     if not validate or refine_steps <= 0:
         return lab
     # A missed cut leaves a piece of one stroke glued to another, and the bridges that close the two
@@ -532,7 +591,7 @@ def partition_from_predictions(contours, cut_p, aff_p, cut_thr=0.5, merge_thr=0.
             trial_p[i] = 1.0
             trial_vetoed: set[int] = set()
             trial = absorb_counters(contours, _partition(contours, trial_p, aff_p, w, cut_thr, merge_thr, validate,
-                                                         inside, trial_vetoed), aff_p)
+                                                         inside, trial_vetoed), aff_p, _ctx=counter_ctx)
             trial_over = bridge_overflow(contours, trial, inside)
             if trial_over.sum() < over.sum():
                 cut_p, lab, over, accepted = trial_p, trial, trial_over, True
@@ -542,6 +601,18 @@ def partition_from_predictions(contours, cut_p, aff_p, cut_thr=0.5, merge_thr=0.
         if not accepted:
             break
     return lab
+
+
+def partition_from_predictions(contours, cut_p, aff_p, cut_thr=0.5, merge_thr=0.5, validate=True,
+                               refine_min=0.1, refine_steps=4, refine_candidates=8,
+                               report: dict | None = None) -> np.ndarray:
+    """Stroke label per segment from Stage A's predictions.
+
+    report: when given, report["vetoed"] is set to the segments (sorted flat indices) of chains whose
+    merge the bridge validator refused in the returned partition (refiner feedback; no effect on it)."""
+    return _partition_from_predictions(contours, cut_p, aff_p, cut_thr=cut_thr, merge_thr=merge_thr,
+                                       validate=validate, refine_min=refine_min, refine_steps=refine_steps,
+                                       refine_candidates=refine_candidates, report=report)
 
 
 def match_strokes(pred: np.ndarray, gt: np.ndarray, w: np.ndarray, assign_min: float = 0.3) -> dict:

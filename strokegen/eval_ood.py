@@ -97,6 +97,9 @@ def main():
     summary, _ = evaluate(gen, synth_records(test, seed=0, snap=True), workers=args.workers)
     report["synthetic_flush"] = summary
     print("synthetic, flush junctions:", json.dumps(summary, indent=1), flush=True)
+    summary, _ = evaluate(gen, synth_records(test, seed=0, snap=True, clean_sans=True), workers=args.workers)
+    report["synthetic_clean_sans"] = summary
+    print("synthetic, clean sans:", json.dumps(summary, indent=1), flush=True)
     cjk = [r for r in test + load_split("val") if _is_cjk(r["char"])][: args.n]
     for font in [f for f in args.fonts.split(",") if f]:
         report[font] = cross_font(gen, cjk, font, args.workers)

@@ -110,6 +110,8 @@ def cmd_import(a):
     tags = [t for t in (a.tags or "").split(",") if t]
     results = read_results(a.input)
     counts = Counter()
+    pending = []
+    from .labels import content_hash
     for char, d in results.items():
         if a.chars and char not in a.chars:
             continue
@@ -127,12 +129,27 @@ def cmd_import(a):
             continue
         parent = a.parent or (staged or (hist[-1] if hist else {})).get("attempt_id")
         hw = {"strokes": d["strokes"], "medians": d["medians"]}
-        from .labels import content_hash
         if parent and content_hash(hw) == s.get(parent)["content_hash"]:
             counts["unchanged"] += 1
             continue
+        pending.append((char, contours, hw, parent))
+    check_results: list[dict | None] = [None] * len(pending)
+    if not a.no_check and pending:
+        if len(pending) >= 4:
+            import multiprocessing as mp
+            from concurrent.futures import ProcessPoolExecutor
+
+            from .._batch import check_job
+            from ..predict import worker_env
+            workers = min(len(pending), max(2, (os.cpu_count() or 4) - 2), 16)
+            with worker_env(), ProcessPoolExecutor(workers, mp_context=mp.get_context("spawn")) as pool:
+                check_results = list(pool.map(check_job, [(c, hw) for _, c, hw, _ in pending], chunksize=2))
+        else:
+            from .check import run_check
+            check_results = [run_check(c, hw) for _, c, hw, _ in pending]
+    for (char, contours, hw, parent), chk in zip(pending, check_results):
         try:
-            aid, created = s.record(a.font, char, contours, hw, a.source, ref, parent=parent, tags=tags)
+            aid, created = s.record(a.font, char, contours, hw, a.source, ref, parent=parent, tags=tags, checker=chk)
         except (ValueError, KeyError) as e:
             print(f"{char}: {e}", file=sys.stderr)
             counts["invalid"] += 1
@@ -141,9 +158,8 @@ def cmd_import(a):
             counts["duplicate"] += 1
             continue
         counts["recorded"] += 1
-        if not a.no_check:
-            res = s.check(aid)
-            counts["passed" if res["passed"] else "failed"] += 1
+        if chk is not None:
+            counts["passed" if chk["passed"] else "failed"] += 1
     print(", ".join(f"{k} {v}" for k, v in sorted(counts.items())) or "nothing to import")
 
 
@@ -267,13 +283,26 @@ def cmd_stats(a):
 
 def cmd_check(a):
     s = _store(a)
-    n = 0
+    todo = []
     for font, char in s.glyphs(a.font):
         for h in s.history(font, char, sync=False):
             if h["checker"] is None or (a.stale and h["checker"].get("version") != CHECK_VERSION):
-                s.check(h["attempt_id"])
-                n += 1
-    print(f"checked {n} versions")
+                todo.append((h["attempt_id"], s.contours(font, char, h["glyph_key"]), h["hw"]))
+    if len(todo) >= 4:
+        import multiprocessing as mp
+        from concurrent.futures import ProcessPoolExecutor
+
+        from .._batch import check_job
+        from ..predict import worker_env
+        workers = min(len(todo), max(2, (os.cpu_count() or 4) - 2), 16)
+        with worker_env(), ProcessPoolExecutor(workers, mp_context=mp.get_context("spawn")) as pool:
+            results = list(pool.map(check_job, [(c, hw) for _, c, hw in todo], chunksize=2))
+        for (aid, _, _), res in zip(todo, results):
+            s.add_check(aid, res)
+    else:
+        for aid, _, _ in todo:
+            s.check(aid)
+    print(f"checked {len(todo)} versions")
 
 
 def cmd_reindex(a):

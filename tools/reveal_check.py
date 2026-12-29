@@ -66,11 +66,13 @@ def filter_parallel_points(med):
     return out
 
 
-def brush(med) -> np.ndarray:
-    surf = cairo.ImageSurface(cairo.FORMAT_A8, SIZE, SIZE)
+def brush(med, roi: tuple[int, int, int, int] | None = None) -> np.ndarray:
+    x0, y0, x1, y1 = (0, 0, SIZE, SIZE) if roi is None else roi
+    w, h = x1 - x0, y1 - y0
+    surf = cairo.ImageSurface(cairo.FORMAT_A8, w, h)
     ctx = cairo.Context(surf)
     s = SIZE / 1024
-    ctx.set_matrix(cairo.Matrix(s, 0, 0, -s, 0, 900 * s))
+    ctx.set_matrix(cairo.Matrix(s, 0, 0, -s, -x0, 900 * s - y0))
     pts = extend_start(filter_parallel_points(med)) @ FIT_A.T + FIT_B
     ctx.move_to(*pts[0])
     for p in pts[1:]:
@@ -83,16 +85,19 @@ def brush(med) -> np.ndarray:
     ctx.set_miter_limit(4.0)
     ctx.stroke()
     surf.flush()
-    return np.frombuffer(surf.get_data(), np.uint8).reshape(SIZE, surf.get_stride())[:, :SIZE] > 127
+    return np.frombuffer(surf.get_data(), np.uint8).reshape(h, surf.get_stride())[:, :w] > 127
 
 
-def hidden(stroke_path: str, med) -> tuple[float, float]:
+def hidden(stroke_path: str, med, r_bool: np.ndarray | None = None) -> tuple[float, float]:
     """(hidden area in hw units^2, hidden share of the stroke)."""
-    r = raster(parse_hw_path(stroke_path)) > 0.5
-    if not r.any():
+    r = (raster(parse_hw_path(stroke_path)) > 0.5) if r_bool is None else r_bool
+    ys, xs = np.nonzero(r)
+    if len(ys) == 0:
         return 0.0, 0.0
-    h = r & ~brush(med)
-    return float(h.sum() * PX_AREA), float(h.sum() / r.sum())
+    roi = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+    sub = r[roi[1]:roi[3], roi[0]:roi[2]]
+    h_px = int((sub & ~brush(med, roi=roi)).sum())
+    return float(h_px * PX_AREA), float(h_px / int(sub.sum()))
 
 
 def check(data: dict) -> dict:
